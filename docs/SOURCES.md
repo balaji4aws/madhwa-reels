@@ -6,7 +6,7 @@ YouTube link hasn't been uploaded yet.
 **Date** is the day the reel went public on YouTube (India time). *Goes live
 DATE* means it is uploaded and YouTube will make it public then.
 
-Last published: **2026-11-17, 6 PM IST**. Scheduled through **2026-12-03, 6 AM IST**. Next free slot: 2026-12-03, 6 PM IST.
+Last published: **2026-12-03, 6 AM IST**. Scheduled through **2026-12-19, 6 PM IST**. Next free slot: 2026-12-20, 6 AM IST.
 
 | Source | Reel | Date | YouTube |
 |--------|------|------|---------|
@@ -81,27 +81,48 @@ Last published: **2026-11-17, 6 PM IST**. Scheduled through **2026-12-03, 6 AM I
 | [sandhyavandane-tulasi-prabhanjanacharya](https://www.youtube.com/watch?v=Bwihw3p33HU) | 04 · 10 Minutes at Dawn Beats 3 Hours at Night | 2026-11-16 | [youtu.be/2jJf_7Y8msI](https://youtu.be/2jJf_7Y8msI) |
 | [sandhyavandane-tulasi-prabhanjanacharya](https://www.youtube.com/watch?v=Bwihw3p33HU) | 05 · Even the Breeze Over Tulasi Is Sacred | 2026-11-17 | [youtu.be/TLfei8U4gu0](https://youtu.be/TLfei8U4gu0) |
 | [sandhyavandane-tulasi-prabhanjanacharya](https://www.youtube.com/watch?v=Bwihw3p33HU) | 06 · The Eyes Are the Index of the Face | 2026-11-17 | [youtu.be/f_RPCPkyrpE](https://youtu.be/f_RPCPkyrpE) |
-| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 01 · You Recall Cricket Stats, Not 12 Holy Names | goes live 2026-11-23, 6 AM IST | [youtu.be/Xd4HjF7sUX4](https://youtu.be/Xd4HjF7sUX4) |
-| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 02 · Why Repeat It Every Day? | goes live 2026-11-23, 6 PM IST | [youtu.be/BG2K-sPyEEQ](https://youtu.be/BG2K-sPyEEQ) |
-| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 03 · Don't Quit Just Because Others Do | goes live 2026-11-24, 6 AM IST | [youtu.be/iA9ilC-nGvs](https://youtu.be/iA9ilC-nGvs) |
-| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 04 · Dharma Costs You Not One Paisa | goes live 2026-11-24, 6 PM IST | [youtu.be/mpGFJM3w54c](https://youtu.be/mpGFJM3w54c) |
-| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 05 · Krishna Took Sudama's Humble Gift | goes live 2026-11-25, 6 AM IST | [youtu.be/GDin2IPSLJo](https://youtu.be/GDin2IPSLJo) |
-| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 06 · Don't Fight Back, Report to God | goes live 2026-11-25, 6 PM IST | [youtu.be/aDqsgeDdrXk](https://youtu.be/aDqsgeDdrXk) |
-| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 07 · Your Strength Comes From Your Breath | goes live 2026-11-26, 6 AM IST | [youtu.be/um5IYXG_0Gk](https://youtu.be/um5IYXG_0Gk) |
-| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 01 · Nobody Gets Tired of Breathing | goes live 2026-11-26, 6 PM IST | [youtu.be/Muc3-m7a7oU](https://youtu.be/Muc3-m7a7oU) |
-| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 02 · "I Am Never Alone," Said Hanuman | goes live 2026-11-27, 6 AM IST | [youtu.be/JIU5BfnY6ac](https://youtu.be/JIU5BfnY6ac) |
-| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 03 · Be Like Rama's Arrow: Never Stop | goes live 2026-11-27, 6 PM IST | [youtu.be/Eo_RHIht798](https://youtu.be/Eo_RHIht798) |
-| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 04 · Don't Let Kind Words Stall Good Work | goes live 2026-11-28, 6 AM IST | [youtu.be/6BubW-uISk4](https://youtu.be/6BubW-uISk4) |
-| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 05 · Hanuman Never Praised Himself | goes live 2026-11-28, 6 PM IST | [youtu.be/CkKqOg0789I](https://youtu.be/CkKqOg0789I) |
-| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 06 · Turn Every Task Into Rama's Puja | goes live 2026-11-29, 6 AM IST | [youtu.be/bDt8tM4p2B8](https://youtu.be/bDt8tM4p2B8) |
-| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 07 · Sita's Doubt and the Name Sundarakanda | goes live 2026-11-29, 6 PM IST | [youtu.be/VFLUcrcceRA](https://youtu.be/VFLUcrcceRA) |
-| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 01 · Insulted, He Said "Auspicious One" | goes live 2026-11-30, 6 AM IST | [youtu.be/bzy9f03Utcs](https://youtu.be/bzy9f03Utcs) |
-| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 02 · The Day Anger Itself Fainted | goes live 2026-11-30, 6 PM IST | [youtu.be/JiIax0cCXis](https://youtu.be/JiIax0cCXis) |
-| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 03 · Hanuman Danced and Kissed His Tail | goes live 2026-12-01, 6 AM IST | [youtu.be/7qMkUVwGuMY](https://youtu.be/7qMkUVwGuMY) |
-| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 04 · The Curse That Doomed Ravana | goes live 2026-12-01, 6 PM IST | [youtu.be/hnZ-_K5Ypmw](https://youtu.be/hnZ-_K5Ypmw) |
-| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 05 · The Plane That Reads Your Mind | goes live 2026-12-02, 6 AM IST | [youtu.be/dVpFQ2vQJx0](https://youtu.be/dVpFQ2vQJx0) |
-| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 06 · "I'm Just a Tourist," Said Hanuman | goes live 2026-12-02, 6 PM IST | [youtu.be/NqtTXLwx0jU](https://youtu.be/NqtTXLwx0jU) |
-| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 07 · A Thousand Arms, No Traffic Jams | goes live 2026-12-03, 6 AM IST | [youtu.be/KzCRRfcWvj0](https://youtu.be/KzCRRfcWvj0) |
+| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 01 · You Recall Cricket Stats, Not 12 Holy Names | 2026-11-23 | [youtu.be/Xd4HjF7sUX4](https://youtu.be/Xd4HjF7sUX4) |
+| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 02 · Why Repeat It Every Day? | 2026-11-23 | [youtu.be/BG2K-sPyEEQ](https://youtu.be/BG2K-sPyEEQ) |
+| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 03 · Don't Quit Just Because Others Do | 2026-11-24 | [youtu.be/iA9ilC-nGvs](https://youtu.be/iA9ilC-nGvs) |
+| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 04 · Dharma Costs You Not One Paisa | 2026-11-24 | [youtu.be/mpGFJM3w54c](https://youtu.be/mpGFJM3w54c) |
+| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 05 · Krishna Took Sudama's Humble Gift | 2026-11-25 | [youtu.be/GDin2IPSLJo](https://youtu.be/GDin2IPSLJo) |
+| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 06 · Don't Fight Back, Report to God | 2026-11-25 | [youtu.be/aDqsgeDdrXk](https://youtu.be/aDqsgeDdrXk) |
+| [divine-effects-daily-rituals](https://www.youtube.com/watch?v=51EEjkNcfiw) | 07 · Your Strength Comes From Your Breath | 2026-11-26 | [youtu.be/um5IYXG_0Gk](https://youtu.be/um5IYXG_0Gk) |
+| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 01 · Nobody Gets Tired of Breathing | 2026-11-26 | [youtu.be/Muc3-m7a7oU](https://youtu.be/Muc3-m7a7oU) |
+| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 02 · "I Am Never Alone," Said Hanuman | 2026-11-27 | [youtu.be/JIU5BfnY6ac](https://youtu.be/JIU5BfnY6ac) |
+| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 03 · Be Like Rama's Arrow: Never Stop | 2026-11-27 | [youtu.be/Eo_RHIht798](https://youtu.be/Eo_RHIht798) |
+| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 04 · Don't Let Kind Words Stall Good Work | 2026-11-28 | [youtu.be/6BubW-uISk4](https://youtu.be/6BubW-uISk4) |
+| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 05 · Hanuman Never Praised Himself | 2026-11-28 | [youtu.be/CkKqOg0789I](https://youtu.be/CkKqOg0789I) |
+| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 06 · Turn Every Task Into Rama's Puja | 2026-11-29 | [youtu.be/bDt8tM4p2B8](https://youtu.be/bDt8tM4p2B8) |
+| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 07 · Sita's Doubt and the Name Sundarakanda | 2026-11-29 | [youtu.be/VFLUcrcceRA](https://youtu.be/VFLUcrcceRA) |
+| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 01 · Insulted, He Said "Auspicious One" | 2026-11-30 | [youtu.be/bzy9f03Utcs](https://youtu.be/bzy9f03Utcs) |
+| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 02 · The Day Anger Itself Fainted | 2026-11-30 | [youtu.be/JiIax0cCXis](https://youtu.be/JiIax0cCXis) |
+| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 03 · Hanuman Danced and Kissed His Tail | 2026-12-01 | [youtu.be/7qMkUVwGuMY](https://youtu.be/7qMkUVwGuMY) |
+| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 04 · The Curse That Doomed Ravana | 2026-12-01 | [youtu.be/hnZ-_K5Ypmw](https://youtu.be/hnZ-_K5Ypmw) |
+| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 05 · The Plane That Reads Your Mind | 2026-12-02 | [youtu.be/dVpFQ2vQJx0](https://youtu.be/dVpFQ2vQJx0) |
+| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 06 · "I'm Just a Tourist," Said Hanuman | 2026-12-02 | [youtu.be/NqtTXLwx0jU](https://youtu.be/NqtTXLwx0jU) |
+| [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 07 · A Thousand Arms, No Traffic Jams | 2026-12-03 | [youtu.be/KzCRRfcWvj0](https://youtu.be/KzCRRfcWvj0) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 01 · "Burn It," Said Sita. Hanuman Heard an Order | goes live 2026-12-09, 6 PM IST | [youtu.be/CcYM9pkQPqQ](https://youtu.be/CcYM9pkQPqQ) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 02 · Ravana Disguised Himself as Rama. It Backfired | goes live 2026-12-10, 6 AM IST | [youtu.be/tluny7Wveho](https://youtu.be/tluny7Wveho) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 03 · The Bird Whose Wings Grew Back on Rama's Story | goes live 2026-12-10, 6 PM IST | [youtu.be/8B5M2iUoElw](https://youtu.be/8B5M2iUoElw) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 04 · "Mithila Is Burning." "It Isn't Mine." | goes live 2026-12-11, 6 AM IST | [youtu.be/cfEmFZJ6tCY](https://youtu.be/cfEmFZJ6tCY) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 05 · Door Open? Still Ring the Bell | goes live 2026-12-11, 6 PM IST | [youtu.be/SxKMy9u09hs](https://youtu.be/SxKMy9u09hs) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 06 · Before a Hard Task, Hanuman Bowed to 33 Gods | goes live 2026-12-12, 6 AM IST | [youtu.be/m3zAcChytMc](https://youtu.be/m3zAcChytMc) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 07 · This Time, Hanuman Didn't Dance | goes live 2026-12-12, 6 PM IST | [youtu.be/db8meUBmP84](https://youtu.be/db8meUBmP84) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 01 · Turn "Mana" Around, Said Sita | goes live 2026-12-13, 6 AM IST | [youtu.be/2XqS1u7cmsc](https://youtu.be/2XqS1u7cmsc) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 02 · "Even the Sun Asks Ravana." Sita's Reply | goes live 2026-12-13, 6 PM IST | [youtu.be/Wbt7RKB9yOY](https://youtu.be/Wbt7RKB9yOY) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 03 · Dawn Dreams Come True Soon | goes live 2026-12-14, 6 AM IST | [youtu.be/fBjQB6YRQuM](https://youtu.be/fBjQB6YRQuM) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 04 · "Seen Another Golden Deer?" | goes live 2026-12-14, 6 PM IST | [youtu.be/Zz685cOcUxY](https://youtu.be/Zz685cOcUxY) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 05 · The Rakshasi Who Became Krishna's Sister | goes live 2026-12-15, 6 AM IST | [youtu.be/MIe8O4dT63s](https://youtu.be/MIe8O4dT63s) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 06 · God's Hand on a Small Boy's Head | goes live 2026-12-15, 6 PM IST | [youtu.be/IAx3FkBdnfw](https://youtu.be/IAx3FkBdnfw) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 07 · Hanuman Sang Before He Spoke | goes live 2026-12-16, 6 AM IST | [youtu.be/SQp4VyloxE8](https://youtu.be/SQp4VyloxE8) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 01 · He Never Said It. His Tears Did. | goes live 2026-12-16, 6 PM IST | [youtu.be/6mSzl_Ci23c](https://youtu.be/6mSzl_Ci23c) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 02 · One Favour, Remembered a Thousand Times | goes live 2026-12-17, 6 AM IST | [youtu.be/yC62-qZfAXw](https://youtu.be/yC62-qZfAXw) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 03 · Rama Always Spoke First, With a Smile | goes live 2026-12-17, 6 PM IST | [youtu.be/SAR53O7StJI](https://youtu.be/SAR53O7StJI) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 04 · Why Karna Gave With His Left Hand | goes live 2026-12-18, 6 AM IST | [youtu.be/vTtCFgIR034](https://youtu.be/vTtCFgIR034) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 05 · "How Is Rama?" Asked Sita | goes live 2026-12-18, 6 PM IST | [youtu.be/uCRp--23YH0](https://youtu.be/uCRp--23YH0) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 06 · Why Sita Put the Ring on Her Head | goes live 2026-12-19, 6 AM IST | [youtu.be/rDVzNRsZF1o](https://youtu.be/rDVzNRsZF1o) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 07 · Understanding Without Being Told | goes live 2026-12-19, 6 PM IST | [youtu.be/QMgqdWU9scs](https://youtu.be/QMgqdWU9scs) |
 
 ## Unused good moments (candidates for future reels)
 
