@@ -6,7 +6,7 @@ YouTube link hasn't been uploaded yet.
 **Date** is the day the reel went public on YouTube (India time). *Goes live
 DATE* means it is uploaded and YouTube will make it public then.
 
-Last published: **2026-12-03, 6 AM IST**. Scheduled through **2026-12-19, 6 PM IST**. Next free slot: 2026-12-20, 6 AM IST.
+Last published: **2026-12-03, 6 AM IST**. Scheduled through **2026-12-26, 6 PM IST**. Next free slot: 2026-12-27, 6 AM IST.
 
 | Source | Reel | Date | YouTube |
 |--------|------|------|---------|
@@ -123,6 +123,20 @@ Last published: **2026-12-03, 6 AM IST**. Scheduled through **2026-12-19, 6 PM I
 | [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 05 · "How Is Rama?" Asked Sita | goes live 2026-12-18, 6 PM IST | [youtu.be/uCRp--23YH0](https://youtu.be/uCRp--23YH0) |
 | [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 06 · Why Sita Put the Ring on Her Head | goes live 2026-12-19, 6 AM IST | [youtu.be/rDVzNRsZF1o](https://youtu.be/rDVzNRsZF1o) |
 | [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 07 · Understanding Without Being Told | goes live 2026-12-19, 6 PM IST | [youtu.be/QMgqdWU9scs](https://youtu.be/QMgqdWU9scs) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 01 · "Lakshmana, Bring My Bow!" | goes live 2026-12-20, 6 AM IST | [youtu.be/0lNiZwIroRM](https://youtu.be/0lNiZwIroRM) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 02 · Where the Mangalashtaka Began | goes live 2026-12-20, 6 PM IST | [youtu.be/vXEjrCkp6Bg](https://youtu.be/vXEjrCkp6Bg) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 03 · "Ra" Opens the Mouth, "Ma" Closes It | goes live 2026-12-21, 6 AM IST | [youtu.be/neSNfCdqG5A](https://youtu.be/neSNfCdqG5A) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 04 · Ravana Didn't Always Have Ten Heads | goes live 2026-12-21, 6 PM IST | [youtu.be/S-dhC6HetNs](https://youtu.be/S-dhC6HetNs) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 05 · What "Wind-Speed" Really Means | goes live 2026-12-22, 6 AM IST | [youtu.be/pBObprGW3QM](https://youtu.be/pBObprGW3QM) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 06 · Why Hanuman Let Indrajit Go | goes live 2026-12-22, 6 PM IST | [youtu.be/NsO6so1zLVg](https://youtu.be/NsO6so1zLVg) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 07 · Rama Fell So Garuda Could Serve | goes live 2026-12-23, 6 AM IST | [youtu.be/esx7-5I6BIg](https://youtu.be/esx7-5I6BIg) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 01 · The Lamp Festival That Left One House Dark | goes live 2026-12-23, 6 PM IST | [youtu.be/ztABsnaehc4](https://youtu.be/ztABsnaehc4) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 02 · What the Birds Said Over Burning Lanka | goes live 2026-12-24, 6 AM IST | [youtu.be/6ktcNjAQSU8](https://youtu.be/6ktcNjAQSU8) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 03 · The Tail Took the Bath | goes live 2026-12-24, 6 PM IST | [youtu.be/TGy4PMRtkWc](https://youtu.be/TGy4PMRtkWc) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 04 · "Ripe or Raw?" Asked the Monkeys | goes live 2026-12-25, 6 AM IST | [youtu.be/Zl4BXTZjrS0](https://youtu.be/Zl4BXTZjrS0) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 05 · Sita's Bow, Carried to Rama's Feet | goes live 2026-12-25, 6 PM IST | [youtu.be/Lj5LEIyhkFk](https://youtu.be/Lj5LEIyhkFk) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 06 · "I Want to Live in Your Debt" | goes live 2026-12-26, 6 AM IST | [youtu.be/SiEQV3LupAI](https://youtu.be/SiEQV3LupAI) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 07 · Hanuman's Only Wish | goes live 2026-12-26, 6 PM IST | [youtu.be/xxjZd-bWbbk](https://youtu.be/xxjZd-bWbbk) |
 
 ## Unused good moments (candidates for future reels)
 
