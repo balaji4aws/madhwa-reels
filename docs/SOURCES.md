@@ -6,7 +6,7 @@ YouTube link hasn't been uploaded yet.
 **Date** is the day the reel went public on YouTube (India time). *Goes live
 DATE* means it is uploaded and YouTube will make it public then.
 
-Last published: **2026-12-03, 6 AM IST**. Scheduled through **2026-12-26, 6 PM IST**. Next free slot: 2026-12-27, 6 AM IST.
+Last published: **2026-12-24, 6 AM IST**. Scheduled through **2026-12-30, 6 AM IST**. Next free slot: 2026-12-30, 6 PM IST.
 
 | Source | Reel | Date | YouTube |
 |--------|------|------|---------|
@@ -102,41 +102,48 @@ Last published: **2026-12-03, 6 AM IST**. Scheduled through **2026-12-26, 6 PM I
 | [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 05 · The Plane That Reads Your Mind | 2026-12-02 | [youtu.be/dVpFQ2vQJx0](https://youtu.be/dVpFQ2vQJx0) |
 | [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 06 · "I'm Just a Tourist," Said Hanuman | 2026-12-02 | [youtu.be/NqtTXLwx0jU](https://youtu.be/NqtTXLwx0jU) |
 | [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 07 · A Thousand Arms, No Traffic Jams | 2026-12-03 | [youtu.be/KzCRRfcWvj0](https://youtu.be/KzCRRfcWvj0) |
-| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 01 · "Burn It," Said Sita. Hanuman Heard an Order | goes live 2026-12-09, 6 PM IST | [youtu.be/CcYM9pkQPqQ](https://youtu.be/CcYM9pkQPqQ) |
-| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 02 · Ravana Disguised Himself as Rama. It Backfired | goes live 2026-12-10, 6 AM IST | [youtu.be/tluny7Wveho](https://youtu.be/tluny7Wveho) |
-| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 03 · The Bird Whose Wings Grew Back on Rama's Story | goes live 2026-12-10, 6 PM IST | [youtu.be/8B5M2iUoElw](https://youtu.be/8B5M2iUoElw) |
-| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 04 · "Mithila Is Burning." "It Isn't Mine." | goes live 2026-12-11, 6 AM IST | [youtu.be/cfEmFZJ6tCY](https://youtu.be/cfEmFZJ6tCY) |
-| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 05 · Door Open? Still Ring the Bell | goes live 2026-12-11, 6 PM IST | [youtu.be/SxKMy9u09hs](https://youtu.be/SxKMy9u09hs) |
-| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 06 · Before a Hard Task, Hanuman Bowed to 33 Gods | goes live 2026-12-12, 6 AM IST | [youtu.be/m3zAcChytMc](https://youtu.be/m3zAcChytMc) |
-| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 07 · This Time, Hanuman Didn't Dance | goes live 2026-12-12, 6 PM IST | [youtu.be/db8meUBmP84](https://youtu.be/db8meUBmP84) |
-| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 01 · Turn "Mana" Around, Said Sita | goes live 2026-12-13, 6 AM IST | [youtu.be/2XqS1u7cmsc](https://youtu.be/2XqS1u7cmsc) |
-| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 02 · "Even the Sun Asks Ravana." Sita's Reply | goes live 2026-12-13, 6 PM IST | [youtu.be/Wbt7RKB9yOY](https://youtu.be/Wbt7RKB9yOY) |
-| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 03 · Dawn Dreams Come True Soon | goes live 2026-12-14, 6 AM IST | [youtu.be/fBjQB6YRQuM](https://youtu.be/fBjQB6YRQuM) |
-| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 04 · "Seen Another Golden Deer?" | goes live 2026-12-14, 6 PM IST | [youtu.be/Zz685cOcUxY](https://youtu.be/Zz685cOcUxY) |
-| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 05 · The Rakshasi Who Became Krishna's Sister | goes live 2026-12-15, 6 AM IST | [youtu.be/MIe8O4dT63s](https://youtu.be/MIe8O4dT63s) |
-| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 06 · God's Hand on a Small Boy's Head | goes live 2026-12-15, 6 PM IST | [youtu.be/IAx3FkBdnfw](https://youtu.be/IAx3FkBdnfw) |
-| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 07 · Hanuman Sang Before He Spoke | goes live 2026-12-16, 6 AM IST | [youtu.be/SQp4VyloxE8](https://youtu.be/SQp4VyloxE8) |
-| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 01 · He Never Said It. His Tears Did. | goes live 2026-12-16, 6 PM IST | [youtu.be/6mSzl_Ci23c](https://youtu.be/6mSzl_Ci23c) |
-| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 02 · One Favour, Remembered a Thousand Times | goes live 2026-12-17, 6 AM IST | [youtu.be/yC62-qZfAXw](https://youtu.be/yC62-qZfAXw) |
-| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 03 · Rama Always Spoke First, With a Smile | goes live 2026-12-17, 6 PM IST | [youtu.be/SAR53O7StJI](https://youtu.be/SAR53O7StJI) |
-| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 04 · Why Karna Gave With His Left Hand | goes live 2026-12-18, 6 AM IST | [youtu.be/vTtCFgIR034](https://youtu.be/vTtCFgIR034) |
-| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 05 · "How Is Rama?" Asked Sita | goes live 2026-12-18, 6 PM IST | [youtu.be/uCRp--23YH0](https://youtu.be/uCRp--23YH0) |
-| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 06 · Why Sita Put the Ring on Her Head | goes live 2026-12-19, 6 AM IST | [youtu.be/rDVzNRsZF1o](https://youtu.be/rDVzNRsZF1o) |
-| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 07 · Understanding Without Being Told | goes live 2026-12-19, 6 PM IST | [youtu.be/QMgqdWU9scs](https://youtu.be/QMgqdWU9scs) |
-| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 01 · "Lakshmana, Bring My Bow!" | goes live 2026-12-20, 6 AM IST | [youtu.be/0lNiZwIroRM](https://youtu.be/0lNiZwIroRM) |
-| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 02 · Where the Mangalashtaka Began | goes live 2026-12-20, 6 PM IST | [youtu.be/vXEjrCkp6Bg](https://youtu.be/vXEjrCkp6Bg) |
-| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 03 · "Ra" Opens the Mouth, "Ma" Closes It | goes live 2026-12-21, 6 AM IST | [youtu.be/neSNfCdqG5A](https://youtu.be/neSNfCdqG5A) |
-| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 04 · Ravana Didn't Always Have Ten Heads | goes live 2026-12-21, 6 PM IST | [youtu.be/S-dhC6HetNs](https://youtu.be/S-dhC6HetNs) |
-| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 05 · What "Wind-Speed" Really Means | goes live 2026-12-22, 6 AM IST | [youtu.be/pBObprGW3QM](https://youtu.be/pBObprGW3QM) |
-| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 06 · Why Hanuman Let Indrajit Go | goes live 2026-12-22, 6 PM IST | [youtu.be/NsO6so1zLVg](https://youtu.be/NsO6so1zLVg) |
-| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 07 · Rama Fell So Garuda Could Serve | goes live 2026-12-23, 6 AM IST | [youtu.be/esx7-5I6BIg](https://youtu.be/esx7-5I6BIg) |
-| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 01 · The Lamp Festival That Left One House Dark | goes live 2026-12-23, 6 PM IST | [youtu.be/ztABsnaehc4](https://youtu.be/ztABsnaehc4) |
-| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 02 · What the Birds Said Over Burning Lanka | goes live 2026-12-24, 6 AM IST | [youtu.be/6ktcNjAQSU8](https://youtu.be/6ktcNjAQSU8) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 01 · "Burn It," Said Sita. Hanuman Heard an Order | 2026-12-09 | [youtu.be/CcYM9pkQPqQ](https://youtu.be/CcYM9pkQPqQ) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 02 · Ravana Disguised Himself as Rama. It Backfired | 2026-12-10 | [youtu.be/tluny7Wveho](https://youtu.be/tluny7Wveho) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 03 · The Bird Whose Wings Grew Back on Rama's Story | 2026-12-10 | [youtu.be/8B5M2iUoElw](https://youtu.be/8B5M2iUoElw) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 04 · "Mithila Is Burning." "It Isn't Mine." | 2026-12-11 | [youtu.be/cfEmFZJ6tCY](https://youtu.be/cfEmFZJ6tCY) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 05 · Door Open? Still Ring the Bell | 2026-12-11 | [youtu.be/SxKMy9u09hs](https://youtu.be/SxKMy9u09hs) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 06 · Before a Hard Task, Hanuman Bowed to 33 Gods | 2026-12-12 | [youtu.be/m3zAcChytMc](https://youtu.be/m3zAcChytMc) |
+| [sundarakanda-day03](https://www.youtube.com/watch?v=qEA-jca7WWs) | 07 · This Time, Hanuman Didn't Dance | 2026-12-12 | [youtu.be/db8meUBmP84](https://youtu.be/db8meUBmP84) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 01 · Turn "Mana" Around, Said Sita | 2026-12-13 | [youtu.be/2XqS1u7cmsc](https://youtu.be/2XqS1u7cmsc) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 02 · "Even the Sun Asks Ravana." Sita's Reply | 2026-12-13 | [youtu.be/Wbt7RKB9yOY](https://youtu.be/Wbt7RKB9yOY) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 03 · Dawn Dreams Come True Soon | 2026-12-14 | [youtu.be/fBjQB6YRQuM](https://youtu.be/fBjQB6YRQuM) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 04 · "Seen Another Golden Deer?" | 2026-12-14 | [youtu.be/Zz685cOcUxY](https://youtu.be/Zz685cOcUxY) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 05 · The Rakshasi Who Became Krishna's Sister | 2026-12-15 | [youtu.be/MIe8O4dT63s](https://youtu.be/MIe8O4dT63s) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 06 · God's Hand on a Small Boy's Head | 2026-12-15 | [youtu.be/IAx3FkBdnfw](https://youtu.be/IAx3FkBdnfw) |
+| [sundarakanda-day04](https://www.youtube.com/watch?v=K7dPi1BV4S0) | 07 · Hanuman Sang Before He Spoke | 2026-12-16 | [youtu.be/SQp4VyloxE8](https://youtu.be/SQp4VyloxE8) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 01 · He Never Said It. His Tears Did. | 2026-12-16 | [youtu.be/6mSzl_Ci23c](https://youtu.be/6mSzl_Ci23c) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 02 · One Favour, Remembered a Thousand Times | 2026-12-17 | [youtu.be/yC62-qZfAXw](https://youtu.be/yC62-qZfAXw) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 03 · Rama Always Spoke First, With a Smile | 2026-12-17 | [youtu.be/SAR53O7StJI](https://youtu.be/SAR53O7StJI) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 04 · Why Karna Gave With His Left Hand | 2026-12-18 | [youtu.be/vTtCFgIR034](https://youtu.be/vTtCFgIR034) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 05 · "How Is Rama?" Asked Sita | 2026-12-18 | [youtu.be/uCRp--23YH0](https://youtu.be/uCRp--23YH0) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 06 · Why Sita Put the Ring on Her Head | 2026-12-19 | [youtu.be/rDVzNRsZF1o](https://youtu.be/rDVzNRsZF1o) |
+| [sundarakanda-day05](https://www.youtube.com/watch?v=DfAjVEO81XI) | 07 · Understanding Without Being Told | 2026-12-19 | [youtu.be/QMgqdWU9scs](https://youtu.be/QMgqdWU9scs) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 01 · "Lakshmana, Bring My Bow!" | 2026-12-20 | [youtu.be/0lNiZwIroRM](https://youtu.be/0lNiZwIroRM) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 02 · Where the Mangalashtaka Began | 2026-12-20 | [youtu.be/vXEjrCkp6Bg](https://youtu.be/vXEjrCkp6Bg) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 03 · "Ra" Opens the Mouth, "Ma" Closes It | 2026-12-21 | [youtu.be/neSNfCdqG5A](https://youtu.be/neSNfCdqG5A) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 04 · Ravana Didn't Always Have Ten Heads | 2026-12-21 | [youtu.be/S-dhC6HetNs](https://youtu.be/S-dhC6HetNs) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 05 · What "Wind-Speed" Really Means | 2026-12-22 | [youtu.be/pBObprGW3QM](https://youtu.be/pBObprGW3QM) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 06 · Why Hanuman Let Indrajit Go | 2026-12-22 | [youtu.be/NsO6so1zLVg](https://youtu.be/NsO6so1zLVg) |
+| [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 07 · Rama Fell So Garuda Could Serve | 2026-12-23 | [youtu.be/esx7-5I6BIg](https://youtu.be/esx7-5I6BIg) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 01 · The Lamp Festival That Left One House Dark | 2026-12-23 | [youtu.be/ztABsnaehc4](https://youtu.be/ztABsnaehc4) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 02 · What the Birds Said Over Burning Lanka | 2026-12-24 | [youtu.be/6ktcNjAQSU8](https://youtu.be/6ktcNjAQSU8) |
 | [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 03 · The Tail Took the Bath | goes live 2026-12-24, 6 PM IST | [youtu.be/TGy4PMRtkWc](https://youtu.be/TGy4PMRtkWc) |
 | [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 04 · "Ripe or Raw?" Asked the Monkeys | goes live 2026-12-25, 6 AM IST | [youtu.be/Zl4BXTZjrS0](https://youtu.be/Zl4BXTZjrS0) |
 | [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 05 · Sita's Bow, Carried to Rama's Feet | goes live 2026-12-25, 6 PM IST | [youtu.be/Lj5LEIyhkFk](https://youtu.be/Lj5LEIyhkFk) |
 | [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 06 · "I Want to Live in Your Debt" | goes live 2026-12-26, 6 AM IST | [youtu.be/SiEQV3LupAI](https://youtu.be/SiEQV3LupAI) |
 | [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 07 · Hanuman's Only Wish | goes live 2026-12-26, 6 PM IST | [youtu.be/xxjZd-bWbbk](https://youtu.be/xxjZd-bWbbk) |
+| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 01 · "I'll Bring Lanka Like a Dosa Pan" | goes live 2026-12-27, 6 AM IST | [youtu.be/73Zzaold_Ok](https://youtu.be/73Zzaold_Ok) |
+| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 02 · "Sleep Is in God's Hands," Said the Driver | goes live 2026-12-27, 6 PM IST | [youtu.be/aX0DO63u1a4](https://youtu.be/aX0DO63u1a4) |
+| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 03 · Is This Rice? Ask Rama Rao, Bhima Rao, Shyama Rao | goes live 2026-12-28, 6 AM IST | [youtu.be/uCSaMy11rw8](https://youtu.be/uCSaMy11rw8) |
+| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 04 · Refusing Gold Nobody Offered Is Easy | goes live 2026-12-28, 6 PM IST | [youtu.be/2sGT-MwiUIU](https://youtu.be/2sGT-MwiUIU) |
+| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 05 · Ten Households, Ten Bhikshas, One Madhvacharya | goes live 2026-12-29, 6 AM IST | [youtu.be/5cfmpRBQN2g](https://youtu.be/5cfmpRBQN2g) |
+| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 06 · "Just a Sip of Milk" on Ekadashi? | goes live 2026-12-29, 6 PM IST | [youtu.be/J0HWxfiBgt8](https://youtu.be/J0HWxfiBgt8) |
+| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 07 · The Free Meal That Cost Shalya the War | goes live 2026-12-30, 6 AM IST | [youtu.be/UX4ocfBnQKQ](https://youtu.be/UX4ocfBnQKQ) |
 
 ## Unused good moments (candidates for future reels)
 
