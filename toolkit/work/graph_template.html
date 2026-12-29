@@ -10,7 +10,7 @@ body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-seri
 button,select,input{font:inherit;color:var(--ink)}
 header{display:flex;gap:10px;align-items:center;padding:8px 14px;background:var(--bg2);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .brand{font-weight:700;color:var(--acc);white-space:nowrap}.brand small{display:block;font-weight:400;color:var(--mute);font-size:11px}
-nav.site{display:flex;background:var(--bg3);border-radius:10px;padding:3px}nav.site a{padding:6px 14px;border-radius:8px;text-decoration:none;color:var(--mute)}nav.site a:hover{color:var(--ink)}nav.site a.on{background:var(--acc);color:#111;font-weight:600}
+a.xlink{order:9;margin-left:auto;font-size:13px;color:var(--mute);text-decoration:none;border:1px solid var(--line);padding:6px 11px;border-radius:9px}a.xlink:hover{color:var(--ink);border-color:var(--acc)}nav.site{display:flex;background:var(--bg3);border-radius:10px;padding:3px}nav.site a{padding:6px 14px;border-radius:8px;text-decoration:none;color:var(--mute)}nav.site a:hover{color:var(--ink)}nav.site a.on{background:var(--acc);color:#111;font-weight:600}
 a,a:visited{color:inherit}
 #viewbar{display:flex;gap:10px;align-items:center;padding:7px 14px;border-bottom:1px solid var(--line);background:var(--bg)}#viewbar .lbl{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em}#viewbar .vh{color:var(--mute);font-size:12.5px}
 #tabs button:focus-visible,.chip:focus-visible,.btn:focus-visible,nav.site a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -65,10 +65,10 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:900px){#side{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:42%;border-left:0;border-top:1px solid var(--line);z-index:20}.brand small{display:none}}
 </style></head><body data-theme="dark">
 <header>
- <div class="brand">__CHANNEL__ reels<small>every talk and the reels cut from it</small></div>
- <nav class="site"><a href="library.html">Library</a><a class="on" href="index.html" aria-current="page">Explorer</a></nav>
+ <div class="brand">__CHANNEL__ · Reel Explorer<small>stats for every talk and the reels cut from it</small></div>
+ <a class="xlink" href="library.html">← Back to the reel library</a>
  <input id="q" placeholder="Search reels or talks…  ( / )" autocomplete="off" aria-label="Search reels or talks">
- <button class="btn" id="theme" title="Light / dark" aria-label="Light or dark">◐</button>
+ <button class="btn" id="theme" title="Light / dark" aria-label="Light or dark" style="order:8">◐</button>
 </header>
 <div id="viewbar"><span class="lbl">View as</span><nav id="tabs"><button data-v="tree">Tree</button><button data-v="scatter">Timeline</button><button data-v="table">Table</button></nav><span class="vh" id="vhint"></span><span style="flex:1"></span><button class="btn" id="ftog">Filters</button><button class="btn" id="share">Copy link</button></div>
 <div id="kpis"></div>
