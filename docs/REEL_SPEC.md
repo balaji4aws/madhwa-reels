@@ -116,7 +116,7 @@ Kannada hashtags separately: `#ಕನ್ನಡ #ಪ್ರವಚನ` plus series 
 ## 4. Picking moments (the brief to give an AI model)
 
 The transcript is read **in full** for each talk. The moments are ranked by
-what the channel's own numbers show works (`GROWTH_PLAN.md`): its breakout
+what the channel's own numbers show works: its breakout
 reels are lessons and comforts a viewer can apply to their own life, with a
 strong line in the first 2-3 seconds, 35-57 seconds long. Plot-only recaps of
 events get a hundred or so views.

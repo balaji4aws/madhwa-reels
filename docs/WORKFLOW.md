@@ -44,8 +44,7 @@ attack others are skipped. One talk usually gives five to seven reels.
 
 Since 29 Dec 2026 the picks are ranked **hook first**, because the channel's
 own numbers show the breakouts are lessons and comforts a viewer can apply to
-their own life, with a strong line in the first 2-3 seconds (see
-`GROWTH_PLAN.md`):
+their own life, with a strong line in the first 2-3 seconds:
 
 1. a hook line at the start that makes a stranger stop (a vivid question, a
    surprising claim, a short quote);

@@ -23,7 +23,7 @@ institution or channel.
 - **Reused content (monetization):** YouTube may refuse or remove monetization for a channel whose content is
   mostly other people's clips without significant original value. **This applies even when you have permission.**
   Reviewers look at the channel as a whole. Adding translation, a takeaway line, context and your own voice helps; it
-  does not guarantee approval. Read `docs/GROWTH_PLAN.md` for what we learned.
+  does not guarantee approval.
 - **Partner Program thresholds** (1,000 subscribers plus 4,000 public long-form watch hours or 10 million Shorts views
   in 90 days at the time of writing) change. Check YouTube's current page before planning around them.
 - Do not buy views, subscribers or comments, and do not upload the same reel many times.

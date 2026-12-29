@@ -102,7 +102,7 @@ copied from another one.
 Since 29 Dec 2026 the English description also ends its teaching with a
 **Takeaway** line (one plain sentence a viewer can act on), and the Kannada
 description ends with the same as **ಸಾರ:**. This is the added written value
-on each reel (see `GROWTH_PLAN.md` on the reused-content policy).
+on each reel (see `RIGHTS.md` on the reused-content policy).
 
 The Kannada text is checked for broken letters before upload.
 
@@ -123,8 +123,7 @@ The Kannada text is checked for broken letters before upload.
 ## 10. Release
 
 - **Two reels a day, one reel per slot.** At 6 AM and 6 PM India time up to
-  6 Jan 2027, 6 AM; from 6 Jan 2027, 1 PM at **1 PM and 7 PM India time** (see
-  `GROWTH_PLAN.md`).
+  6 Jan 2027, 6 AM; from 6 Jan 2027, 1 PM at **1 PM and 7 PM India time**.
   Scheduled ahead on YouTube, which releases them.
 - Instagram is posted by hand, with the same title, description and hashtags.
 

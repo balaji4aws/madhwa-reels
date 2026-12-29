@@ -76,7 +76,7 @@ Do this once, signed in as the account that owns the channel.
    you need it. Reading analytics is cheap.
 
 Channel eligibility to earn money is a separate matter. Read
-`GROWTH_PLAN.md` before applying to the YouTube Partner Program.
+`RIGHTS.md` before applying to the YouTube Partner Program.
 
 ## 4. The scripts (already in `toolkit/`)
 

@@ -116,7 +116,7 @@ The test above uses no real talk, so nothing in it needs permission; real talks 
 1. This file, then [`docs/RIGHTS.md`](docs/RIGHTS.md).
 2. [`docs/STYLE.md`](docs/STYLE.md) (how a reel looks) and [`docs/GUARDRAILS.md`](docs/GUARDRAILS.md) (what is never done without asking).
 3. [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md) (setup, what each script does, the runbook) and [`docs/REEL_SPEC.md`](docs/REEL_SPEC.md) (the spec file, caption rules, how to pick moments).
-4. [`docs/WORKFLOW.md`](docs/WORKFLOW.md), [`docs/NOTES.md`](docs/NOTES.md), [`docs/CHANGELOG.md`](docs/CHANGELOG.md), [`docs/GROWTH_PLAN.md`](docs/GROWTH_PLAN.md).
+4. [`docs/WORKFLOW.md`](docs/WORKFLOW.md), [`docs/NOTES.md`](docs/NOTES.md), [`docs/CHANGELOG.md`](docs/CHANGELOG.md).
 
 **A prompt to give your AI model**
 
@@ -146,9 +146,9 @@ human owner who approves the first reel of every new speaker, camera or look.
    rule.
 6. **Measure, then change.** The channel's own analytics decide which kinds of
    reel to make more of. Changes are made as tests with a review date and a
-   written pass mark (`docs/GROWTH_PLAN.md`), not by feel.
+   written pass mark, not by feel.
 7. **Use the rules of the platform.** YouTube's monetization policies on
-   reused content apply to this channel. Read `docs/GROWTH_PLAN.md` before
+   reused content apply to this channel. Read `docs/RIGHTS.md` before
    promising anyone that the channel will earn.
 
 ## Where to read next
@@ -162,7 +162,6 @@ human owner who approves the first reel of every new speaker, camera or look.
 | [`docs/STYLE.md`](docs/STYLE.md) | Every style rule: framing, text, colours, timing, descriptions, credit. |
 | [`docs/GUARDRAILS.md`](docs/GUARDRAILS.md) | The checks and safeguards in place, and what is never done without asking. |
 | [`docs/NOTES.md`](docs/NOTES.md) | The speech-to-text models tried so far and what was learned. |
-| [`docs/GROWTH_PLAN.md`](docs/GROWTH_PLAN.md) | The channel's numbers, the growth and monetization plan, what is being tested, and how the one-month review is judged. |
 | [`docs/SOURCES.md`](docs/SOURCES.md) | Every reel made, its source talk and its YouTube link, with an overview graph. The [interactive explorer](https://balaji4aws.github.io/madhwa-reels/) (GitHub Pages) lets you open each talk and see the reels cut from it, as a tree, a timeline or a table, with views and filters. |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Dated history of decisions and lessons. |
 

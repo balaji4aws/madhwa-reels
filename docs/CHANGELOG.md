@@ -22,11 +22,7 @@ What changed and what was learned, newest first. Each rule in `STYLE.md` and
   46% aged 55+. Quote-style titles had the best breakout rate (5 of 15 reached
   10k views); "Don't..." and "Why..." titles had none. These are small
   samples.
-- **Changes started:** hook-first moment picking, quote-led titles, first
-  subtitle line as the hook, a Takeaway line, and new slots at 1 PM and 7 PM
-  IST from 6 Jan 2027. Day 3 (quote-led) against Day 2 (statements) is the
-  title test. One review is booked for 29 Jan 2027, judged by the rules in
-  `GROWTH_PLAN.md`.
+- **Changes started:** hook-first moment picking, quote-led titles, first subtitle line as the hook, a Takeaway line, and new publishing slots at 1 PM and 7 PM IST from 6 Jan 2027. Each is judged against a written pass mark after a month.
 - **The repository can now be cloned and run.** The working scripts are published
   in `toolkit/` (checked for private paths and secrets on every export), with an
   installer, a setup check (`scripts/doctor.py`), a synthetic test clip and example
@@ -39,10 +35,6 @@ What changed and what was learned, newest first. Each rule in `STYLE.md` and
   added, and the README rewritten, so someone else (or their AI model) can
   rebuild the scripts and run the workflow from this repository alone. The
   scripts, talks, videos, fonts and logins stay local.
-- **Monetization reality check.** 2,810 subscribers meets the subscriber bar,
-  but the Shorts path needs 10M public Shorts views in 90 days (about 2.0M
-  now), and Shorts watch hours do not count towards the 4,000-hour path. The
-  reused-content policy is the main risk and applies even with permission.
 - **A speaker mismatch was caught, then resolved.** Day 5 of the 2016 series
   is titled for Vid. Kallapura Pavamanachar, but the man on screen looked
   different from Days 1-4. The reels were first credited to the publishing
