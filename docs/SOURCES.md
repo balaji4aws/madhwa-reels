@@ -6,7 +6,7 @@ YouTube link hasn't been uploaded yet.
 **Date** is the day the reel went public on YouTube (India time). *Goes live
 DATE* means it is uploaded and YouTube will make it public then.
 
-Last published: **2026-12-24, 6 AM IST**. Scheduled through **2026-12-30, 6 AM IST**. Next free slot: 2026-12-30, 6 PM IST.
+Last published: **2026-12-29, 6 AM IST**. Scheduled through **2027-01-02, 6 PM IST**. Next free slot: 2027-01-03, 6 AM IST.
 
 | Source | Reel | Date | YouTube |
 |--------|------|------|---------|
@@ -132,18 +132,25 @@ Last published: **2026-12-24, 6 AM IST**. Scheduled through **2026-12-30, 6 AM I
 | [sundarakanda-day06](https://www.youtube.com/watch?v=J61iDZBbN6U) | 07 · Rama Fell So Garuda Could Serve | 2026-12-23 | [youtu.be/esx7-5I6BIg](https://youtu.be/esx7-5I6BIg) |
 | [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 01 · The Lamp Festival That Left One House Dark | 2026-12-23 | [youtu.be/ztABsnaehc4](https://youtu.be/ztABsnaehc4) |
 | [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 02 · What the Birds Said Over Burning Lanka | 2026-12-24 | [youtu.be/6ktcNjAQSU8](https://youtu.be/6ktcNjAQSU8) |
-| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 03 · The Tail Took the Bath | goes live 2026-12-24, 6 PM IST | [youtu.be/TGy4PMRtkWc](https://youtu.be/TGy4PMRtkWc) |
-| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 04 · "Ripe or Raw?" Asked the Monkeys | goes live 2026-12-25, 6 AM IST | [youtu.be/Zl4BXTZjrS0](https://youtu.be/Zl4BXTZjrS0) |
-| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 05 · Sita's Bow, Carried to Rama's Feet | goes live 2026-12-25, 6 PM IST | [youtu.be/Lj5LEIyhkFk](https://youtu.be/Lj5LEIyhkFk) |
-| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 06 · "I Want to Live in Your Debt" | goes live 2026-12-26, 6 AM IST | [youtu.be/SiEQV3LupAI](https://youtu.be/SiEQV3LupAI) |
-| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 07 · Hanuman's Only Wish | goes live 2026-12-26, 6 PM IST | [youtu.be/xxjZd-bWbbk](https://youtu.be/xxjZd-bWbbk) |
-| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 01 · "I'll Bring Lanka Like a Dosa Pan" | goes live 2026-12-27, 6 AM IST | [youtu.be/73Zzaold_Ok](https://youtu.be/73Zzaold_Ok) |
-| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 02 · "Sleep Is in God's Hands," Said the Driver | goes live 2026-12-27, 6 PM IST | [youtu.be/aX0DO63u1a4](https://youtu.be/aX0DO63u1a4) |
-| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 03 · Is This Rice? Ask Rama Rao, Bhima Rao, Shyama Rao | goes live 2026-12-28, 6 AM IST | [youtu.be/uCSaMy11rw8](https://youtu.be/uCSaMy11rw8) |
-| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 04 · Refusing Gold Nobody Offered Is Easy | goes live 2026-12-28, 6 PM IST | [youtu.be/2sGT-MwiUIU](https://youtu.be/2sGT-MwiUIU) |
-| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 05 · Ten Households, Ten Bhikshas, One Madhvacharya | goes live 2026-12-29, 6 AM IST | [youtu.be/5cfmpRBQN2g](https://youtu.be/5cfmpRBQN2g) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 03 · The Tail Took the Bath | 2026-12-24 | [youtu.be/TGy4PMRtkWc](https://youtu.be/TGy4PMRtkWc) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 04 · "Ripe or Raw?" Asked the Monkeys | 2026-12-25 | [youtu.be/Zl4BXTZjrS0](https://youtu.be/Zl4BXTZjrS0) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 05 · Sita's Bow, Carried to Rama's Feet | 2026-12-25 | [youtu.be/Lj5LEIyhkFk](https://youtu.be/Lj5LEIyhkFk) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 06 · "I Want to Live in Your Debt" | 2026-12-26 | [youtu.be/SiEQV3LupAI](https://youtu.be/SiEQV3LupAI) |
+| [sundarakanda-day07](https://www.youtube.com/watch?v=HpOwt2gqsUY) | 07 · Hanuman's Only Wish | 2026-12-26 | [youtu.be/xxjZd-bWbbk](https://youtu.be/xxjZd-bWbbk) |
+| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 01 · "I'll Bring Lanka Like a Dosa Pan" | 2026-12-27 | [youtu.be/73Zzaold_Ok](https://youtu.be/73Zzaold_Ok) |
+| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 02 · "Sleep Is in God's Hands," Said the Driver | 2026-12-27 | [youtu.be/aX0DO63u1a4](https://youtu.be/aX0DO63u1a4) |
+| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 03 · Is This Rice? Ask Rama Rao, Bhima Rao, Shyama Rao | 2026-12-28 | [youtu.be/uCSaMy11rw8](https://youtu.be/uCSaMy11rw8) |
+| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 04 · Refusing Gold Nobody Offered Is Easy | 2026-12-28 | [youtu.be/2sGT-MwiUIU](https://youtu.be/2sGT-MwiUIU) |
+| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 05 · Ten Households, Ten Bhikshas, One Madhvacharya | 2026-12-29 | [youtu.be/5cfmpRBQN2g](https://youtu.be/5cfmpRBQN2g) |
 | [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 06 · "Just a Sip of Milk" on Ekadashi? | goes live 2026-12-29, 6 PM IST | [youtu.be/J0HWxfiBgt8](https://youtu.be/J0HWxfiBgt8) |
 | [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 07 · The Free Meal That Cost Shalya the War | goes live 2026-12-30, 6 AM IST | [youtu.be/UX4ocfBnQKQ](https://youtu.be/UX4ocfBnQKQ) |
+| [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 01 · In a Flood, the Grass Survives | goes live 2026-12-30, 6 PM IST | [youtu.be/fe23MqsuzOk](https://youtu.be/fe23MqsuzOk) |
+| [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 02 · You Have the Address. Why Start at 1st Main? | goes live 2026-12-31, 6 AM IST | [youtu.be/FYrmHFdXj7g](https://youtu.be/FYrmHFdXj7g) |
+| [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 03 · Same Question, Two Meanings | goes live 2026-12-31, 6 PM IST | [youtu.be/MCfGQSixIPc](https://youtu.be/MCfGQSixIPc) |
+| [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 04 · Twelve Crore Cows for One Wrong Thought | goes live 2027-01-01, 6 AM IST | [youtu.be/ZVnvz0fpLRY](https://youtu.be/ZVnvz0fpLRY) |
+| [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 05 · "There Are No Barbers in the World" | goes live 2027-01-01, 6 PM IST | [youtu.be/OsiV2DCceR8](https://youtu.be/OsiV2DCceR8) |
+| [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 06 · Lakshmana Knew Only Her Anklets | goes live 2027-01-02, 6 AM IST | [youtu.be/nTLQW4E8Ias](https://youtu.be/nTLQW4E8Ias) |
+| [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 07 · Guha's Gift: The Ring Rama Never Took Off | goes live 2027-01-02, 6 PM IST | [youtu.be/3-tr8Qsw2-8](https://youtu.be/3-tr8Qsw2-8) |
 
 ## Unused good moments (candidates for future reels)
 
