@@ -11,13 +11,21 @@ Madhwa (Dvaita) tradition into short vertical videos, called reels, for the
 
 ## See every reel
 
-**[Open the interactive explorer](https://balaji4aws.github.io/madhwa-reels/)**: every talk and the reels cut from it, as
-a tree, a timeline and a sortable table, with views, filters and search. (GitHub cannot run it inside this page, so
-here are two pictures of it; click either one to open the real thing.)
+**[Open the reel library](https://balaji4aws.github.io/madhwa-reels/library.html)**: every reel in one place, grouped by
+the talk it was cut from. **Hover a reel to play it** (tap on a phone), click to open it on YouTube, and search,
+sort or filter by series. Scheduled reels show their release date.
+
+[![The reel library: every reel as a card with its real frame, grouped by talk; hover to play](docs/img/library.jpg)](https://balaji4aws.github.io/madhwa-reels/library.html)
+
+**[Open the interactive explorer](https://balaji4aws.github.io/madhwa-reels/)**: the same reels as a tree, a timeline and a
+sortable table, with views, retention and filters.
 
 [![The explorer: talks and their reels as a tree, with a detail panel](docs/img/explorer-tree.png)](https://balaji4aws.github.io/madhwa-reels/)
 
 [![The explorer: every reel on a timeline, higher means more views](docs/img/explorer-timeline.png)](https://balaji4aws.github.io/madhwa-reels/#v=scatter)
+
+(GitHub cannot run a player or scripts inside this page, so these are pictures; click any of them to open the real
+thing.)
 
 And the overview, drawn by GitHub itself (series, talks, and how many reels came from each):
 

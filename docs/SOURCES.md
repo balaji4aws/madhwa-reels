@@ -6,7 +6,7 @@ YouTube link hasn't been uploaded yet.
 **Date** is the day the reel went public on YouTube (India time). *Goes live
 DATE* means it is uploaded and YouTube will make it public then.
 
-Last published: **2026-12-29, 6 AM IST**. Scheduled through **2027-01-12, 7 PM IST**. Next free slot: 2027-01-13, 7 AM IST.
+Last published: **2026-12-29, 6 PM IST**. Scheduled through **2027-01-12, 7 PM IST**. Next free slot: 2027-01-13, 7 AM IST.
 
 ## See it as a graph
 
@@ -187,7 +187,7 @@ flowchart LR
 | [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 03 · Is This Rice? Ask Rama Rao, Bhima Rao, Shyama Rao | 2026-12-28 | [youtu.be/uCSaMy11rw8](https://youtu.be/uCSaMy11rw8) |
 | [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 04 · Refusing Gold Nobody Offered Is Easy | 2026-12-28 | [youtu.be/2sGT-MwiUIU](https://youtu.be/2sGT-MwiUIU) |
 | [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 05 · Ten Households, Ten Bhikshas, One Madhvacharya | 2026-12-29 | [youtu.be/5cfmpRBQN2g](https://youtu.be/5cfmpRBQN2g) |
-| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 06 · "Just a Sip of Milk" on Ekadashi? | goes live 2026-12-29, 6 PM IST | [youtu.be/J0HWxfiBgt8](https://youtu.be/J0HWxfiBgt8) |
+| [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 06 · "Just a Sip of Milk" on Ekadashi? | 2026-12-29 | [youtu.be/J0HWxfiBgt8](https://youtu.be/J0HWxfiBgt8) |
 | [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 07 · The Free Meal That Cost Shalya the War | goes live 2026-12-30, 6 AM IST | [youtu.be/UX4ocfBnQKQ](https://youtu.be/UX4ocfBnQKQ) |
 | [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 01 · In a Flood, the Grass Survives | goes live 2026-12-30, 6 PM IST | [youtu.be/fe23MqsuzOk](https://youtu.be/fe23MqsuzOk) |
 | [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 02 · You Have the Address. Why Start at 1st Main? | goes live 2026-12-31, 6 AM IST | [youtu.be/FYrmHFdXj7g](https://youtu.be/FYrmHFdXj7g) |
