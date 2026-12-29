@@ -1,7 +1,9 @@
 # Workflow: how a talk becomes reels
 
 This is the pipeline at a high level. How a reel should look is in
-`STYLE.md`; the checks and safeguards are in `GUARDRAILS.md`.
+`STYLE.md`; the checks and safeguards are in `GUARDRAILS.md`. The exact
+commands, settings and scripts are in `BUILD_GUIDE.md`, and the per-talk
+spec file and caption rules are in `REEL_SPEC.md`.
 
 ```
  Talk link

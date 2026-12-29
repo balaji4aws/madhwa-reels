@@ -1,0 +1,312 @@
+# Build guide: from an empty folder to scheduled reels
+
+This guide is written so that a person, or an AI model working for a person,
+can rebuild the whole toolchain from scratch and publish a first reel. The
+scripts themselves are **not** in this repository (see the README for why).
+Every script is therefore described here by what it must do, with the exact
+numbers and commands that the working version uses.
+
+Read in this order: `README.md`, `STYLE.md` (how a reel looks),
+`GUARDRAILS.md` (what is never done), this guide, then `REEL_SPEC.md`
+(the data file each reel is built from).
+
+## 1. What you need
+
+| Need | Notes |
+|---|---|
+| macOS or Linux, 8 GB RAM or more | Building a 40-second reel takes about 15-20 seconds. Local speech recognition is heavier (a 1-hour talk takes 2-5 minutes). |
+| `ffmpeg` and `ffprobe` with `libx264` and `aac` | **No `drawtext` filter is needed.** All text is drawn as transparent PNGs and overlaid. |
+| Python 3.10 or newer | Use one virtual environment for the builder (with Pillow) and a second, isolated one for the YouTube uploader. |
+| Pillow built with **libraqm** | Required for correct Kannada letter shaping. Check with `python -c "from PIL import features; print(features.check('raqm'))"`; it must print `True`. |
+| `yt-dlp` | Downloads talks. Use `--cookies-from-browser chrome` when YouTube asks for a sign-in. |
+| Google API libraries | `google-api-python-client`, `google-auth-oauthlib`, `google-auth`. |
+| Fonts (free, SIL Open Font License) | **Noto Sans** (variable font, Bold instance) for English and **Noto Sans Kannada Bold** for Kannada. The licence forbids nothing here, but keep the font files out of the repository anyway. |
+| A channel icon (square, 160x160 or larger) | Used in the watermark. |
+| A Kannada speech recogniser (optional) | Only for talks whose YouTube captions are missing or poor. We used AI4Bharat IndicConformer (Kannada). Any recogniser that returns timed segments works. |
+
+## 2. Folder layout
+
+Create this next to `README.md`. Everything starting with a dot is kept out of
+Git (`.gitignore` already lists it), because it is large, private or not ours
+to publish.
+
+```
+README.md  docs/                      <- the repository (tracked)
+.sources/<slug>/source.mp4            <- the whole downloaded talk
+.sources/<slug>/source.kn.vtt         <- YouTube Kannada captions, if usable
+.sources/<slug>/source.en.vtt         <- YouTube English captions (rough guide only)
+.work/<slug>/reels.json               <- the spec: one entry per reel (REEL_SPEC.md)
+.work/<slug>/transcript_segments.json <- local ASR output, if used
+.work/<slug>/candidates.md            <- the ranked shortlist of moments
+.reels/<slug>/<slug>_NN_<topic>.mp4   <- finished reels (+ .caption.txt beside each)
+.tools/                               <- the build and check scripts (section 4)
+.assets/                              <- watermark.png, channel icon, fonts/
+.upload/                              <- uploader, client_secret.json, token.json, ledger, log
+```
+
+`<slug>` is a short kebab-case name for one talk, for example
+`kallapura-sundarakanda-day03`. A reel is named `<slug>_NN_<topic>.mp4`, where
+`NN` is a two-digit number assigned once and never reused or renumbered.
+
+## 3. The one-time channel setup (YouTube upload)
+
+Do this once, signed in as the account that owns the channel.
+
+1. In Google Cloud Console create a project. Enable **YouTube Data API v3**
+   and **YouTube Analytics API**.
+2. OAuth consent screen: user type External, add your own Google account as a
+   test user. No need to publish the app.
+3. Credentials: create an **OAuth client ID of type Desktop app**, download the
+   JSON and save it as `.upload/client_secret.json`.
+4. The uploader requests two scopes:
+   - `https://www.googleapis.com/auth/youtube` (upload, and change privacy,
+     schedule or description of a video you already uploaded; the narrower
+     `youtube.upload` scope cannot update a video);
+   - `https://www.googleapis.com/auth/yt-analytics.readonly` (read only:
+     retention, traffic sources, audience).
+5. The first run opens a browser, you pick the channel account, and a
+   `.upload/token.json` is saved. While the Google app is in **Testing**
+   status the token expires after about a week, so the browser sign-in reopens
+   by itself now and then. That is normal.
+6. **Never commit** `client_secret.json`, `token.json`, browser cookies or the
+   upload ledger. If one is ever exposed, reset it in the Cloud Console.
+7. Quota: a fresh project allows about 10,000 units a day and an upload costs
+   about 1,600, so plan on at least 6 uploads a day and ask for more quota if
+   you need it. Reading analytics is cheap.
+
+Channel eligibility to earn money is a separate matter. Read
+`GROWTH_PLAN.md` before applying to the YouTube Partner Program.
+
+## 4. The scripts to write
+
+Put these in `.tools/` (builder and checks), `.upload/` (YouTube) and `.work/`
+(small helpers). Names below are the ones the working project uses; keep them
+if you want the commands in this guide to work as written.
+
+### 4.1 Overlay renderer: `.tools/overlays_lib.py`
+
+All drawing is done with Pillow on a transparent 1080 x 1920 RGBA canvas.
+
+| Constant | Value |
+|---|---|
+| Canvas | `W, H = 1080, 1920` |
+| Accent colour (saffron) | `#F5A623` |
+| Subtitle baseline | `SUB_Y = 1560` (subtitle pill top is `SUB_Y - 18`) |
+| Title | single line, **Noto Sans Bold**, starts at 38 px and shrinks to 32 px if needed; if it still does not fit in `W - 180` pixels, **raise an error** (shorten the title). `TITLE_TOP = 8`. |
+| Title colours | lead text white, key phrase saffron. Dark rounded band behind it (black, alpha 140, corner radius 16, 30 px side padding). A 2 px offset black shadow under the text. |
+| Subtitles | one line, Noto Sans Bold 46 px, white, in a rounded pill (black, alpha 160, corner radius 22, padding 30 px sides and 14 px top and bottom), 2 px offset shadow. Maximum text width `W - 150`. **Never wrap**: if a line is wider, the build fails. |
+| Kannada text | never burned into the picture on the current look. It goes in descriptions and hashtags. (An older bilingual look drew Kannada 46 px above English; the code can still do it but it is not used.) |
+
+Functions: `render_title_line(outdir, lead, main) -> png path`,
+`render_sub_en(outdir, idx, text) -> png path`,
+`en_sub_fits(text) -> bool`, and
+`crop_reframe_filter(src_label, crop_w, crop_h, crop_x, crop_y=0, fill_mode)`.
+
+**The reframe filter** turns the 1920 x 1080 source into 1080 x 1920. With
+`fill_mode="dark"` (what the channel uses now) it is exactly:
+
+```
+color=c=0x0b0f14:s=1080x1920:r=25[reframe_bg];
+[scaled]crop={crop_w}:{crop_h}:{crop_x}:{crop_y},scale=1080:-2[reframe_sharp];
+[reframe_bg][reframe_sharp]overlay=0:0:shortest=1[reframed];
+```
+
+The picture sits at the **top** of the frame (most headroom above the
+speaker), and the plain dark colour fills below it, where the subtitles and
+watermark sit. `fill_mode="mirror_blur"` is the older option: a blurred,
+darkened copy of the whole frame fills the margin instead.
+
+`crop_x` has **no default**. It depends on where the speaker sits in each
+talk's camera framing, so derive it for every talk (section 5, step 4).
+
+### 4.2 Reel builder: `.tools/reel_builder.py`
+
+Usage: `python .tools/reel_builder.py <slug> [NN ...]` (no `NN` builds all).
+It reads `.work/<slug>/reels.json` (see `REEL_SPEC.md`) and, per reel:
+
+1. **Cut** the clip from the source, frame-accurate:
+   `ffmpeg -ss <start> -i source.mp4 -t <end-start> -c:v libx264 -preset fast -crf 16 -c:a aac -b:a 192k -ar 48000 clip.mp4`
+   (`-ss` before `-i`, re-encoded, so the cut is exact).
+2. **Reframe** with the filter above (first `[0:v]scale=1920:1080[scaled]`).
+3. **Render** the title PNG and one subtitle PNG per subtitle line.
+4. **Composite** with ffmpeg `overlay`: title over the whole reel, each
+   subtitle with `enable='between(t,<start>,<end>)'`, then the watermark.
+5. **Fade** the final picture in and out over `FADE = 0.2` seconds
+   (`fade=t=in:st=0:d=0.2,fade=t=out:st=<dur-0.2>:d=0.2`) and the audio the same
+   way (`afade`). Fading the final composited frame makes title, subtitles
+   and watermark fade together.
+6. **Encode:** `-c:v libx264 -profile:v high -pix_fmt yuv420p -r 30 -b:v 6M -maxrate 8M -bufsize 12M -c:a aac -b:a 192k -ar 48000 -movflags +faststart`.
+7. **Write** `.reels/<slug>/<slug>_NN_<topic>.mp4`, a sidecar
+   `<same name>.caption.txt` (format below) and `.work/<slug>/subs_NN.json`
+   (the subtitle texts, for the spelling check).
+8. **Refuse** to build (hard fail) if: the reel is 60 s or longer; a subtitle
+   or title does not fit on one line; the Kannada text fails the orthography
+   check; the cut range contains a glitch.
+9. **Report** the leading and trailing quiet of the *finished* file
+   (`ffmpeg -af silencedetect=noise=-30dB:d=0.1`), then run a glitch scan of
+   the finished file. A tail with 0.1-0.8 s of quiet and no flagged frames is
+   the target.
+
+**Watermark** (`.assets/watermark.png`, 1080 x 1920 transparent): the channel
+icon (48 px square) to the left of the full channel URL in 30 px Noto Sans
+Bold white, in a dark rounded pill, centred, with text at about `y = 1700`.
+Generate it once with a small script (`make_watermark.py`) and look at it on a
+real frame before using it. Optional spec keys: `lower_shift` lifts subtitles
+and watermark together; `reframe: "fit"` is for sources that are not 16:9.
+
+**Caption sidecar format** (`*.caption.txt`):
+
+```
+TITLE
+<title>
+
+DESCRIPTION
+<English description>
+
+<Kannada description>
+
+HASHTAGS
+<English hashtags> <Kannada hashtags>
+```
+
+### 4.3 Checks
+
+| Script | What it must do |
+|---|---|
+| `.tools/glitch_scan.py <video> [--start S --end E] [--fps 5]` | Sample frames at 5 fps (`ffmpeg signalstats`: average luma, saturation, frame-to-frame difference). Flag any run of 0.4 s or more that is **far from the video's usual brightness and colour** (black or solid flashes, "Missing File" or "Media Offline" cards, frozen title cards), and any **frozen** run of 1.5 s or more (almost no change from frame to frame; a live speaker never freezes). Exit code 1 if anything is flagged. Run it on the **whole source** once after download and on every **finished reel**. |
+| `.tools/check_slug.py <slug> [NN ...]` | For each reel: size 1080 x 1920; shorter than 60 s; English spelling (a dictionary plus a list of confirmed Sanskrit and Madhwa spellings, `sanskrit_terms.py`); the cut is not inside a caption sentence; the trailing quiet of the finished file. Exit 1 on any FAIL. |
+| `.tools/kannada_check.py` | `orthography_errors(text)`: a hard fail for broken Kannada script: stray Latin letters, a word starting with a dependent sign, two vowel signs in a row, a doubled virama, a virama followed by a vowel sign. These render as dotted circles on screen. Optionally warn on words that never appear in the speaker's own captions. |
+| `.tools/frame_sheet.py out.png reel.mp4@9 ...` | Put one frame from each reel (`file@seconds`) side by side in one image, so a person can see title, subtitle, watermark and the face at a glance. |
+
+Always **look** at a frame sheet and **listen** to the start and end of the
+first reel of any new talk. Passing numbers alone have been wrong before.
+
+### 4.4 Cut-point tools
+
+A cut must start and end in a real pause so a reel never begins or ends in
+the middle of a word. Captions can be off by up to a second, so measure the
+audio.
+
+| Script | What it must do |
+|---|---|
+| `.work/dips.py <slug> <from_s> <to_s> [dB]` | Compute short-window loudness (10 ms) of the talk's audio between the two times and list the instants that are at least 18 dB below the loudest point of the window, as `time(-dB)`. The best cut points we used were 25-35 dB down. Pick a start at the **end** of a pause and an end **inside** a pause. |
+| `.work/first_words.py <slug> <seconds> <t> [t ...]` | Run speech recognition on the `<seconds>`-long audio window starting at each `t` and print the words. Check the first words after each start and the last words before each end (use `t = end - 3`) to confirm the cut keeps whole words. |
+| `.tools/pauses.py`, `cut_inspect.py`, `clip_cutter.py` | Earlier, caption-based versions of the same idea (silencedetect plus caption boundaries). The two tools above superseded them. |
+| `.tools/vtt2txt.py <file.vtt> [chunk_s]` | Turn a caption file into text chunks tagged with start seconds, to read a whole talk quickly. |
+
+### 4.5 Transcripts
+
+* **Default:** YouTube's own captions (`yt-dlp --write-auto-subs --sub-langs kn,en`).
+  Good for ordinary Kannada speech, weak for verses.
+* **Use a local Kannada recogniser instead** when the captions are missing or
+  the English is a bad machine translation (it happened for several talks).
+  Write `.work/<slug>/transcript_segments.json` as a list of
+  `{"id", "t0", "t1", <text fields>}`, about 10 s per segment; we kept two
+  decodes per segment (`ctc`, `rnnt`) and compared them where a word was in
+  doubt. Also write a readable `transcript_segments.md` with `[mm:ss]` stamps.
+* The recogniser is **noisy**: names and verses are often garbled. Never guess
+  them. Show verses by their meaning, and say "[unclear]" in your notes.
+
+### 4.6 Uploader: `.upload/youtube_upload.py` and `.upload/upload_batch.py`
+
+`youtube_upload.py <reel.mp4> --schedule-daily` must:
+
+* Authorise as in section 3 and cache `token.json`.
+* Parse the `.caption.txt` sidecar into title, description and tags
+  (hashtags without `#`, at most 40; hashtags are also appended to the
+  description).
+* Add ` #Shorts` to the title if missing.
+* Upload with a **resumable** media upload. Video resource: `snippet`
+  (title, description, tags, `categoryId` `"22"`) and `status`
+  (`selfDeclaredMadeForKids: false`). To schedule, set `privacyStatus` to
+  `private` and `publishAt` to an ISO timestamp with the `+05:30` offset;
+  YouTube then publishes the video by itself, so the computer can be off.
+* Pick the next free slot (below), record it in `.upload/schedule_ledger.json`,
+  and print `Video ID: <id>` and `scheduled for YYYY-MM-DD HH:MM`.
+* Other switches the project uses: `--next-slot` (print the next free slot),
+  `--set-privacy ID --privacy public|unlisted|private`,
+  `--update-description ID --caption file.caption.txt`,
+  `--reschedule-pending preview|apply`, and `--delete ID` (only for a video
+  the owner has named, with its id and title confirmed first).
+
+`upload_batch.py <slug> NN [NN ...]` uploads the listed reels one after
+another, appends `slug<TAB>NN<TAB>video_id<TAB>go-live time` to
+`.upload/upload_log.tsv`, and **stops at the first failure** (for example a
+quota error).
+
+**Slots.** Two reels a day, one reel per slot, in India time (IST, UTC+05:30).
+Reels published up to 6 January 2027, 6 AM used 6 AM and 6 PM; from 6 January
+2027, 1 PM the slots are **1 PM and 7 PM** (set `DAILY_SLOTS_IST = ((13, 0), (19, 0))`), because the
+audience is most active 6-9 PM and very quiet 12-8 AM. The "next free slot"
+function must (a) never return a slot already booked, counting both the
+channel's own scheduled videos and the local ledger (YouTube's list lags
+behind a just-scheduled video), and (b) **append to the end of the queue**:
+never slot a new reel in front of ones already booked.
+
+### 4.7 Records and analytics (read-only helpers in `.work/`)
+
+| Script | What it does |
+|---|---|
+| `sources_add.py <slug>` | Adds one row per uploaded reel to `docs/SOURCES.md` from the upload log and `reels.json`, and refreshes the "Last published / scheduled through / next free slot" header line. |
+| `sources_sync_public.py` | Turns "goes live DATE" rows into plain dates once a reel is public. |
+| `list_sched.py` | Lists every scheduled video with its publish time, read live from YouTube. Use it before saying anything about the schedule. |
+| `daily_counts.py YYYY-MM` | Reels per day for a month, to spot gaps. |
+| `channel_stats.py` | Per public reel: views, average view duration and percentage, likes, comments, shares, subscribers gained (YouTube Data API plus Analytics API). |
+| `channel_stats2.py`, `pace_check.py`, `title_patterns.py`, `ypp_progress.py` | Traffic-source split, views by publishing week, median views by title pattern, and progress against the Partner Program thresholds. |
+| `retitle.py` | Changes only the title of listed videos (keeps description, tags and schedule). |
+
+Analytics lag by about a day, so numbers read here run behind Studio.
+
+## 5. The runbook: one talk, start to finish
+
+1. **Link.** The owner gives a YouTube link. Check it is not already used
+   (`grep` the link in `docs/SOURCES.md` and the spec files).
+2. **Download the whole talk**, never a piece:
+   `yt-dlp --cookies-from-browser chrome -f "bv*[height<=1080]+ba/b[height<=1080]" --merge-output-format mp4 -o .sources/<slug>/source.mp4 <url>`.
+   Add `--write-subs --write-auto-subs --sub-langs kn,en` if you want captions.
+   Run `glitch_scan.py` on the whole file.
+3. **Transcript** (section 4.5). Read **all** of it.
+4. **Look at the frames before building.** Take frames at several minutes
+   (`ffmpeg -ss T -i source.mp4 -frames:v 1 ...`) and a cropped preview with
+   the candidate `crop_x`. Find the speaker's face-centre x with a grid
+   (`-vf drawgrid=w=100:h=100:t=1:c=yellow@0.5`) and set
+   `crop_x = face_center_x - crop_w // 2`. Keep the head fully in frame, and
+   keep the crop above any watermark or banner burned into the source
+   (`crop_h` stops the crop there). **Show the owner the frames and wait for
+   a yes** on the first reel of any new speaker, camera or look.
+5. **Pick the moments** (`REEL_SPEC.md`, section "Picking moments"). Seven per
+   talk is the usual count.
+6. **Place the cuts** with `dips.py`, then confirm the words with
+   `first_words.py` at every start and every end.
+7. **Write the spec** `.work/<slug>/reels.json`. Generating it from a small
+   Python script (one script per talk) keeps wording consistent. Validate
+   every subtitle with `en_sub_fits` (and at least 0.9 s on screen) and every
+   Kannada description with `orthography_errors` before building.
+8. **Build** every reel: `python .tools/reel_builder.py <slug>`.
+9. **Check:** `check_slug.py <slug>`, a frame sheet, and a listen to the
+   first reel's start and end.
+10. **Upload and schedule:** `.upload/.venv/bin/python .upload/upload_batch.py <slug> 1 2 3 4 5 6 7`.
+11. **Verify live:** run `list_sched.py` and confirm each video id shows as
+    private with the right publish time. Never report a schedule from memory.
+12. **Record:** `sources_add.py <slug>`, commit `docs/SOURCES.md`, and add
+    anything learned to `CHANGELOG.md`. Do not push to the main branch
+    yourself; the owner pushes.
+
+## 6. Smoke test for a new setup
+
+Before a real talk: build **one** 30-second reel from any talk with a
+hand-made spec, check the frame sheet (title above the head, subtitle in the
+pill at about 80% height, watermark under it, face centred), upload it with
+`--privacy private`, confirm it appears in Studio, then delete it **only if
+the owner agrees**. Fix whatever looks off before doing a whole talk.
+
+## 7. Things an assistant must never do
+
+* Publish, delete, replace or hide a video the owner did not name.
+* Book two reels into one slot, or release many reels at once.
+* Guess a speaker's name or a verse. If the video title and the person on
+  screen disagree, ask the owner.
+* Commit secrets, downloaded talks, finished reels, scripts or fonts.
+* Push to the main branch.
+
+The full list of safeguards is in `GUARDRAILS.md`.

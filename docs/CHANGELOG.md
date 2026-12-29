@@ -27,6 +27,10 @@ What changed and what was learned, newest first. Each rule in `STYLE.md` and
   IST from 6 Jan 2027. Day 3 (quote-led) against Day 2 (statements) is the
   title test. One review is booked for 29 Jan 2027, judged by the rules in
   `GROWTH_PLAN.md`.
+- **The docs now stand alone.** `BUILD_GUIDE.md` and `REEL_SPEC.md` were
+  added, and the README rewritten, so someone else (or their AI model) can
+  rebuild the scripts and run the workflow from this repository alone. The
+  scripts, talks, videos, fonts and logins stay local.
 - **Monetization reality check.** 2,810 subscribers meets the subscriber bar,
   but the Shorts path needs 10M public Shorts views in 90 days (about 2.0M
   now), and Shorts watch hours do not count towards the 4,000-hour path. The
