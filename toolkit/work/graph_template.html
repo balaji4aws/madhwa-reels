@@ -10,6 +10,10 @@ body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-seri
 button,select,input{font:inherit;color:var(--ink)}
 header{display:flex;gap:10px;align-items:center;padding:8px 14px;background:var(--bg2);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .brand{font-weight:700;color:var(--acc);white-space:nowrap}.brand small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+nav.site{display:flex;background:var(--bg3);border-radius:10px;padding:3px}nav.site a{padding:6px 14px;border-radius:8px;text-decoration:none;color:var(--mute)}nav.site a:hover{color:var(--ink)}nav.site a.on{background:var(--acc);color:#111;font-weight:600}
+a,a:visited{color:inherit}
+#viewbar{display:flex;gap:10px;align-items:center;padding:7px 14px;border-bottom:1px solid var(--line);background:var(--bg)}#viewbar .lbl{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em}#viewbar .vh{color:var(--mute);font-size:12.5px}
+#tabs button:focus-visible,.chip:focus-visible,.btn:focus-visible,nav.site a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #tabs{display:flex;background:var(--bg3);border-radius:10px;padding:3px}
 #tabs button{border:0;background:none;padding:6px 14px;border-radius:8px;cursor:pointer;color:var(--mute)}
 #tabs button.on{background:var(--acc);color:#111;font-weight:600}
@@ -57,15 +61,16 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .mini{display:flex;align-items:flex-end;gap:3px;height:70px;margin:6px 0}.mini div{flex:1;background:var(--talk);border-radius:3px 3px 0 0;min-height:2px;cursor:pointer;opacity:.75}.mini div:hover,.mini div.cur{opacity:1;background:var(--acc)}
 .lb{list-style:none;margin:0;padding:0}.lb li{display:flex;gap:8px;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer;align-items:baseline}.lb li:hover{background:var(--bg3)}.lb em{font-style:normal;color:var(--mute);margin-left:auto;font-variant-numeric:tabular-nums}
 #ftog{display:none}
-@media (max-width:700px){#kpis,#filters{display:none}body.showf #kpis{display:flex}body.showf #filters{display:flex}#ftog{display:inline-block}header{gap:6px;padding:6px 8px}#q{flex:1 1 140px}#side{max-height:38%;padding:10px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}th,td{padding:5px 6px}}
+@media (max-width:700px){#kpis,#filters{display:none}#viewbar .vh{display:none}body.showf #kpis{display:flex}body.showf #filters{display:flex}#ftog{display:inline-block}header{gap:6px;padding:6px 8px}#q{flex:1 1 140px}#side{max-height:38%;padding:10px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}th,td{padding:5px 6px}}
 @media (max-width:900px){#side{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:42%;border-left:0;border-top:1px solid var(--line);z-index:20}.brand small{display:none}}
 </style></head><body data-theme="dark">
 <header>
  <div class="brand">__CHANNEL__ reels<small>every talk and the reels cut from it</small></div>
- <nav id="tabs"><button data-v="tree">Tree</button><button data-v="scatter">Timeline</button><button data-v="table">Table</button></nav>
- <input id="q" placeholder="Search reels or talks…  ( / )" autocomplete="off">
- <a class="btn" href="library.html" style="text-decoration:none">▶ Reel library</a><button class="btn" id="ftog">Filters</button><button class="btn" id="theme" title="Light / dark">◐</button><button class="btn" id="share">Copy link</button>
+ <nav class="site"><a href="library.html">Library</a><a class="on" href="index.html" aria-current="page">Explorer</a></nav>
+ <input id="q" placeholder="Search reels or talks…  ( / )" autocomplete="off" aria-label="Search reels or talks">
+ <button class="btn" id="theme" title="Light / dark" aria-label="Light or dark">◐</button>
 </header>
+<div id="viewbar"><span class="lbl">View as</span><nav id="tabs"><button data-v="tree">Tree</button><button data-v="scatter">Timeline</button><button data-v="table">Table</button></nav><span class="vh" id="vhint"></span><span style="flex:1"></span><button class="btn" id="ftog">Filters</button><button class="btn" id="share">Copy link</button></div>
 <div id="kpis"></div>
 <div id="filters"></div>
 <main><div id="stage"></div><aside id="side"></aside></main>
@@ -95,13 +100,14 @@ const rank=r=>{const l=R.filter(x=>x.views!=null).sort((a,b)=>b.views-a.views);r
 function drawKpis(){const v=F.reduce((a,r)=>a+(r.views||0),0),sh=F.reduce((a,r)=>a+(r.shr||0),0),sb=F.reduce((a,r)=>a+(r.subs||0),0);
  const best=F.filter(r=>r.views!=null).sort((a,b)=>b.views-a.views)[0];const tk=new Set(F.map(r=>r.slug)).size;
  $("#kpis").innerHTML=[[F.length+" / "+R.length,"reels shown"],[tk+" / "+T.length,"talks"],[fmt(v),"views"],[fmt(sh),"shares"],[full(sb),"subscribers gained"],[best?fmt(best.views):"–","best reel"]].map(a=>`<div class="kpi"><b>${a[0]}</b><span>${a[1]}</span></div>`).join("")}
-function drawFilters(){const h=[];SER.forEach(s=>h.push(`<span class="chip ${S.series.has(s)?"on":""}" style="--c:${SC[s]}" data-ser="${esc(s)}"><i></i>${esc(s)}</span>`));
- h.push(`<span class="chip ${S.pub?"on":""}" style="--c:#3fb96b" data-st="pub"><i></i>public</span><span class="chip ${S.sch?"on":""}" style="--c:#f5a623" data-st="sch"><i></i>scheduled</span>`);
- h.push(`<label>Colour <select id="fc"><option value="series">series</option><option value="status">status</option><option value="views">views</option></select></label>`);
- h.push(`<label>Size <select id="fs"><option value="views">views</option><option value="shares">shares</option><option value="likes">likes</option><option value="subs">subscribers gained</option><option value="equal">equal</option></select></label>`);
+function drawFilters(){const h=[];SER.forEach(s=>h.push(`<span role="button" tabindex="0" aria-pressed="${S.series.has(s)}" class="chip ${S.series.has(s)?"on":""}" style="--c:${SC[s]}" data-ser="${esc(s)}"><i></i>${esc(s)}</span>`));
+ h.push(`<span role="button" tabindex="0" class="chip ${S.pub?"on":""}" style="--c:#3fb96b" data-st="pub"><i></i>public</span><span role="button" tabindex="0" class="chip ${S.sch?"on":""}" style="--c:#f5a623" data-st="sch"><i></i>scheduled</span>`);
+ if(S.view!=="table")h.push(`<label>Colour <select id="fc"><option value="series">series</option><option value="status">status</option><option value="views">views</option></select></label>`);
+ if(S.view!=="table")h.push(`<label>Size <select id="fs"><option value="views">views</option><option value="shares">shares</option><option value="likes">likes</option><option value="subs">subscribers gained</option><option value="equal">equal</option></select></label>`);
  h.push(`<label>Min views <select id="fm"><option value="0">any</option><option value="100">100+</option><option value="1000">1k+</option><option value="10000">10k+</option><option value="100000">100k+</option></select></label>`);
  $("#filters").innerHTML=h.join("");$("#fc").value=S.color;$("#fs").value=S.size;$("#fm").value=S.min;
  $("#filters").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(c.dataset.ser){const s=c.dataset.ser;S.series.has(s)?S.series.delete(s):S.series.add(s)}else{c.dataset.st==="pub"?S.pub=!S.pub:S.sch=!S.sch}update(true)});
+ $("#filters").querySelectorAll(".chip").forEach(c=>c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.click()}});
  $("#fc").onchange=e=>{S.color=e.target.value;update()};$("#fs").onchange=e=>{S.size=e.target.value;update()};$("#fm").onchange=e=>{S.min=+e.target.value;update(true)}}
 
 /* ---------- side panel ---------- */
@@ -181,7 +187,7 @@ function applyTV(){$("#vp").setAttribute("transform",`translate(${TV.tx},${TV.ty
 function zoomAt(f,cx,cy){const r=$("#tree svg").getBoundingClientRect(),mx=cx-r.left,my=cy-r.top;TV.tx=mx-(mx-TV.tx)*f;TV.ty=my-(my-TV.ty)*f;TV.k=Math.max(.15,Math.min(3,TV.k*f));applyTV()}
 function fitTree(){const ns=TV.ns;if(!ns||!ns.length)return;const sv=$("#tree svg");const W=sv.clientWidth,H=sv.clientHeight;const maxY=Math.max(...ns.map(n=>n.y)),maxX=Math.max(...ns.map(n=>n.x));
  const anyReel=ns.some(n=>n.k==="reel");const wx=maxX+(anyReel?420:320);TV.k=Math.max(.2,Math.min(1.15,Math.min((W-50)/wx,(H-60)/(maxY+50))));TV.tx=24;TV.ty=24+Math.max(0,(H-60-(maxY+30)*TV.k)/2);applyTV()}
-function legendHtml(){if(S.color==="series")return SER.map(s=>`<span><i style="background:${SC[s]}"></i>${esc(s.split(" · ")[0]==="Sundarakanda"?s:s)}</span>`).join("")+`<span>size = ${S.size}</span>`;
+function legendHtml(){if(S.color==="series")return `<span>colours = series (see the chips above)</span><span>size = ${S.size}</span>`;
  if(S.color==="status")return `<span><i style="background:#3fb96b"></i>public</span><span><i style="background:#f5a623"></i>scheduled</span><span>size = ${S.size}</span>`;
  return [10,100,1e3,1e4,1e5,1e6].map(v=>`<span><i style="background:${viewColor(v)}"></i>${fmt(v)}</span>`).join("")+`<span><i style="background:#6b7a8c"></i>no data</span><span>size = ${S.size}</span>`}
 
@@ -219,14 +225,15 @@ function drawTable(){const st=$("#stage");const key=S.sort.k,d=S.sort.d;const va
  st.querySelectorAll("tr.row").forEach(tr=>tr.onclick=()=>select({t:"reel",id:tr.dataset.id}))}
 
 /* ---------- glue ---------- */
-function render(fit){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
+const HINTS={tree:"Click a talk to open its reels",scatter:"Each dot is a reel; higher = more views",table:"Click a column to sort"};
+function render(fit){$("#vhint").textContent=HINTS[S.view]||"";document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
  if(S.view==="tree"){if(!$("#tree"))TV=null;drawTree(fit)}else{TV=null}
  if(S.view==="scatter"){if(!$("#sc"))SV=null;drawScatter()}else{SV=null}
  if(S.view==="table")drawTable()}
 function update(refit){refilter();drawKpis();drawFilters();if(refit&&S.view==="tree"&&TV){drawTree(true)}else render();syncHash()}
 function syncHash(){const p=[`v=${S.view}`];if(S.q)p.push("q="+encodeURIComponent(S.q));if(S.sel)p.push("sel="+S.sel.t+":"+encodeURIComponent(S.sel.id));history.replaceState(null,"","#"+p.join("&"))}
 function readHash(){const h=location.hash.slice(1);if(!h)return;h.split("&").forEach(kv=>{const i=kv.indexOf("="),k=kv.slice(0,i),v=decodeURIComponent(kv.slice(i+1));if(k==="v"&&["tree","scatter","table"].includes(v))S.view=v;if(k==="th"&&(v==="light"||v==="dark"))document.body.dataset.theme=v;if(k==="q"){S.q=v.toLowerCase();$("#q").value=v}if(k==="sel"){const j=v.indexOf(":");S.sel={t:v.slice(0,j),id:v.slice(j+1)};if(S.sel.t==="reel"){const r=byId.get(S.sel.id);if(r)S.openTalk.add(r.slug)}if(S.sel.t==="talk")S.openTalk.add(S.sel.id)}})}
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{S.view=b.dataset.v;TV=null;SV=null;hideTip();render(true);syncHash()});
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{S.view=b.dataset.v;TV=null;SV=null;hideTip();drawFilters();render(true);syncHash()});
 $("#q").oninput=e=>{S.q=e.target.value.trim().toLowerCase();update(true)};
 $("#ftog").onclick=()=>{document.body.classList.toggle("showf");render()};
 $("#theme").onclick=()=>{const d=document.body.dataset.theme==="dark"?"light":"dark";document.body.dataset.theme=d;try{localStorage.setItem("mr-theme",d)}catch(e){}render()};
