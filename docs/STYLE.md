@@ -115,9 +115,10 @@ The Kannada text is checked for broken letters before upload.
 - If the video doesn't name the speaker, the owner is asked. Names are never
   guessed.
 - If the publishing channel's title names a speaker but the person on screen
-  looks different (Sundarakanda Day 5, Dec 2026), the reels are credited to
-  the publishing channel only, with **no speaker name and no speaker
-  hashtag**, until the owner confirms the name.
+  looks different, the owner is asked before the name is used. Until he
+  confirms, the reels are credited to the publishing channel only, with no
+  speaker name and no speaker hashtag. (Sundarakanda Day 5, Dec 2026: the
+  owner confirmed the title was right, and the credit was updated.)
 
 ## 10. Release
 

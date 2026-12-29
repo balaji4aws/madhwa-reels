@@ -31,9 +31,11 @@ What changed and what was learned, newest first. Each rule in `STYLE.md` and
   but the Shorts path needs 10M public Shorts views in 90 days (about 2.0M
   now), and Shorts watch hours do not count towards the 4,000-hour path. The
   reused-content policy is the main risk and applies even with permission.
-- **A speaker mismatch was caught.** Day 5 of the 2016 series is titled for
-  one speaker but shows another man. Reels were credited to the publishing
-  channel only until the name is confirmed.
+- **A speaker mismatch was caught, then resolved.** Day 5 of the 2016 series
+  is titled for Vid. Kallapura Pavamanachar, but the man on screen looked
+  different from Days 1-4. The reels were first credited to the publishing
+  channel only; the owner then confirmed the speaker, and the credit and
+  hashtag were updated on all seven reels.
 
 ## November 2026
 
