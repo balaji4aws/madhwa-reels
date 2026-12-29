@@ -145,7 +145,7 @@ flowchart LR
 | [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 04 · Don't Let Kind Words Stall Good Work | 2026-11-28 | [youtu.be/6BubW-uISk4](https://youtu.be/6BubW-uISk4) |
 | [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 05 · Hanuman Never Praised Himself | 2026-11-28 | [youtu.be/CkKqOg0789I](https://youtu.be/CkKqOg0789I) |
 | [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 06 · Turn Every Task Into Rama's Puja | 2026-11-29 | [youtu.be/bDt8tM4p2B8](https://youtu.be/bDt8tM4p2B8) |
-| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 07 · Sita's Doubt and the Name Sundarakanda | 2026-11-29 | [youtu.be/VFLUcrcceRA](https://youtu.be/VFLUcrcceRA) |
+| [sundarakanda-day01](https://www.youtube.com/watch?v=y99o1suEGv4) | 07 · Sita's Doubt and the Name Sundarakanda | 2026-11-29 | [youtu.be/fGs4fHU7STg](https://youtu.be/fGs4fHU7STg) |
 | [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 01 · Insulted, He Said "Auspicious One" | 2026-11-30 | [youtu.be/bzy9f03Utcs](https://youtu.be/bzy9f03Utcs) |
 | [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 02 · The Day Anger Itself Fainted | 2026-11-30 | [youtu.be/JiIax0cCXis](https://youtu.be/JiIax0cCXis) |
 | [sundarakanda-day02](https://www.youtube.com/watch?v=Jz6sg4h9T8k) | 03 · Hanuman Danced and Kissed His Tail | 2026-12-01 | [youtu.be/7qMkUVwGuMY](https://youtu.be/7qMkUVwGuMY) |
