@@ -102,7 +102,7 @@ speaker, camera or look.
 | [`docs/GUARDRAILS.md`](docs/GUARDRAILS.md) | The checks and safeguards in place, and what is never done without asking. |
 | [`docs/NOTES.md`](docs/NOTES.md) | The speech-to-text models tried so far and what was learned. |
 | [`docs/GROWTH_PLAN.md`](docs/GROWTH_PLAN.md) | The channel's numbers, the growth and monetization plan, what is being tested, and how the one-month review is judged. |
-| [`docs/SOURCES.md`](docs/SOURCES.md) | Every reel made, its source talk and its YouTube link, with an overview graph. An [interactive version](https://htmlpreview.github.io/?https://github.com/balaji4aws/madhwa-reels/blob/main/docs/sources_graph.html) lets you open each talk and see the reels cut from it. |
+| [`docs/SOURCES.md`](docs/SOURCES.md) | Every reel made, its source talk and its YouTube link, with an overview graph. The [interactive explorer](https://balaji4aws.github.io/madhwa-reels/) (GitHub Pages) lets you open each talk and see the reels cut from it, as a tree, a timeline or a table, with views and filters. |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Dated history of decisions and lessons. |
 
 ## What is not in this repository
