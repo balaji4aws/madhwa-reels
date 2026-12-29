@@ -33,44 +33,59 @@ Madhwa (Dvaita) tradition into short vertical videos, called reels, for the
 As of 29 Dec 2026 the channel has **162 reels made from 26 talks**
 (`docs/SOURCES.md`).
 
-## Start here (for a person or an AI model that wants to run this)
+## Start here (for a person, or an AI model working for a person)
 
-This repository holds the **complete written description** of the project: how
-a reel looks, how a talk becomes reels, every rule and safeguard, the exact
-numbers and commands, and the history of what was learned. It does **not**
-hold the scripts, the downloaded talks, the finished videos, the fonts or the
-YouTube login. Those stay on the owner's computer (some are private, some are
-large, and the fonts and talks are not ours to publish). Everything else needed
-to rebuild the working setup is written down.
+This repository holds everything needed to run the project except three things that must stay yours: **the talks**
+(you need the right to clip them: read [`docs/RIGHTS.md`](docs/RIGHTS.md) first), **your YouTube login**, and **the
+fonts**, which the installer downloads for you.
 
-**Reading order**
+**Quick start (about 20 minutes; no YouTube login is needed for the test)**
 
-1. This file.
-2. [`docs/STYLE.md`](docs/STYLE.md): how a reel looks and reads.
-3. [`docs/GUARDRAILS.md`](docs/GUARDRAILS.md): what is checked and what is never done without asking.
-4. [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md): what to install, the scripts to write (with exact settings), the YouTube setup, and a 12-step runbook for one talk.
-5. [`docs/REEL_SPEC.md`](docs/REEL_SPEC.md): the data file each reel is built from, the subtitle and caption rules, and the brief for picking moments.
-6. [`docs/WORKFLOW.md`](docs/WORKFLOW.md), [`docs/NOTES.md`](docs/NOTES.md), [`docs/CHANGELOG.md`](docs/CHANGELOG.md): the pipeline at a glance, the speech-to-text notes, and why each rule exists.
-7. [`docs/GROWTH_PLAN.md`](docs/GROWTH_PLAN.md): the channel's numbers, what is being tested, and the route to earning money on YouTube.
+```bash
+git clone https://github.com/balaji4aws/madhwa-reels.git && cd madhwa-reels
+pip install -r requirements.txt                 # Pillow, numpy, yt-dlp; also install ffmpeg
+python3 scripts/install.py --fonts              # copies toolkit/ into the working folders, downloads Noto Sans
+python3 scripts/doctor.py                       # says exactly what is missing
+# edit config.json: your channel name, URL, icon, publishing slots, speech recogniser
+python3 scripts/make_test_clip.py               # a synthetic 28-second "talk" and its spec
+python3 .assets/make_watermark.py
+python3 .tools/reel_builder.py test-talk 01     # builds .reels/test-talk/test-talk_01_smoke-test-reel.mp4
+python3 .tools/check_slug.py test-talk          # the checks; should print OK
+```
+
+If that works, you can build and check real reels, and (after the one-time setup in `.upload/SETUP.md`) upload them.
+The step-by-step for a real talk is in [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md), section 5.
+
+**What is where**
+
+| Path | What |
+|---|---|
+| `toolkit/` | The working scripts (builder, checks, cut-point tools, transcript tools, uploader, analytics helpers). `scripts/install.py` copies them into the git-ignored working folders `.tools/`, `.upload/`, `.assets/`, `.work/`. |
+| `scripts/` | `install.py`, `doctor.py` (setup check), `make_test_clip.py` (smoke test), `export_toolkit.py` (maintainer: refresh `toolkit/` from the working folders, with a check that nothing private leaks). |
+| `config.example.json` | Your channel's identity, publishing slots and speech recogniser. Copy to `config.json`. |
+| `examples/reels.example.json` | A complete one-reel spec you can copy. |
+| `docs/` | The rules, the guides and the history (below). |
+
+**Reading order for an AI model**
+
+1. This file, then [`docs/RIGHTS.md`](docs/RIGHTS.md).
+2. [`docs/STYLE.md`](docs/STYLE.md) (how a reel looks) and [`docs/GUARDRAILS.md`](docs/GUARDRAILS.md) (what is never done without asking).
+3. [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md) (setup, what each script does, the runbook) and [`docs/REEL_SPEC.md`](docs/REEL_SPEC.md) (the spec file, caption rules, how to pick moments).
+4. [`docs/WORKFLOW.md`](docs/WORKFLOW.md), [`docs/NOTES.md`](docs/NOTES.md), [`docs/CHANGELOG.md`](docs/CHANGELOG.md), [`docs/GROWTH_PLAN.md`](docs/GROWTH_PLAN.md).
 
 **A prompt to give your AI model**
 
-> You are helping me run the Madhwa Reels project from this repository. First
-> read `README.md` and everything under `docs/` in the order the README gives.
-> Then (1) check my computer against `docs/BUILD_GUIDE.md` section 1 and tell
-> me what is missing; (2) write the scripts described in section 4 of that
-> guide into `.tools/`, `.assets/`, `.upload/` and `.work/`, matching the
-> settings exactly, and run the smoke test in section 6 on one talk I choose,
-> showing me the frames before you go on; (3) never publish, delete or replace
-> a video I have not named, never guess a speaker's name or a verse, never
-> commit secrets, and never push to the main branch. Ask me whenever the
-> docs and what you see disagree.
+> You are helping me run the reels project in this repository. Read `README.md`, `docs/RIGHTS.md` and everything
+> else under `docs/` in the order the README gives. Then follow the Quick start: run the installer and
+> `scripts/doctor.py`, fix what it reports, and run the smoke test until `check_slug.py` prints OK and I have seen a
+> frame of the test reel. Do not upload anything. Next, help me fill in `config.json` and, for a real talk I choose,
+> follow `docs/BUILD_GUIDE.md` section 5, showing me the frames before you build and asking before you publish,
+> delete or replace any video. Never guess a speaker's name or a verse, never commit `config.json`, logins, cookies
+> or talks, and never push to my main branch. Ask me whenever the docs and what you see disagree.
 
-**What you must bring yourself:** a YouTube channel, a Google Cloud project
-with its OAuth client (set up as in the build guide), the talks you have the
-right to clip, and the judgement of the person who owns the channel. The
-project is built around a human owner who approves the first reel of every new
-speaker, camera or look.
+**What you must bring yourself:** a YouTube channel, a Google Cloud project with its OAuth client (set up as in
+`.upload/SETUP.md`), talks you have permission to clip, and the judgement of the channel owner. The project assumes a
+human owner who approves the first reel of every new speaker, camera or look.
 
 ## Principles to respect when working on it
 
@@ -95,7 +110,8 @@ speaker, camera or look.
 
 | Doc | Read it for |
 |---|---|
-| [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md) | Everything needed to rebuild the toolchain and publish a first reel: requirements, folder layout, YouTube setup, each script's exact behaviour, the runbook and the smoke test. |
+| [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md) | Requirements, folder layout, YouTube setup, what each script does (with exact settings), the runbook and the smoke test. |
+| [`docs/RIGHTS.md`](docs/RIGHTS.md) | Permission, credit, YouTube's copyright and reused-content rules, and the licence. Read before publishing. |
 | [`docs/REEL_SPEC.md`](docs/REEL_SPEC.md) | The per-talk spec file, subtitle and caption rules, credit rules, and how to pick and rank moments. |
 | [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | How a talk becomes live reels, step by step, at a high level. |
 | [`docs/STYLE.md`](docs/STYLE.md) | Every style rule: framing, text, colours, timing, descriptions, credit. |
@@ -107,8 +123,7 @@ speaker, camera or look.
 
 ## What is not in this repository
 
-The videos, downloaded talks, scripts, fonts and upload login stay on the
-owner's computer. This repository holds the description of the project, in
-enough detail to rebuild them. Never add the YouTube login files
-(`client_secret.json`, `token.json`), browser cookies or the upload ledger to
-this repository, even by accident.
+The downloaded talks, finished videos, fonts, your `config.json` and your YouTube login stay on your own computer
+(they are git-ignored). Never add `client_secret.json`, `token.json`, browser cookies or the upload ledger to a
+repository, even by accident. The code and documents are under the MIT licence (`LICENSE`); the licence does not
+cover any talk, speaker or channel (`docs/RIGHTS.md`).

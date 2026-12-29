@@ -1,4 +1,5 @@
-# Kept locally only, never pushed to GitHub:
+# Working folders, kept locally only, never pushed to GitHub (the shared copy of the
+# scripts lives in toolkit/; scripts/install.py copies it into these folders):
 #   .tools/   the scripts that build and check reels
 #   .assets/  watermark, icon and font
 #   .reels/   finished reels (large .mp4s)

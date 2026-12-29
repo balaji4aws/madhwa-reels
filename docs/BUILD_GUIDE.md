@@ -1,10 +1,11 @@
 # Build guide: from an empty folder to scheduled reels
 
 This guide is written so that a person, or an AI model working for a person,
-can rebuild the whole toolchain from scratch and publish a first reel. The
-scripts themselves are **not** in this repository (see the README for why).
-Every script is therefore described here by what it must do, with the exact
-numbers and commands that the working version uses.
+can set up the whole toolchain and publish a first reel. The working scripts
+are in `toolkit/` and are installed by `scripts/install.py`; the quickest path
+is the **Quick start in the README**. This guide explains what each script
+does, with the exact numbers and commands the working version uses, so you can
+adapt it, check it, or rebuild a part of it.
 
 Read in this order: `README.md`, `STYLE.md` (how a reel looks),
 `GUARDRAILS.md` (what is never done), this guide, then `REEL_SPEC.md`
@@ -77,11 +78,14 @@ Do this once, signed in as the account that owns the channel.
 Channel eligibility to earn money is a separate matter. Read
 `GROWTH_PLAN.md` before applying to the YouTube Partner Program.
 
-## 4. The scripts to write
+## 4. The scripts (already in `toolkit/`)
 
-Put these in `.tools/` (builder and checks), `.upload/` (YouTube) and `.work/`
-(small helpers). Names below are the ones the working project uses; keep them
-if you want the commands in this guide to work as written.
+These are installed into `.tools/` (builder and checks), `.upload/` (YouTube),
+`.assets/` (watermark maker) and `.work/` (small helpers) by
+`python3 scripts/install.py`. Settings that belong to your channel (name, URL,
+icon, title suffix, publishing slots, time zone, speech recogniser) are read
+from `config.json` by `.tools/project_config.py`; nothing is hard-wired.
+The descriptions below say what each script does so you can check or change it.
 
 ### 4.1 Overlay renderer: `.tools/overlays_lib.py`
 
@@ -195,6 +199,17 @@ audio.
 | `.tools/vtt2txt.py <file.vtt> [chunk_s]` | Turn a caption file into text chunks tagged with start seconds, to read a whole talk quickly. |
 
 ### 4.5 Transcripts
+
+*Speech recogniser:* choose it in `config.json` -> `asr.backend`.
+`"none"` runs everything with empty text (for a dry run). `"indic-conformer"`
+uses AI4Bharat's open IndicConformer from Hugging Face (MIT licence, 22 Indian
+languages including Kannada; set `asr.language` to `kn`): run
+`pip install -r requirements-asr.txt`; the first run downloads about 2.5 GB,
+and a long talk takes a while on a laptop (not tested here on a machine
+without a GPU for a whole talk). `"pipeline"` loads your own module from
+`asr.pipeline_path`. Then `python3 .work/transcribe_talk.py <slug>` writes the
+timed segments (about 10 s each, cut at the quietest nearby point), and
+`--dry-run` tests the chunking without a recogniser.
 
 * **Default:** YouTube's own captions (`yt-dlp --write-auto-subs --sub-langs kn,en`).
   Good for ordinary Kannada speech, weak for verses.

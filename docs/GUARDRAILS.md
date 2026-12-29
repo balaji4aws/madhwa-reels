@@ -59,8 +59,10 @@ The builder **refuses** to make a reel if any of these fail:
   before anything is deleted. Downloaded talks and finished reels are kept.
 - If something looks missing, it is checked before assuming it's lost. Once,
   "missing" files had simply been removed by the owner.
-- Videos, talks, scripts and logins stay on the owner's computer, never in
-  this repository.
+- Talks, finished videos, fonts, `config.json` and logins stay on the owner's
+  computer, never in this repository. The scripts are published in `toolkit/`
+  and are checked for private paths and secrets before every export
+  (`scripts/export_toolkit.py`).
 
 ## 6. Safeguards on the rules themselves
 
