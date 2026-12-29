@@ -75,9 +75,6 @@ Do this once, signed in as the account that owns the channel.
    about 1,600, so plan on at least 6 uploads a day and ask for more quota if
    you need it. Reading analytics is cheap.
 
-Channel eligibility to earn money is a separate matter. Read
-`RIGHTS.md` before applying to the YouTube Partner Program.
-
 ## 4. The scripts (already in `toolkit/`)
 
 These are installed into `.tools/` (builder and checks), `.upload/` (YouTube),
@@ -293,7 +290,7 @@ never slot a new reel in front of ones already booked.
 | `list_sched.py` | Lists every scheduled video with its publish time, read live from YouTube. Use it before saying anything about the schedule. |
 | `daily_counts.py YYYY-MM` | Reels per day for a month, to spot gaps. |
 | `channel_stats.py` | Per public reel: views, average view duration and percentage, likes, comments, shares, subscribers gained (YouTube Data API plus Analytics API). |
-| `channel_stats2.py`, `pace_check.py`, `title_patterns.py`, `ypp_progress.py` | Traffic-source split, views by publishing week, median views by title pattern, and progress against the Partner Program thresholds. |
+| `channel_stats2.py`, `pace_check.py`, `title_patterns.py` | Traffic-source split, views by publishing week, and median views by title pattern. |
 | `retitle.py` | Changes only the title of listed videos (keeps description, tags and schedule). |
 
 Analytics lag by about a day, so numbers read here run behind Studio.

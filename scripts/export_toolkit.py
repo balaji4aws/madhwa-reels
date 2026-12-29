@@ -12,10 +12,10 @@ import os, re, shutil, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = os.path.join(ROOT, "toolkit")
-TOOLS_SKIP = {"local_fonts.py", "spec_common.py"}          # fonts are local; spec_common is a legacy, channel-specific helper
+TOOLS_SKIP = {"local_fonts.py", "spec_common.py", "ypp_progress.py"}          # fonts are local; spec_common is a legacy, channel-specific helper
 WORK = ["dips.py", "quiet_dip.py", "first_words.py", "transcribe_talk.py", "build_transcript.py", "vtt_cues.py",
         "sources_add.py", "sources_sync_public.py", "sources_update.py", "list_sched.py", "daily_counts.py",
-        "channel_stats.py", "channel_stats2.py", "pace_check.py", "title_patterns.py", "ypp_progress.py",
+        "channel_stats.py", "channel_stats2.py", "pace_check.py", "title_patterns.py",
         "retitle.py", "build_sources_graph.py", "graph_template.html", "library_template.html", "make_explorer_preview.py", "embed_fix.py", "embeddable_check.py"]
 import getpass
 _ME = [re.escape(x) for x in {getpass.getuser(), os.path.basename(os.path.expanduser("~"))} if x]

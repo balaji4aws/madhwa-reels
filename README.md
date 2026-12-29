@@ -147,9 +147,8 @@ human owner who approves the first reel of every new speaker, camera or look.
 6. **Measure, then change.** The channel's own analytics decide which kinds of
    reel to make more of. Changes are made as tests with a review date and a
    written pass mark, not by feel.
-7. **Use the rules of the platform.** YouTube's monetization policies on
-   reused content apply to this channel. Read `docs/RIGHTS.md` before
-   promising anyone that the channel will earn.
+7. **Use the rules of the platform.** Follow YouTube's copyright and reuse rules
+   (`docs/RIGHTS.md`).
 
 ## Where to read next
 

@@ -19,13 +19,9 @@ institution or channel.
 - Skip passages that attack other traditions, communities or people.
 
 ## 3. YouTube's rules
-- **Copyright:** a claim or strike on a clip can remove the video, and active strikes block the Partner Program.
-- **Reused content (monetization):** YouTube may refuse or remove monetization for a channel whose content is
-  mostly other people's clips without significant original value. **This applies even when you have permission.**
-  Reviewers look at the channel as a whole. Adding translation, a takeaway line, context and your own voice helps; it
-  does not guarantee approval.
-- **Partner Program thresholds** (1,000 subscribers plus 4,000 public long-form watch hours or 10 million Shorts views
-  in 90 days at the time of writing) change. Check YouTube's current page before planning around them.
+- **Copyright:** a claim or strike on a clip can remove the video.
+- **Reused content:** YouTube expects a channel to add real value of its own (translation, context, a takeaway line,
+  your own voice) and not only re-post other people's clips. **Permission from the speaker does not change this.**
 - Do not buy views, subscribers or comments, and do not upload the same reel many times.
 
 ## 4. Safety of your channel
