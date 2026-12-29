@@ -6,13 +6,13 @@ YouTube link hasn't been uploaded yet.
 **Date** is the day the reel went public on YouTube (India time). *Goes live
 DATE* means it is uploaded and YouTube will make it public then.
 
-Last published: **2026-12-29, 6 PM IST**. Scheduled through **2027-01-12, 7 PM IST**. Next free slot: 2027-01-13, 7 AM IST.
+Last published: **2026-12-29, 6 PM IST**. Scheduled through **2027-01-12, 7 PM IST**. Next free slot: 2027-01-13, 1 PM IST.
 
 ## See it as a graph
 
 One talk, many reels. The overview below shows each series, its talks and how many reels came from each. For every
 reel, with views, search and links, open the
-[interactive explorer](https://balaji4aws.github.io/madhwa-reels/) (a tree, a timeline and a sortable table, with views, filters and search; the page is [`index.html`](index.html) and also works offline in any browser).
+[interactive explorer](https://balaji4aws.github.io/madhwa-reels/) (a tree, a timeline and a sortable table, with views, filters and search; the page is [`index.html`](index.html), one file that needs no server).
 
 <!-- graph:start -->
 ```mermaid

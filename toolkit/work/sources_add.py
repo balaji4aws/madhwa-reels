@@ -36,7 +36,18 @@ lines = text.split("\n")
 idx = max(i for i, l in enumerate(lines) if l.startswith("| [") and "youtu.be/" in l)
 lines[idx + 1:idx + 1] = rows
 text = "\n".join(lines)
-nxt = last + timedelta(hours=12)
+sys.path.insert(0, os.path.join(ROOT, ".tools"))
+try:
+    from project_config import slots as _slots
+    _s = sorted(_slots())
+except Exception:
+    _s = [(6, 0), (18, 0)]
+nxt = None
+for _d in (0, 1):
+    for _h, _m in _s:
+        _c = (last + timedelta(days=_d)).replace(hour=_h, minute=_m)
+        if _c > last and nxt is None:
+            nxt = _c
 text = re.sub(r"Scheduled through \*\*[^*]+\*\*\. Next free slot: [^\n]+",
               f"Scheduled through **{last:%Y-%m-%d}, {ampm(last.hour)}**. Next free slot: {nxt:%Y-%m-%d}, {ampm(nxt.hour)}.", text)
 open(DOC, "w", encoding="utf-8").write(text)

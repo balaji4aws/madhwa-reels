@@ -123,7 +123,7 @@ The Kannada text is checked for broken letters before upload.
 ## 10. Release
 
 - **Two reels a day, one reel per slot.** At 6 AM and 6 PM India time up to
-  12 Jan 2027; from 6 Jan 2027 at **1 PM and 7 PM India time** (see
+  6 Jan 2027, 6 AM; from 6 Jan 2027, 1 PM at **1 PM and 7 PM India time** (see
   `GROWTH_PLAN.md`).
   Scheduled ahead on YouTube, which releases them.
 - Instagram is posted by hand, with the same title, description and hashtags.

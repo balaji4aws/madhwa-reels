@@ -9,6 +9,14 @@ This project turns long Kannada devotional talks (pravachanas) from the
 Madhwa (Dvaita) tradition into short vertical videos, called reels, for the
 **Madhwa16** YouTube channel: [youtube.com/@madhwa16](https://www.youtube.com/@madhwa16/).
 
+## What this project shows
+
+One person, a few free tools and an AI model can turn hour-long talks into a steady stream of short, faithful,
+well-made reels. As of 29 Dec 2026 the channel has **162 reels from 26 talks** and about **2.0 million views**; the
+best reel has 432k. This repository shows how it was done and gives you the working scripts, the rules and a test you
+can run in about 20 minutes, so you (or an AI model working for you) can do the same for talks you have permission to
+clip.
+
 ## See every reel
 
 **[Open the reel library](https://balaji4aws.github.io/madhwa-reels/library.html)**: every reel in one collection, best first.
@@ -47,8 +55,7 @@ thing.)
 - Keeps a record of every reel and its source talk, and tracks how the
   channel is doing.
 
-As of 29 Dec 2026 the channel has **162 reels made from 26 talks**
-(`docs/SOURCES.md`).
+Every reel and its source talk are listed in `docs/SOURCES.md`.
 
 ## Start here (for a person, or an AI model working for a person)
 

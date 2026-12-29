@@ -83,11 +83,11 @@ frames and listening to the start and end. See `GUARDRAILS.md`.
 ## 7. Schedule
 
 Reels that pass are uploaded and scheduled on YouTube, **one reel per slot,
-two a day**. YouTube releases them on its own. Up to 12 Jan 2027 the slots
-are 6 AM and 6 PM India time. From 6 Jan 2027 (Kallapura Days 4 and 5 on) the
-slots are **1 PM and 7 PM India time**, because the channel's audience is
-most active 6-9 PM and very quiet 12-8 AM. New uploads are always appended
-after the last booked reel. For a new
+two a day**. YouTube releases them on its own. Reels up to 6 Jan 2027, 6 AM are
+scheduled at 6 AM and 6 PM India time. From 6 Jan 2027, 1 PM (Kallapura Days 4
+and 5 on) the slots are **1 PM and 7 PM India time**, because the channel's
+audience is most active 6-9 PM and very quiet 12-8 AM. New uploads are always
+appended after the last booked reel. For a new
 speaker or a new look, one reel is uploaded first for the owner to review,
 and the rest follow once it's approved. Instagram is posted by hand.
 
