@@ -56,7 +56,7 @@ is written here, so this file is where quality is decided.
 | `num` | Two-digit number given **once**, never renumbered or reused (the finished file is `<slug>_NN_<topic>.mp4`). |
 | `topic` | Kebab-case, 3-8 words, becomes part of the file name. |
 | `start`, `end` | Seconds in the **source**, on measured quiet points. Reel length under 60 s; 30-55 s is the target. |
-| `title_lead`, `title_main` | The on-screen title in two parts: a white lead and a saffron key phrase. **One line only** (about 55 characters at most); the build fails if it does not fit. |
+| `title_lead`, `title_main` | The on-screen title in two parts: a white lead and a saffron key phrase. **One line only**: the real limit is the pixel width (about 55 characters, shrinking the type from 38 px to 32 px); `check_spec.py` and the builder fail with `title too long for one line` if it does not fit. |
 | `subs` | A list of `[text, start_s, end_s]`, with **times relative to the clip start** (0 = first frame of the reel). The first line should start at about 0.0-0.3 s. |
 | `caption` | See section 3. |
 | `extra` (optional) | `{"glitch_ok": [[a,b]], "hold_frames": [[a,b]]}` to waive a known harmless flag. |
@@ -86,7 +86,7 @@ is written here, so this file is where quality is decided.
 
 ## 3. Caption rules (title, description, hashtags, credit)
 
-**YouTube title:** `<lead> <main> 🙏 | Madhwa16` (the uploader adds ` #Shorts`).
+**YouTube title:** `<lead> <main>` plus the `title_suffix` from `config.json` (for example ` 🙏 | Your Channel`); the uploader adds ` #Shorts`.
 Since 29 Dec 2026 prefer a **quote-led** title where the talk allows: a short
 line of what the speaker or a character says, for example `"I Am Never Alone,"
 Said Hanuman`. No clickbait, no all caps, no shock emoji, nothing the talk does
@@ -98,7 +98,7 @@ the credit line, then `Full talk: <url>`. Say "a tradition says" for anything
 that is not in the source text (for example a story told in the Dasa
 tradition, not in Valmiki).
 
-**Description (Kannada):** the same content in **pure Kannada**, ending with
+**Description (Kannada)** *(optional: leave `description_kn` and `hashtags_kn` empty if you do not need it)*: the same content in **pure Kannada**, ending with
 the takeaway as `ಸಾರ: …` and then the Kannada credit line. **No emoji, no
 URLs, no Latin letters** in this text (the orthography check rejects them).
 
@@ -108,7 +108,7 @@ exactly as the publishing channel gives it. If the title names a speaker but
 the person on screen looks different, **ask the owner**; until he confirms,
 credit the publishing channel only and use no speaker name or speaker hashtag.
 
-**Hashtags:** `#Madhwa16` first, then the series and speaker tags
+**Hashtags:** your `base_hashtag` from `config.json` first (for example `#YourChannel`), then the series and speaker tags
 (`#Sundarakanda #Hanuman #<SpeakerName> #VyasarajaMatha #Pravachana #Ramayana
 #Dvaita #Madhva #Devotional`), then `#Shorts`, then one or two topic tags.
 Kannada hashtags separately: `#ಕನ್ನಡ #ಪ್ರವಚನ` plus series and topic tags.

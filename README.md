@@ -43,18 +43,39 @@ fonts**, which the installer downloads for you.
 
 ```bash
 git clone https://github.com/balaji4aws/madhwa-reels.git && cd madhwa-reels
-pip install -r requirements.txt                 # Pillow, numpy, yt-dlp; also install ffmpeg
-python3 scripts/install.py --fonts              # copies toolkit/ into the working folders, downloads Noto Sans
-python3 scripts/doctor.py                       # says exactly what is missing
-# edit config.json: your channel name, URL, icon, publishing slots, speech recogniser
-python3 scripts/make_test_clip.py               # a synthetic 28-second "talk" and its spec
+python3 -m venv .venv && source .venv/bin/activate     # use ONE Python for every command below
+pip install -r requirements.txt                          # Pillow, numpy, yt-dlp (also install ffmpeg yourself)
+python3 scripts/install.py --fonts                       # copies toolkit/ into the working folders, downloads Noto Sans
+python3 scripts/doctor.py                                # says exactly what is missing, and which Python it checked
+# edit config.json (see the table below), then:
+python3 scripts/make_test_clip.py                        # a synthetic 28-second "talk" and its spec
 python3 .assets/make_watermark.py
-python3 .tools/reel_builder.py test-talk 01     # builds .reels/test-talk/test-talk_01_smoke-test-reel.mp4
-python3 .tools/check_slug.py test-talk          # the checks; should print OK
+python3 .tools/reel_builder.py test-talk 01              # builds .reels/test-talk/test-talk_01_smoke-test-reel.mp4
+python3 .tools/check_slug.py test-talk                   # the checks; should print OK
+python3 .tools/frame_sheet.py look.png .reels/test-talk/test-talk_01_smoke-test-reel.mp4@8   # then LOOK at look.png
 ```
 
-If that works, you can build and check real reels, and (after the one-time setup in `.upload/SETUP.md`) upload them.
-The step-by-step for a real talk is in [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md), section 5.
+If you see a title at the top, a subtitle in a dark pill, and your channel address underneath, the toolchain works.
+You can then build and check real reels, and (after the one-time setup in `.upload/SETUP.md`) upload them. The
+step-by-step for a real talk is in [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md), section 5.
+
+**`config.json`: the fields to change** (the file is yours and is git-ignored)
+
+| Field | Set it to |
+|---|---|
+| `channel.name`, `channel.handle`, `channel.url` | Your channel's name, `@handle` and full address (the address is drawn in the watermark). |
+| `channel.icon` | A square channel picture (optional; the watermark skips it if the file is missing). |
+| `title_suffix` | Appended to every YouTube title, for example ` 🙏 | Your Channel`. |
+| `base_hashtag` | The first hashtag on every reel, for example `#YourChannel`. |
+| `slots.times`, `slots.utc_offset` | The two daily publishing times and your time zone. |
+| `asr.backend` | `none` (dry runs), `indic-conformer` (open Kannada model, see the build guide, section 4.5) or `pipeline` (your own). |
+
+**Known limits.** The transcript step is the hardest part: real talks need either YouTube's captions (weak on verses)
+or a large speech model that this project has only tested on its owner's machine. The subtitles are written as
+*meaning, not word-for-word*, by a person or a capable AI model that reads the language. The Kannada checks and
+descriptions (`description_kn`) are optional: leave `description_kn` and `hashtags_kn` empty if you do not need them.
+The test above uses no real talk, so nothing in it needs permission; real talks do (read
+[`docs/RIGHTS.md`](docs/RIGHTS.md)).
 
 **What is where**
 

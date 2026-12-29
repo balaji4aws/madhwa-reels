@@ -13,7 +13,7 @@ def run(*a):
     except Exception:
         return ""
 
-add("PASS" if sys.version_info >= (3, 10) else "FAIL", f"Python {sys.version.split()[0]}", "Use Python 3.10 or newer.")
+add("PASS" if sys.version_info >= (3, 10) else "FAIL", f"Python {sys.version.split()[0]} at {sys.executable}", "Use Python 3.10 or newer. Run EVERY later command with this same interpreter (best: a virtual environment, see the README).")
 for t in ("ffmpeg", "ffprobe"):
     add("PASS" if shutil.which(t) else "FAIL", f"{t} on PATH", "Install ffmpeg (macOS: brew install ffmpeg; Ubuntu: sudo apt install ffmpeg).")
 if shutil.which("ffmpeg"):

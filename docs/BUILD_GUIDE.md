@@ -87,6 +87,18 @@ icon, title suffix, publishing slots, time zone, speech recogniser) are read
 from `config.json` by `.tools/project_config.py`; nothing is hard-wired.
 The descriptions below say what each script does so you can check or change it.
 
+| In `toolkit/` | Installed as | Contains |
+|---|---|---|
+| `toolkit/tools/` | `.tools/` | `reel_builder.py`, `overlays_lib.py`, `check_slug.py`, `check_spec.py`, `glitch_scan.py`, `kannada_check.py`, `frame_sheet.py`, `asr_backend.py`, `project_config.py` and the older caption-based helpers |
+| `toolkit/upload/` | `.upload/` | `youtube_upload.py`, `upload_batch.py`, `SETUP.md` |
+| `toolkit/assets/` | `.assets/` | `make_watermark.py` |
+| `toolkit/work/` | `.work/` | `dips.py`, `first_words.py`, `transcribe_talk.py`, `sources_add.py`, `list_sched.py`, `channel_stats*.py`, `build_sources_graph.py` and the other helpers |
+
+Always run these with the same Python that `scripts/doctor.py` reported (the
+virtual environment from the Quick start). The uploader needs the Google
+libraries, which `python3 scripts/install.py --venv` puts in `.upload/.venv`;
+`upload_batch.py` uses that environment automatically.
+
 ### 4.1 Overlay renderer: `.tools/overlays_lib.py`
 
 All drawing is done with Pillow on a transparent 1080 x 1920 RGBA canvas.
@@ -180,6 +192,7 @@ HASHTAGS
 | `.tools/glitch_scan.py <video> [--start S --end E] [--fps 5]` | Sample frames at 5 fps (`ffmpeg signalstats`: average luma, saturation, frame-to-frame difference). Flag any run of 0.4 s or more that is **far from the video's usual brightness and colour** (black or solid flashes, "Missing File" or "Media Offline" cards, frozen title cards), and any **frozen** run of 1.5 s or more (almost no change from frame to frame; a live speaker never freezes). Exit code 1 if anything is flagged. Run it on the **whole source** once after download and on every **finished reel**. |
 | `.tools/check_slug.py <slug> [NN ...]` | For each reel: size 1080 x 1920; shorter than 60 s; English spelling (a dictionary plus a list of confirmed Sanskrit and Madhwa spellings, `sanskrit_terms.py`); the cut is not inside a caption sentence; the trailing quiet of the finished file. Exit 1 on any FAIL. |
 | `.tools/kannada_check.py` | `orthography_errors(text)`: a hard fail for broken Kannada script: stray Latin letters, a word starting with a dependent sign, two vowel signs in a row, a doubled virama, a virama followed by a vowel sign. These render as dotted circles on screen. Optionally warn on words that never appear in the speaker's own captions. |
+| `.tools/check_spec.py <slug> [NN ...]` | Validates `.work/<slug>/reels.json` **before** building: length under 60 s, every subtitle on one line (the builder's own test) and on screen 0.9 s or more, no overlaps, the title on one line, `description_kn` pure Kannada with no emoji or links, caption fields present. FAIL stops you; WARN is advice. |
 | `.tools/frame_sheet.py out.png reel.mp4@9 ...` | Put one frame from each reel (`file@seconds`) side by side in one image, so a person can see title, subtitle, watermark and the face at a glance. |
 
 Always **look** at a frame sheet and **listen** to the start and end of the
@@ -193,7 +206,7 @@ audio.
 
 | Script | What it must do |
 |---|---|
-| `.work/dips.py <slug> <from_s> <to_s> [dB]` | Compute short-window loudness (10 ms) of the talk's audio between the two times and list the instants that are at least 18 dB below the loudest point of the window, as `time(-dB)`. The best cut points we used were 25-35 dB down. Pick a start at the **end** of a pause and an end **inside** a pause. |
+| `.work/dips.py <slug> <from_s> <to_s> [dB]` (example output: `738.17(-30), 738.81(-19)`; a flat stretch of silence prints once, as `3.45-4.16(-153, flat)`) | Compute short-window loudness (10 ms) of the talk's audio between the two times and list the instants that are at least 18 dB below the loudest point of the window, as `time(-dB)`. The best cut points we used were 25-35 dB down. Pick a start at the **end** of a pause and an end **inside** a pause. |
 | `.work/first_words.py <slug> <seconds> <t> [t ...]` | Run speech recognition on the `<seconds>`-long audio window starting at each `t` and print the words. Check the first words after each start and the last words before each end (use `t = end - 3`) to confirm the cut keeps whole words. |
 | `.tools/pauses.py`, `cut_inspect.py`, `clip_cutter.py` | Earlier, caption-based versions of the same idea (silencedetect plus caption boundaries). The two tools above superseded them. |
 | `.tools/vtt2txt.py <file.vtt> [chunk_s]` | Turn a caption file into text chunks tagged with start seconds, to read a whole talk quickly. |
@@ -221,6 +234,15 @@ timed segments (about 10 s each, cut at the quietest nearby point), and
   doubt. Also write a readable `transcript_segments.md` with `[mm:ss]` stamps.
 * The recogniser is **noisy**: names and verses are often garbled. Never guess
   them. Show verses by their meaning, and say "[unclear]" in your notes.
+* **Reading a noisy transcript, worked example.** A segment may read, roughly,
+  `ಗಂಗೆ ಪ್ರವಾಹ ಜೋರಾಗಿ ಬಂದಾಗ ಸಣ್ಣ ಪುಟ್ಟ ಹುಲ್ಲು ... ಬಗ್ಗಿಬಿಡತ್ತೆ ... ದೊಡ್ಡ ದೊಡ್ಡ ಮರಗಳು ... ಬುಡ ಸಮೇತ ಕಿತ್ಕೊಂಡು ಹೋಗತ್ತೆ`
+  ("when the Ganga floods, small grass bends ... big trees are uprooted"). The
+  first 2-3 seconds of that segment were garbled, so the reel started at the
+  first clear phrase (found with `dips.py`, confirmed with `first_words.py`).
+  A Sanskrit fragment in the middle was unclear, so the subtitle carried only
+  the meaning of the clear sentences. Where the `ctc` and `rnnt` readings of a
+  segment differ, treat that word as unsure. Read the whole talk before picking
+  moments, and have a person who knows the language confirm the first reel.
 
 ### 4.6 Uploader: `.upload/youtube_upload.py` and `.upload/upload_batch.py`
 
@@ -277,8 +299,9 @@ Analytics lag by about a day, so numbers read here run behind Studio.
 
 1. **Link.** The owner gives a YouTube link. Check it is not already used
    (`grep` the link in `docs/SOURCES.md` and the spec files).
-2. **Download the whole talk**, never a piece:
-   `yt-dlp --cookies-from-browser chrome -f "bv*[height<=1080]+ba/b[height<=1080]" --merge-output-format mp4 -o .sources/<slug>/source.mp4 <url>`.
+2. **Download the whole talk**, never a piece (add `--cookies-from-browser chrome`
+   only if YouTube asks you to sign in; it reads your browser's login, so use your own):
+   `yt-dlp -f "bv*[height<=1080]+ba/b[height<=1080]" --merge-output-format mp4 -o .sources/<slug>/source.mp4 <url>`.
    Add `--write-subs --write-auto-subs --sub-langs kn,en` if you want captions.
    Run `glitch_scan.py` on the whole file.
 3. **Transcript** (section 4.5). Read **all** of it.
@@ -294,14 +317,15 @@ Analytics lag by about a day, so numbers read here run behind Studio.
    talk is the usual count.
 6. **Place the cuts** with `dips.py`, then confirm the words with
    `first_words.py` at every start and every end.
-7. **Write the spec** `.work/<slug>/reels.json`. Generating it from a small
-   Python script (one script per talk) keeps wording consistent. Validate
-   every subtitle with `en_sub_fits` (and at least 0.9 s on screen) and every
-   Kannada description with `orthography_errors` before building.
+7. **Write the spec** `.work/<slug>/reels.json` (start from `examples/reels.example.json`). Generating it from a small
+   Python script (one script per talk) keeps wording consistent. Then run
+   `python3 .tools/check_spec.py <slug>`; fix every FAIL before building. (The builder
+   refuses with a message such as `subtitle too long for one line` or
+   `title too long for one line` if one slips through.)
 8. **Build** every reel: `python .tools/reel_builder.py <slug>`.
 9. **Check:** `check_slug.py <slug>`, a frame sheet, and a listen to the
    first reel's start and end.
-10. **Upload and schedule:** `.upload/.venv/bin/python .upload/upload_batch.py <slug> 1 2 3 4 5 6 7`.
+10. **Upload and schedule** (needs the one-time setup in `.upload/SETUP.md` and `python3 scripts/install.py --venv`): `python3 .upload/upload_batch.py <slug> 1 2 3 4 5 6 7`. Upload **one reel first** (`youtube_upload.py <reel.mp4> --privacy private`), look at it in Studio, and only then the rest.
 11. **Verify live:** run `list_sched.py` and confirm each video id shows as
     private with the right publish time. Never report a schedule from memory.
 12. **Record:** `sources_add.py <slug>`, commit `docs/SOURCES.md`, and add

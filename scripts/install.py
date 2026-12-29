@@ -65,4 +65,4 @@ if "--venv" in sys.argv:
     subprocess.run([os.path.join(v, "bin", "python"), "-m", "pip", "install", "-q", "-r",
                     os.path.join(ROOT, "requirements-upload.txt")], check=True)
     print("uploader environment ready at .upload/.venv")
-print("\nnext: pip install -r requirements.txt   (if you have not)\n      python3 scripts/doctor.py")
+print("\nnext: python3 scripts/doctor.py   (then edit config.json)")
