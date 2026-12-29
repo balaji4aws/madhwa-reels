@@ -34,8 +34,14 @@ Scripts (read-only): `.work/channel_stats.py`, `.work/channel_stats2.py`, `.work
 
 Note: pinned comments cannot be set through the API (Studio only), so they stay manual.
 
+## Status on 29 Dec 2026
+- All five Kallapura-series talks (Days 1-5) are built and scheduled; the queue runs to 12 Jan 2027, 7 PM IST.
+- Day 3 titles are quote-led; Day 2 keeps statement titles as the control. Day 4 and 5 use hook-first picks, quote-led titles and a Takeaway line, at 1 PM / 7 PM IST.
+- Day 5 is credited to the Matha only (speaker not confirmed).
+- One-month review: 29 Jan 2027, 10 AM IST (scheduled job).
+
 ## Policy risk (read before applying to YPP)
-The reused-content policy (support.google.com/youtube/answer/1311392) says clips from other creators need substantial added value, and that permission from the original creator does not exempt a channel. Reviewers look at the main theme, most viewed and newest videos. This is the main risk to monetization. The owner decided (29 Dec) not to add his own voice, and not to pursue permissions. Keep adding written value (translation, takeaway, context) and keep the channel About section honest about what it is.
+The reused-content policy (support.google.com/youtube/answer/1311392) says clips from other creators need substantial added value, and that permission from the original creator does not exempt a channel. Reviewers look at the main theme, most viewed and newest videos. This is the main risk to monetization. The owner has little time to add his own voice, so the added value is written: translation, a takeaway line and context in each description. Keep the channel About section honest about what the channel is. Copyright claims or strikes would also block monetization, so keep the channel free of them.
 
 ## Success rules for the one-month review (29 Jan 2027)
 Compare cohorts published 3 Jan - 25 Jan 2027 against the December baseline above. Judge each reel at least 10-14 days after publishing (88% of breakout views come after day one).

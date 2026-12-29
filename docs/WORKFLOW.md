@@ -38,7 +38,23 @@ The transcript is read in full to find moments that **stand on their own**:
 - the high point of a story,
 
 each **under 60 seconds** and ending on a complete thought. Passages that
-attack others are skipped. One talk usually gives five or six reels.
+attack others are skipped. One talk usually gives five to seven reels.
+
+Since 29 Dec 2026 the picks are ranked **hook first**, because the channel's
+own numbers show the breakouts are lessons and comforts a viewer can apply to
+their own life, with a strong line in the first 2-3 seconds (see
+`GROWTH_PLAN.md`):
+
+1. a hook line at the start that makes a stranger stop (a vivid question, a
+   surprising claim, a short quote);
+2. one clear idea the viewer can use or feel (comfort, advice, analogy,
+   humour, a twist);
+3. a clean ending on the punchline;
+4. a clean transcript and no care issues.
+
+Plot-only recaps of events are picked last. For each pick the shortlist also
+gives a quote-led YouTube title, a first caption line that works as the hook,
+and a one-line takeaway for the description.
 
 ## 4. Place the cuts
 
@@ -65,7 +81,11 @@ frames and listening to the start and end. See `GUARDRAILS.md`.
 ## 7. Schedule
 
 Reels that pass are uploaded and scheduled on YouTube, **one reel per slot,
-at 6 AM and 6 PM India time**. YouTube releases them on its own. For a new
+two a day**. YouTube releases them on its own. Up to 12 Jan 2027 the slots
+are 6 AM and 6 PM India time. From 6 Jan 2027 (Kallapura Days 4 and 5 on) the
+slots are **1 PM and 7 PM India time**, because the channel's audience is
+most active 6-9 PM and very quiet 12-8 AM. New uploads are always appended
+after the last booked reel. For a new
 speaker or a new look, one reel is uploaded first for the owner to review,
 and the rest follow once it's approved. Instagram is posted by hand.
 

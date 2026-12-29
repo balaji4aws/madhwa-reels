@@ -51,6 +51,7 @@ Madhwa (Dvaita) tradition into short vertical videos, called reels, for the
 | [`docs/GUARDRAILS.md`](docs/GUARDRAILS.md) | The checks and safeguards in place, and what is never done without asking. |
 | [`docs/NOTES.md`](docs/NOTES.md) | The speech-to-text models tried so far and what was learned. |
 | [`docs/SOURCES.md`](docs/SOURCES.md) | Every reel made, its source talk and its YouTube link. |
+| [`docs/GROWTH_PLAN.md`](docs/GROWTH_PLAN.md) | The channel's numbers, the growth and monetization plan, what is being tested, and how the one-month review is judged. |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Dated history of decisions and lessons. |
 
 ## What is not in this repository

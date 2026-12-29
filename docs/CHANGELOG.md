@@ -3,6 +3,38 @@
 What changed and what was learned, newest first. Each rule in `STYLE.md` and
 `GUARDRAILS.md` traces back to one of these.
 
+## December 2026
+
+- **Two long Sundarakanda series.** Vid. Sathyamurthy Achar Days 1-7 (49
+  reels) and the 2016 series Days 1-5 (35 reels). Each talk gives seven reels,
+  two a day.
+- **A transcript is sometimes not usable.** For some talks YouTube's captions
+  were missing, and for others the English was a bad machine translation. The
+  local Kannada speech model was used instead, and its output is read with
+  care (names and verses are often garbled).
+- **The queue ran dry once** (3-9 Dec): twelve slots passed with no reel. Rule:
+  check the end of the queue before a talk is finished.
+- **Channel analytics, 29 Dec.** Six of 94 reels hold 86% of all views; the
+  median reel has 170 views. The breakouts came 97% from the Shorts feed, all
+  from non-subscribers. Viewing behaviour (retention, swipe-away) is nearly
+  the same on winners and flops, so the gap is how many people YouTube shows a
+  reel to, not how well it holds them. The audience is 99% India and about
+  46% aged 55+. Quote-style titles had the best breakout rate (5 of 15 reached
+  10k views); "Don't..." and "Why..." titles had none. These are small
+  samples.
+- **Changes started:** hook-first moment picking, quote-led titles, first
+  subtitle line as the hook, a Takeaway line, and new slots at 1 PM and 7 PM
+  IST from 6 Jan 2027. Day 3 (quote-led) against Day 2 (statements) is the
+  title test. One review is booked for 29 Jan 2027, judged by the rules in
+  `GROWTH_PLAN.md`.
+- **Monetization reality check.** 2,810 subscribers meets the subscriber bar,
+  but the Shorts path needs 10M public Shorts views in 90 days (about 2.0M
+  now), and Shorts watch hours do not count towards the 4,000-hour path. The
+  reused-content policy is the main risk and applies even with permission.
+- **A speaker mismatch was caught.** Day 5 of the 2016 series is titled for
+  one speaker but shows another man. Reels were credited to the publishing
+  channel only until the name is confirmed.
+
 ## November 2026
 
 - **One reel per slot beats batches.** The first week of YouTube data showed

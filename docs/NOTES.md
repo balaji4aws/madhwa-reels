@@ -14,7 +14,7 @@ computer listening to audio and writing down the words.
 |---|---|---|
 | YouTube's automatic captions | Every talk that has them | **The default.** Free, instant, good enough for ordinary Kannada speech. |
 | Whisper | Tested for more precise cut timing | **Dropped.** No better, and far slower. |
-| Dedicated Kannada models | Tested against YouTube's captions; used when a talk has no captions | **Kept for special cases:** talks without captions, and verses. |
+| Dedicated Kannada models | Tested against YouTube's captions; used when a talk has no captions | **Kept for special cases:** talks without captions, and verses. Used in Dec 2026 for Sundarakanda Day 6 (Sathyamurthy Achar) and Kallapura Days 2-5, where YouTube's captions were missing or a bad machine translation. |
 
 ## 1. YouTube's automatic captions (the default)
 
