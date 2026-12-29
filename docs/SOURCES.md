@@ -8,6 +8,52 @@ DATE* means it is uploaded and YouTube will make it public then.
 
 Last published: **2026-12-29, 6 AM IST**. Scheduled through **2027-01-12, 7 PM IST**. Next free slot: 2027-01-13, 7 AM IST.
 
+## See it as a graph
+
+One talk, many reels. The overview below shows each series, its talks and how many reels came from each. For every
+reel, with views, search and links, open the
+[interactive graph](https://htmlpreview.github.io/?https://github.com/balaji4aws/madhwa-reels/blob/main/docs/sources_graph.html)
+(the file is [`sources_graph.html`](sources_graph.html); it works on its own in any browser).
+
+<!-- graph:start -->
+```mermaid
+flowchart LR
+  CH(["Madhwa16: 162 reels from 26 talks"])
+  CH --> S0["Venkatachala series<br/>7 talks, 43 reels"]
+  S0 --> T0_0["Episode 1<br/>5 reels"]
+  S0 --> T0_1["Episode 2<br/>5 reels"]
+  S0 --> T0_2["Episode 3<br/>5 reels"]
+  S0 --> T0_3["Episode 4<br/>7 reels"]
+  S0 --> T0_4["Episode 5<br/>5 reels"]
+  S0 --> T0_5["Episode 6<br/>9 reels"]
+  S0 --> T0_6["Episode 7<br/>7 reels"]
+  CH --> S1["Other talks<br/>7 talks, 35 reels"]
+  S1 --> T1_0["Madhwacharya avatara<br/>5 reels"]
+  S1 --> T1_1["Satyaparayana mahime<br/>5 reels"]
+  S1 --> T1_2["Madhwajayanti sarkara<br/>3 reels"]
+  S1 --> T1_3["Karthika snana arghya<br/>3 reels"]
+  S1 --> T1_4["Madhwa mata prabhanjanacharya<br/>6 reels"]
+  S1 --> T1_5["Sandhyavandane tulasi prabhanjanacharya<br/>6 reels"]
+  S1 --> T1_6["Divine effects daily rituals<br/>7 reels"]
+  CH --> S2["Sundarakanda · Vid. Sathyamurthy Achar<br/>7 talks, 49 reels"]
+  S2 --> T2_0["Day 1<br/>7 reels"]
+  S2 --> T2_1["Day 2<br/>7 reels"]
+  S2 --> T2_2["Day 3<br/>7 reels"]
+  S2 --> T2_3["Day 4<br/>7 reels"]
+  S2 --> T2_4["Day 5<br/>7 reels"]
+  S2 --> T2_5["Day 6<br/>7 reels"]
+  S2 --> T2_6["Day 7<br/>7 reels"]
+  CH --> S3["Sundarakanda 2016 · Vid. Kallapura Pavamanachar<br/>5 talks, 35 reels"]
+  S3 --> T3_0["Day 1<br/>7 reels"]
+  S3 --> T3_1["Day 2<br/>7 reels"]
+  S3 --> T3_2["Day 3<br/>7 reels"]
+  S3 --> T3_3["Day 4<br/>7 reels"]
+  S3 --> T3_4["Day 5<br/>7 reels"]
+```
+<!-- graph:end -->
+
+## Every reel
+
 | Source | Reel | Date | YouTube |
 |--------|------|------|---------|
 | [venkatachala-ep06](https://www.youtube.com/watch?v=DoHq0Eh9Rvo) | 03 · There's No Friend Like a Mother | 2026-10-23 | [youtu.be/eHx0uUuX354](https://youtu.be/eHx0uUuX354) |

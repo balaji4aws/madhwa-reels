@@ -249,6 +249,7 @@ never slot a new reel in front of ones already booked.
 |---|---|
 | `sources_add.py <slug>` | Adds one row per uploaded reel to `docs/SOURCES.md` from the upload log and `reels.json`, and refreshes the "Last published / scheduled through / next free slot" header line. |
 | `sources_sync_public.py` | Turns "goes live DATE" rows into plain dates once a reel is public. |
+| `build_sources_graph.py` | Reads `docs/SOURCES.md` (and the latest `channel_stats.txt` for views) and writes `docs/sources_graph.html`: one self-contained page (no external scripts) with a collapsible tree *series → talk → reels*, search, zoom and pan, reel size = views, green = public, amber = scheduled, each reel linking to YouTube and each talk to its source video. It also refreshes the Mermaid overview block between `<!-- graph:start -->` and `<!-- graph:end -->` in `SOURCES.md`. Run it after `sources_add.py` (which calls it) and after a fresh `channel_stats.py` pull. |
 | `list_sched.py` | Lists every scheduled video with its publish time, read live from YouTube. Use it before saying anything about the schedule. |
 | `daily_counts.py YYYY-MM` | Reels per day for a month, to spot gaps. |
 | `channel_stats.py` | Per public reel: views, average view duration and percentage, likes, comments, shares, subscribers gained (YouTube Data API plus Analytics API). |
