@@ -1,0 +1,4 @@
+# Builder and checks (Python 3.10+). Also needs ffmpeg and ffprobe on the PATH, and yt-dlp for downloads.
+Pillow>=10.0
+numpy>=1.24
+yt-dlp

@@ -1,0 +1,33 @@
+{
+  "slug": "test-talk",
+  "look": "v2",
+  "speaker": "Test Speaker",
+  "source_title": "Smoke test talk (synthetic video, no real speaker)",
+  "source_url": "https://example.com/test-talk",
+  "note": "Spec for the synthetic clip made by scripts/make_test_clip.py. Copy this file to .work/<your-slug>/reels.json and edit it for a real talk. Field meanings: docs/REEL_SPEC.md.",
+  "crop_x": 680, "crop_w": 560, "crop_h": 930, "fill": "dark",
+  "reels": [
+    {
+      "num": 1,
+      "topic": "smoke-test-reel",
+      "start": 4.0,
+      "end": 20.6,
+      "title_lead": "Smoke Test,",
+      "title_main": "It Works",
+      "subs": [
+        ["Smoke test: this is a sample reel.", 0.3, 3.0],
+        ["One short line at a time,", 3.0, 6.0],
+        ["white text on a dark rounded pill.", 6.0, 9.0],
+        ["Title above, channel address below.", 9.0, 12.5],
+        ["If you can see this, it works.", 12.5, 16.5]
+      ],
+      "caption": {
+        "title": "Smoke Test, It Works \ud83d\ude4f | Your Channel",
+        "description": "A synthetic test reel that checks the whole build. Takeaway: if this builds and the checks pass, your setup is ready for a real talk. \ud83d\ude4f From a synthetic test video. Full talk: https://example.com/test-talk",
+        "description_kn": "",
+        "hashtags": "#YourChannel #Test #Shorts",
+        "hashtags_kn": ""
+      }
+    }
+  ]
+}

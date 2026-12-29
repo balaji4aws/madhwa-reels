@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__CHANNEL__ reels: every talk and the reels cut from it</title>
+<meta name="description" content="Interactive map of the __CHANNEL__ YouTube Shorts: each source talk and every reel cut from it, with views, retention and shares.">
+<style>
+:root{--bg:#0e1319;--bg2:#151c25;--bg3:#1c2531;--ink:#e9eef4;--mute:#92a2b4;--line:#2a3746;--acc:#f5a623;--ok:#3fb96b;--sch:#f5a623;--talk:#6c8cff;--hit:#fff}
+[data-theme=light]{--bg:#f6f4ef;--bg2:#fff;--bg3:#efece4;--ink:#1b232c;--mute:#5d6b7a;--line:#d9d4c7;--acc:#c77700;--ok:#1f9d55;--sch:#d98500;--talk:#3f5fe0;--hit:#000}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+button,select,input{font:inherit;color:var(--ink)}
+header{display:flex;gap:10px;align-items:center;padding:8px 14px;background:var(--bg2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:700;color:var(--acc);white-space:nowrap}.brand small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+#tabs{display:flex;background:var(--bg3);border-radius:10px;padding:3px}
+#tabs button{border:0;background:none;padding:6px 14px;border-radius:8px;cursor:pointer;color:var(--mute)}
+#tabs button.on{background:var(--acc);color:#111;font-weight:600}
+#q{flex:1 1 220px;max-width:340px;padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg)}
+.btn{padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg);cursor:pointer}.btn:hover{border-color:var(--acc)}
+#kpis{display:flex;gap:18px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.kpi b{display:block;font-size:17px}.kpi span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+#filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 14px;border-bottom:1px solid var(--line);background:var(--bg2);font-size:12.5px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;user-select:none;color:var(--mute)}
+.chip.on{color:var(--ink);border-color:var(--c,var(--acc))}.chip i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--acc));display:inline-block;opacity:.35}.chip.on i{opacity:1}
+#filters label{color:var(--mute);display:flex;gap:5px;align-items:center}#filters select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;min-width:0;overflow:hidden}
+#side{width:340px;border-left:1px solid var(--line);background:var(--bg2);overflow:auto;padding:14px}
+svg{width:100%;height:100%;display:block;touch-action:none}
+#tree svg{cursor:grab}
+.link{fill:none;stroke:var(--line);stroke-width:1.4;transition:d .35s ease,opacity .3s}
+.node{transition:transform .35s ease,opacity .3s;cursor:pointer}
+.node circle{stroke:var(--bg);stroke-width:1.6;transition:r .3s}
+.node:hover circle{stroke:var(--hit);stroke-width:2.4}
+.node text{fill:var(--ink);font-size:12.5px;paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
+.node .sub{fill:var(--mute);font-size:11px}
+.node.sel circle{stroke:var(--acc);stroke-width:4}
+.dim{opacity:.18}
+#tip{position:fixed;z-index:30;pointer-events:none;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:260px;box-shadow:0 8px 28px #0006;display:none;font-size:12.5px}
+#tip img{width:100%;border-radius:6px;display:block;margin-bottom:6px}#tip b{display:block}#tip span{color:var(--mute)}
+.ctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}.ctl button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-size:16px}
+#legend{position:absolute;left:12px;bottom:10px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:12px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap;max-width:80%}
+#legend.up{bottom:64px;left:70px}
+#legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}
+.hint{position:absolute;left:12px;top:10px;color:var(--mute);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+#tablewrap{height:100%;overflow:auto}
+th{position:sticky;top:0;background:var(--bg3);text-align:left;padding:8px 10px;cursor:pointer;white-space:nowrap;border-bottom:1px solid var(--line);color:var(--mute);font-weight:600}
+th.sorted{color:var(--acc)}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--bg3)}tr.row.sel td{background:var(--bg3);box-shadow:inset 3px 0 var(--acc)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.bar{height:6px;border-radius:3px;background:var(--acc);display:inline-block;vertical-align:middle;margin-right:6px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+#side h2{margin:0 0 6px;font-size:16px;line-height:1.3}#side h3{margin:14px 0 6px;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+#side img.th{width:100%;border-radius:10px;display:block;margin-bottom:10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.tag{font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--bg3);color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.tile{background:var(--bg3);border-radius:9px;padding:7px 9px}.tile b{display:block;font-size:15px}.tile span{font-size:11px;color:var(--mute)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.btns a{padding:7px 12px;border-radius:9px;background:var(--acc);color:#111;text-decoration:none;font-weight:600}.btns a.alt{background:var(--bg3);color:var(--ink)}
+.mini{display:flex;align-items:flex-end;gap:3px;height:70px;margin:6px 0}.mini div{flex:1;background:var(--talk);border-radius:3px 3px 0 0;min-height:2px;cursor:pointer;opacity:.75}.mini div:hover,.mini div.cur{opacity:1;background:var(--acc)}
+.lb{list-style:none;margin:0;padding:0}.lb li{display:flex;gap:8px;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer;align-items:baseline}.lb li:hover{background:var(--bg3)}.lb em{font-style:normal;color:var(--mute);margin-left:auto;font-variant-numeric:tabular-nums}
+#ftog{display:none}
+@media (max-width:700px){#kpis,#filters{display:none}body.showf #kpis{display:flex}body.showf #filters{display:flex}#ftog{display:inline-block}header{gap:6px;padding:6px 8px}#q{flex:1 1 140px}#side{max-height:38%;padding:10px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}th,td{padding:5px 6px}}
+@media (max-width:900px){#side{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:42%;border-left:0;border-top:1px solid var(--line);z-index:20}.brand small{display:none}}
+</style></head><body data-theme="dark">
+<header>
+ <div class="brand">__CHANNEL__ reels<small>every talk and the reels cut from it</small></div>
+ <nav id="tabs"><button data-v="tree">Tree</button><button data-v="scatter">Timeline</button><button data-v="table">Table</button></nav>
+ <input id="q" placeholder="Search reels or talks…  ( / )" autocomplete="off">
+ <button class="btn" id="ftog">Filters</button><button class="btn" id="theme" title="Light / dark">◐</button><button class="btn" id="share">Copy link</button>
+</header>
+<div id="kpis"></div>
+<div id="filters"></div>
+<main><div id="stage"></div><aside id="side"></aside></main>
+<div id="tip"></div>
+<script>
+window.onerror=function(m,s,l,c){document.documentElement.setAttribute("data-err",m+" @"+l+":"+c)};
+const DATA=__DATA__;const STAMP="__STAMP__";
+const R=DATA.reels,T=DATA.talks,SER=DATA.series;
+const byId=new Map(R.map(r=>[r.id,r])),talkBy=new Map(T.map(t=>[t.slug,t]));
+const SC={};SER.forEach((s,i)=>SC[s]=["#c06cff","#4db3ff","#3fb96b","#f5a623"][i%4]);
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>n==null?"n/a":n>=1e6?(n/1e6).toFixed(2)+"M":n>=1e4?(n/1e3).toFixed(n>=1e5?0:1)+"k":n.toLocaleString("en-IN");
+const full=n=>n==null?"n/a":n.toLocaleString("en-IN");
+const S={view:"tree",q:"",sel:null,series:new Set(SER),pub:true,sch:true,color:"series",size:"views",min:0,sort:{k:"views",d:-1},openTalk:new Set(),openSeries:new Set(SER)};
+const METRIC={views:r=>r.views,shares:r=>r.shr,likes:r=>r.likes,subs:r=>r.subs,equal:r=>1};
+function qmatch(r){if(!S.q)return true;const t=talkBy.get(r.slug);return (r.title+" "+t.name+" "+t.series+" "+r.slug).toLowerCase().includes(S.q)}
+function keep(r){return S.series.has(r.series)&&(r.live?S.pub:S.sch)&&(r.views||0)>=S.min&&(!S.q||qmatch(r))}
+let F=[];function refilter(){F=R.filter(keep)}
+function viewColor(v){if(v==null)return "#6b7a8c";const t=Math.max(0,Math.min(1,Math.log10(Math.max(v,1))/5.8));return `hsl(${215-178*t} ${55+25*t}% ${52+4*t}%)`}
+function colorOf(r){return S.color==="series"?SC[r.series]:S.color==="status"?(r.live?"#3fb96b":"#f5a623"):viewColor(r.views)}
+function maxMetric(){let m=1;R.forEach(r=>{const v=METRIC[S.size](r);if(v>m)m=v});return m}
+function radOf(r,mx){if(S.size==="equal")return 6;const v=METRIC[S.size](r);if(v==null)return 4.5;return 4+13*Math.sqrt(v/mx)}
+const thumb=r=>`https://i.ytimg.com/vi/${r.id}/mqdefault.jpg`;
+const rank=r=>{const l=R.filter(x=>x.views!=null).sort((a,b)=>b.views-a.views);return l.findIndex(x=>x.id===r.id)+1}
+
+/* ---------- header / filters / KPIs ---------- */
+function drawKpis(){const v=F.reduce((a,r)=>a+(r.views||0),0),sh=F.reduce((a,r)=>a+(r.shr||0),0),sb=F.reduce((a,r)=>a+(r.subs||0),0);
+ const best=F.filter(r=>r.views!=null).sort((a,b)=>b.views-a.views)[0];const tk=new Set(F.map(r=>r.slug)).size;
+ $("#kpis").innerHTML=[[F.length+" / "+R.length,"reels shown"],[tk+" / "+T.length,"talks"],[fmt(v),"views"],[fmt(sh),"shares"],[full(sb),"subscribers gained"],[best?fmt(best.views):"–","best reel"]].map(a=>`<div class="kpi"><b>${a[0]}</b><span>${a[1]}</span></div>`).join("")}
+function drawFilters(){const h=[];SER.forEach(s=>h.push(`<span class="chip ${S.series.has(s)?"on":""}" style="--c:${SC[s]}" data-ser="${esc(s)}"><i></i>${esc(s)}</span>`));
+ h.push(`<span class="chip ${S.pub?"on":""}" style="--c:#3fb96b" data-st="pub"><i></i>public</span><span class="chip ${S.sch?"on":""}" style="--c:#f5a623" data-st="sch"><i></i>scheduled</span>`);
+ h.push(`<label>Colour <select id="fc"><option value="series">series</option><option value="status">status</option><option value="views">views</option></select></label>`);
+ h.push(`<label>Size <select id="fs"><option value="views">views</option><option value="shares">shares</option><option value="likes">likes</option><option value="subs">subscribers gained</option><option value="equal">equal</option></select></label>`);
+ h.push(`<label>Min views <select id="fm"><option value="0">any</option><option value="100">100+</option><option value="1000">1k+</option><option value="10000">10k+</option><option value="100000">100k+</option></select></label>`);
+ $("#filters").innerHTML=h.join("");$("#fc").value=S.color;$("#fs").value=S.size;$("#fm").value=S.min;
+ $("#filters").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(c.dataset.ser){const s=c.dataset.ser;S.series.has(s)?S.series.delete(s):S.series.add(s)}else{c.dataset.st==="pub"?S.pub=!S.pub:S.sch=!S.sch}update(true)});
+ $("#fc").onchange=e=>{S.color=e.target.value;update()};$("#fs").onchange=e=>{S.size=e.target.value;update()};$("#fm").onchange=e=>{S.min=+e.target.value;update(true)}}
+
+/* ---------- side panel ---------- */
+function bars(list,cur,onclick){const mx=Math.max(1,...list.map(r=>r.views||0));return `<div class="mini">${list.map(r=>`<div class="${r.id===cur?"cur":""}" data-r="${r.id}" title="${esc(r.title)}: ${full(r.views)}" style="height:${Math.max(3,100*(r.views||0)/mx)}%"></div>`).join("")}</div>`}
+function side(){const el=$("#side");let h="";const s=S.sel;
+ if(s&&s.t==="reel"&&byId.has(s.id)){const r=byId.get(s.id),t=talkBy.get(r.slug),sib=R.filter(x=>x.slug===r.slug).sort((a,b)=>a.num-b.num);
+  const rk=rank(r),nv=R.filter(x=>x.views!=null).length;
+  h=`<img class="th" src="${thumb(r)}" alt="" loading="lazy" onerror="this.style.display='none'"><h2>${esc(r.title)}</h2>
+  <div class="tags"><span class="tag" style="color:${SC[r.series]}">${esc(r.series)}</span><span class="tag">${esc(t.name)} · reel ${String(r.num).padStart(2,"0")}</span><span class="tag">${r.live?"public":"scheduled"} · ${esc(r.when)}</span></div>
+  <div class="tiles"><div class="tile"><b>${fmt(r.views)}</b><span>views</span></div><div class="tile"><b>${r.pct==null?"n/a":r.pct+"%"}</b><span>avg viewed</span></div><div class="tile"><b>${r.dur==null?"n/a":r.dur+"s"}</b><span>avg watch</span></div>
+  <div class="tile"><b>${fmt(r.likes)}</b><span>likes</span></div><div class="tile"><b>${fmt(r.shr)}</b><span>shares</span></div><div class="tile"><b>${fmt(r.subs)}</b><span>subs gained</span></div></div>
+  ${rk?`<p style="color:var(--mute);margin:4px 0">#${rk} of ${nv} reels by views (top ${Math.max(1,Math.round(100*rk/nv))}%)</p>`:""}
+  <div class="btns"><a href="${r.link}" target="_blank" rel="noopener">Watch reel ↗</a><a class="alt" href="${t.url}" target="_blank" rel="noopener">Full talk ↗</a></div>
+  <h3>Views of the ${sib.length} reels from this talk</h3>${bars(sib,r.id)}<p style="color:var(--mute);font-size:12px;margin:0">Click a bar to jump to that reel.</p>`}
+ else if(s&&s.t==="talk"&&talkBy.has(s.id)){const t=talkBy.get(s.id),rs=R.filter(x=>x.slug===t.slug).sort((a,b)=>a.num-b.num);const tv=rs.reduce((a,r)=>a+(r.views||0),0);
+  h=`<h2>${esc(t.name)}</h2><div class="tags"><span class="tag" style="color:${SC[t.series]}">${esc(t.series)}</span><span class="tag">${rs.length} reels</span></div>
+  <div class="tiles"><div class="tile"><b>${fmt(tv)}</b><span>views</span></div><div class="tile"><b>${fmt(rs.reduce((a,r)=>a+(r.shr||0),0))}</b><span>shares</span></div><div class="tile"><b>${full(rs.reduce((a,r)=>a+(r.subs||0),0))}</b><span>subs gained</span></div></div>
+  <div class="btns"><a href="${t.url}" target="_blank" rel="noopener">Open the full talk ↗</a></div><h3>Reels, in talk order</h3>${bars(rs,null)}
+  <ul class="lb">${rs.map(r=>`<li data-r="${r.id}"><span>${String(r.num).padStart(2,"0")} · ${esc(r.title.length>40?r.title.slice(0,39)+"…":r.title)}</span><em>${fmt(r.views)}</em></li>`).join("")}</ul>`}
+ else if(s&&s.t==="series"){const ts=T.filter(t=>t.series===s.id);const rs=R.filter(r=>r.series===s.id);
+  h=`<h2 style="color:${SC[s.id]}">${esc(s.id)}</h2><div class="tiles"><div class="tile"><b>${ts.length}</b><span>talks</span></div><div class="tile"><b>${rs.length}</b><span>reels</span></div><div class="tile"><b>${fmt(rs.reduce((a,r)=>a+(r.views||0),0))}</b><span>views</span></div></div>
+  <h3>Talks</h3><ul class="lb">${ts.map(t=>{const v=R.filter(r=>r.slug===t.slug).reduce((a,r)=>a+(r.views||0),0);return `<li data-t="${t.slug}"><span>${esc(t.name)}</span><em>${fmt(v)} views</em></li>`}).join("")}</ul>`}
+ else{const top=R.filter(r=>r.views!=null).sort((a,b)=>b.views-a.views).slice(0,8);
+  h=`<h2>How to explore</h2><p style="color:var(--mute)">${DATA.totals.talks} talks, ${DATA.totals.reels} reels. <b>Tree</b>: click a talk to open its reels. <b>Timeline</b>: each dot is a reel, higher = more views. <b>Table</b>: sort and compare. Use the filters, search, scroll to zoom, drag to move.</p>
+  <h3>Most-viewed reels</h3><ul class="lb">${top.map((r,i)=>`<li data-r="${r.id}"><span>${i+1}. ${esc(r.title.length>38?r.title.slice(0,37)+"…":r.title)}</span><em>${fmt(r.views)}</em></li>`).join("")}</ul>
+  <p style="color:var(--mute);font-size:12px;margin-top:14px">Numbers from YouTube Analytics as of ${STAMP}; they lag about a day. Scheduled reels have no views yet.</p>`}
+ el.innerHTML=h;
+ el.querySelectorAll("[data-r]").forEach(e=>e.onclick=()=>select({t:"reel",id:e.dataset.r}));el.querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>select({t:"talk",id:e.dataset.t}))}
+function select(sel,noRender){S.sel=sel;if(sel&&sel.t==="reel"){const r=byId.get(sel.id);if(r)S.openTalk.add(r.slug)}if(sel&&sel.t==="talk")S.openTalk.add(sel.id);side();if(!noRender)render();syncHash()}
+
+/* ---------- tooltip ---------- */
+const tip=$("#tip");function showTip(e,r){tip.innerHTML=`<img src="${thumb(r)}" alt="" onerror="this.style.display='none'"><b>${esc(r.title)}</b><span>${esc(talkBy.get(r.slug).name)} · ${esc(r.when)}<br>${fmt(r.views)} views · ${r.pct==null?"":r.pct+"% viewed · "}${fmt(r.shr)} shares</span>`;tip.style.display="block";moveTip(e)}
+function moveTip(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+h>innerHeight-8)y=innerHeight-h-8;tip.style.left=x+"px";tip.style.top=y+"px"}
+const hideTip=()=>tip.style.display="none";
+
+/* ---------- tree view ---------- */
+const NS="http://www.w3.org/2000/svg";let TV=null;
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+function buildTree(){const mx=maxMetric();const root={id:"root",k:"root",name:"__CHANNEL__ reels",ch:[]};const shown=new Set(F.map(r=>r.id));
+ SER.filter(s=>S.series.has(s)).forEach(s=>{const sn={id:"s:"+s,k:"series",name:s,series:s,ch:[],p:root};
+  T.filter(t=>t.series===s).forEach(t=>{const rs=F.filter(r=>r.slug===t.slug).sort((a,b)=>a.num-b.num);if(!rs.length)return;
+   const open=S.openTalk.has(t.slug)||(S.q&&true);const tn={id:"t:"+t.slug,k:"talk",name:t.name,slug:t.slug,series:s,count:rs.length,all:T.length,p:sn,ch:[],rs};
+   tn.val=rs.reduce((a,r)=>a+(METRIC[S.size](r)||0),0);
+   if(open)rs.forEach(r=>tn.ch.push({id:"r:"+r.id,k:"reel",name:String(r.num).padStart(2,"0")+" · "+r.title,r,series:s,p:tn,ch:[]}));sn.ch.push(tn)});
+  if(sn.ch.length)root.ch.push(sn)});
+ root.ch.forEach(sn=>{sn.open=S.openSeries.has(sn.name)||!!S.q});
+ let tmx=1;root.ch.forEach(sn=>sn.ch.forEach(tn=>{if(tn.val>tmx)tmx=tn.val}));return {root,mx,tmx}}
+const XD=[0,250,740,1050],YS=22;
+function layoutTree(T0){let y=0;const out=[];(function go(n,d){n.x=XD[d];const ch=(n.k==="series"&&!n.open)?[]:n.ch;if(!ch.length){n.y=y;y+=YS}else{ch.forEach(c=>go(c,d+1));n.y=(ch[0].y+ch[ch.length-1].y)/2}out.push(n)})(T0.root,0);return out}
+function drawTree(fitNow){const st=$("#stage");if(!TV){st.innerHTML=`<div id="tree" style="height:100%"><svg><g id="vp"><g id="gl"></g><g id="gn"></g></g></svg></div><div class="ctl"><button id="zi">+</button><button id="zo">−</button><button id="zf" title="Fit">⤢</button><button id="zc" title="Collapse all talks">⇤</button><button id="ze" title="Open all talks">⇥</button></div><div id="legend"></div><div class="hint">Click a talk to open its reels · scroll to zoom · drag to move</div>`;
+  TV={tx:30,ty:30,k:1,els:new Map(),pos:new Map()};const sv=$("#tree svg");
+  let drag=null;sv.addEventListener("pointerdown",e=>{if(e.target.closest(".node"))return;drag={x:e.clientX-TV.tx,y:e.clientY-TV.ty};sv.setPointerCapture(e.pointerId)});
+  sv.addEventListener("pointermove",e=>{if(drag){TV.tx=e.clientX-drag.x;TV.ty=e.clientY-drag.y;applyTV()}});sv.addEventListener("pointerup",()=>drag=null);
+  sv.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.deltaY<0?1.12:.89,e.clientX,e.clientY)},{passive:false});
+  $("#zi").onclick=()=>{const r=sv.getBoundingClientRect();zoomAt(1.25,r.left+r.width/2,r.top+r.height/2)};$("#zo").onclick=()=>{const r=sv.getBoundingClientRect();zoomAt(.8,r.left+r.width/2,r.top+r.height/2)};
+  $("#zf").onclick=()=>drawTree(true);$("#zc").onclick=()=>{S.openTalk.clear();drawTree(true)};$("#ze").onclick=()=>{T.forEach(t=>S.openTalk.add(t.slug));drawTree(true)};fitNow=true}
+ const T0=buildTree();const ns=layoutTree(T0);const gl=$("#gl"),gn=$("#gn");const seen=new Set();const hitq=S.q;
+ ns.forEach(n=>{const old=TV.pos.get(n.id);const par=n.p&&TV.pos.get(n.p.id);
+  let e=TV.els.get(n.id);if(!e){const g=el("g",{class:"node"});g.appendChild(el("circle",{r:0}));const tx=el("text",{y:4});g.appendChild(tx);g.appendChild(el("text",{y:4,class:"sub"}));gn.appendChild(g);e={g,n};TV.els.set(n.id,e);
+    const st0=par||{x:n.x,y:n.y};g.style.transform=`translate(${st0.x}px,${st0.y}px)`;g.getBoundingClientRect();
+    g.addEventListener("click",ev=>{ev.stopPropagation();const c=TV.els.get(n.id).n;if(c.k==="reel")select({t:"reel",id:c.r.id});else if(c.k==="talk"){S.openTalk.has(c.slug)?S.openTalk.delete(c.slug):S.openTalk.add(c.slug);select({t:"talk",id:c.slug},true);drawTree()}else if(c.k==="series"){S.openSeries.has(c.name)?S.openSeries.delete(c.name):S.openSeries.add(c.name);select({t:"series",id:c.name},true);drawTree()}});
+    g.addEventListener("dblclick",ev=>{const c=TV.els.get(n.id).n;if(c.k==="talk")open(talkBy.get(c.slug).url,"_blank")});
+    g.addEventListener("mousemove",ev=>{const c=TV.els.get(n.id).n;if(c.k==="reel")showTip(ev,c.r)});g.addEventListener("mouseleave",hideTip)}
+  e.n=n;seen.add(n.id);const g=e.g;g.style.transform=`translate(${n.x}px,${n.y}px)`;g.style.opacity=1;
+  let r=12,col="#e9eef4";if(n.k==="reel"){r=radOf(n.r,T0.mx);col=colorOf(n.r)}else if(n.k==="talk"){r=S.size==="equal"?8:7+9*Math.sqrt((n.val||0)/T0.tmx);col=SC[n.series]}else if(n.k==="series"){r=11;col=SC[n.series]}
+  const c=g.querySelector("circle");c.setAttribute("r",r);c.setAttribute("fill",col);c.setAttribute("fill-opacity",(n.k==="talk"&&n.ch.length===0)||(n.k==="series"&&!n.open)?.55:1);
+  const [t1,t2]=g.querySelectorAll("text");let label=n.name;if(n.k==="reel"&&label.length>44)label=label.slice(0,43)+"…";if(n.k==="series"&&label.length>52)label=label.slice(0,51)+"…";
+  t1.setAttribute("x",r+7);t1.textContent=label;let sub="";if(n.k==="talk")sub=" ("+n.count+(n.count<(T.find(t=>t.slug===n.slug).n)?" of "+T.find(t=>t.slug===n.slug).n:"")+")";else if(n.k==="series")sub=" ("+n.ch.length+" talks)";else if(n.k==="reel")sub=n.r.views==null?"  scheduled":"  "+fmt(n.r.views);
+  t2.setAttribute("x",r+7+t1.getComputedTextLength());t2.textContent=sub;
+  const m=n.k==="reel"?qmatch(n.r):(hitq?(n.k==="talk"?(n.rs.some(qmatch)):true):true);g.classList.toggle("dim",!!hitq&&!m);g.classList.toggle("sel",!!S.sel&&((S.sel.t==="reel"&&n.k==="reel"&&n.r.id===S.sel.id)||(S.sel.t==="talk"&&n.k==="talk"&&n.slug===S.sel.id)));
+  if(n.p&&!(n.p.k==="series"&&!n.p.open)){let p=TV.els.get("L"+n.id);if(!p){p=el("path",{class:"link"});gl.appendChild(p);TV.els.set("L"+n.id,{p,link:true});p=TV.els.get("L"+n.id).p;const a=par||n;p.style.d=`path("M${a.x},${a.y}C${a.x},${a.y} ${a.x},${a.y} ${a.x},${a.y}")`}
+   const a=n.p,mx=(a.x+n.x)/2,d=`M${a.x},${a.y}C${mx},${a.y} ${mx},${n.y} ${n.x},${n.y}`;p.setAttribute("d",d);p.style.d=`path("${d}")`;seen.add("L"+n.id);p.style.opacity=1}});
+ TV.els.forEach((e,id)=>{if(!seen.has(id)){if(e.link){e.p.remove()}else{e.g.remove()}TV.els.delete(id)}});
+ TV.pos=new Map(ns.map(n=>[n.id,{x:n.x,y:n.y}]));TV.ns=ns;
+ $("#legend").innerHTML=legendHtml();applyTV();if(fitNow)fitTree()}
+function applyTV(){$("#vp").setAttribute("transform",`translate(${TV.tx},${TV.ty}) scale(${TV.k})`)}
+function zoomAt(f,cx,cy){const r=$("#tree svg").getBoundingClientRect(),mx=cx-r.left,my=cy-r.top;TV.tx=mx-(mx-TV.tx)*f;TV.ty=my-(my-TV.ty)*f;TV.k=Math.max(.15,Math.min(3,TV.k*f));applyTV()}
+function fitTree(){const ns=TV.ns;if(!ns||!ns.length)return;const sv=$("#tree svg");const W=sv.clientWidth,H=sv.clientHeight;const maxY=Math.max(...ns.map(n=>n.y)),maxX=Math.max(...ns.map(n=>n.x));
+ const anyReel=ns.some(n=>n.k==="reel");const wx=maxX+(anyReel?420:320);TV.k=Math.max(.2,Math.min(1.15,Math.min((W-50)/wx,(H-60)/(maxY+50))));TV.tx=24;TV.ty=24+Math.max(0,(H-60-(maxY+30)*TV.k)/2);applyTV()}
+function legendHtml(){if(S.color==="series")return SER.map(s=>`<span><i style="background:${SC[s]}"></i>${esc(s.split(" · ")[0]==="Sundarakanda"?s:s)}</span>`).join("")+`<span>size = ${S.size}</span>`;
+ if(S.color==="status")return `<span><i style="background:#3fb96b"></i>public</span><span><i style="background:#f5a623"></i>scheduled</span><span>size = ${S.size}</span>`;
+ return [10,100,1e3,1e4,1e5,1e6].map(v=>`<span><i style="background:${viewColor(v)}"></i>${fmt(v)}</span>`).join("")+`<span><i style="background:#6b7a8c"></i>no data</span><span>size = ${S.size}</span>`}
+
+/* ---------- timeline (scatter) ---------- */
+let SV=null;
+function d2t(s){return Date.parse(s+"T12:00:00Z")}
+function drawScatter(){const st=$("#stage");if(!SV){st.innerHTML=`<svg id="sc"></svg><div class="ctl"><button id="sz" title="Reset zoom">⤢</button></div><div id="legend"></div><div class="hint">Each dot is a reel · higher = more views (log scale) · scroll to zoom time · drag to move</div>`;SV={x0:null,x1:null};
+  const sv=$("#sc");let drag=null;sv.addEventListener("pointerdown",e=>{if(e.target.closest(".pt"))return;drag={x:e.clientX,a:SV.x0,b:SV.x1};sv.setPointerCapture(e.pointerId)});
+  sv.addEventListener("pointermove",e=>{if(drag){const W=sv.clientWidth-90,dt=(SV.x1-SV.x0)*(e.clientX-drag.x)/W;SV.x0=drag.a-dt;SV.x1=drag.b-dt;drawScatter()}});sv.addEventListener("pointerup",()=>drag=null);
+  sv.addEventListener("wheel",e=>{e.preventDefault();const r=sv.getBoundingClientRect(),f=(e.clientX-r.left-60)/(r.width-90);const c=SV.x0+(SV.x1-SV.x0)*Math.max(0,Math.min(1,f)),z=e.deltaY<0?.85:1.18;SV.x0=c-(c-SV.x0)*z;SV.x1=c+(SV.x1-c)*z;drawScatter()},{passive:false});
+  $("#sz").onclick=()=>{SV.x0=null;drawScatter()}}
+ const sv=$("#sc"),W=sv.clientWidth,H=sv.clientHeight,L=60,Rr=30,Tp=20,B=46;
+ const all=R.map(r=>d2t(r.date));const lo=Math.min(...all)-4*864e5,hi=Math.max(...all)+4*864e5;if(SV.x0==null){SV.x0=lo;SV.x1=hi}
+ const X=t=>L+(t-SV.x0)/(SV.x1-SV.x0)*(W-L-Rr);const vmax=Math.max(...R.map(r=>r.views||1))*1.6,ymin=10;const Y=v=>Tp+(1-(Math.log10(Math.max(v,ymin))-1)/(Math.log10(vmax)-1))*(H-Tp-B);
+ const g=[];[10,100,1e3,1e4,1e5,1e6].filter(v=>v<=vmax).forEach(v=>g.push(`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" fill="var(--mute)" font-size="11">${fmt(v)}</text>`));
+ const d0=new Date(SV.x0),d1=new Date(SV.x1);const span=(SV.x1-SV.x0)/864e5;const stepDays=span>240?30:span>90?14:span>40?7:1;
+ for(let t=Math.ceil(SV.x0/864e5/stepDays)*stepDays*864e5;t<=SV.x1;t+=stepDays*864e5){const d=new Date(t);g.push(`<line x1="${X(t)}" x2="${X(t)}" y1="${Tp}" y2="${H-B}" stroke="var(--line)" opacity=".5"/><text x="${X(t)}" y="${H-B+16}" text-anchor="middle" fill="var(--mute)" font-size="11">${d.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"})}</text>`)}
+ const nowT=d2t(STAMP);g.push(`<line x1="${X(nowT)}" x2="${X(nowT)}" y1="${Tp}" y2="${H-B}" stroke="var(--acc)" stroke-dasharray="4 4"/><text x="${X(nowT)+6}" y="${Tp+12}" fill="var(--acc)" font-size="11">today</text>`);
+ const mx=maxMetric();const pts=[];const tops=new Set(F.filter(r=>r.views!=null).sort((a,b)=>b.views-a.views).slice(0,6).map(r=>r.id));
+ F.forEach(r=>{const x=X(d2t(r.date));if(x<L-10||x>W-Rr+10)return;const m=!S.q||qmatch(r);const sel=S.sel&&S.sel.t==="reel"&&S.sel.id===r.id;
+  if(r.views==null){pts.push(`<path class="pt" data-id="${r.id}" d="M${x},${H-B-12}l6,6l-6,6l-6,-6z" fill="#f5a623" opacity="${m?.9:.2}"/>`);return}
+  const rr=radOf(r,mx),y=Y(r.views);pts.push(`<circle class="pt" data-id="${r.id}" cx="${x}" cy="${y}" r="${rr}" fill="${colorOf(r)}" fill-opacity="${m?.82:.12}" stroke="${sel?"var(--acc)":"var(--bg)"}" stroke-width="${sel?4:1.2}" style="cursor:pointer"/>`);
+  if(tops.has(r.id)&&m)pts.push(`<text x="${x+rr+5}" y="${y+4}" fill="var(--ink)" font-size="11.5" style="paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none">${esc(r.title.length>34?r.title.slice(0,33)+"…":r.title)}</text>`)});
+ g.push(`<text x="${L}" y="${H-8}" fill="var(--mute)" font-size="11">Diamonds = scheduled reels (no views yet). Views from YouTube Analytics, ${STAMP}.</text>`);
+ sv.innerHTML=g.join("")+pts.join("");
+ sv.querySelectorAll(".pt").forEach(p=>{const r=byId.get(p.dataset.id);p.addEventListener("click",()=>select({t:"reel",id:r.id}));p.addEventListener("mousemove",e=>showTip(e,r));p.addEventListener("mouseleave",hideTip)});
+  $("#legend").className="up";$("#legend").innerHTML=legendHtml()}
+
+/* ---------- table ---------- */
+const COLS=[["title","Reel"],["talk","Talk"],["date","Date"],["views","Views"],["pct","% viewed"],["dur","Avg s"],["likes","Likes"],["shr","Shares"],["subs","Subs"]];
+function drawTable(){const st=$("#stage");const key=S.sort.k,d=S.sort.d;const val=(r)=>key==="title"?r.title.toLowerCase():key==="talk"?talkBy.get(r.slug).name+String(r.num).padStart(3,"0"):key==="date"?r.date:r[key];
+ const rows=F.slice().sort((a,b)=>{const x=val(a),y=val(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x<y?-1:x>y?1:0)*d});const mxv=Math.max(1,...F.map(r=>r.views||0));
+ st.innerHTML=`<div id="tablewrap"><table><thead><tr>${COLS.map(c=>`<th data-k="${c[0]}" class="${key===c[0]?"sorted":""}">${c[1]}${key===c[0]?(d>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr class="row ${S.sel&&S.sel.t==="reel"&&S.sel.id===r.id?"sel":""}" data-id="${r.id}"><td><span class="dot" style="background:${SC[r.series]}"></span>${esc(r.title)}</td><td>${esc(talkBy.get(r.slug).name)} · ${String(r.num).padStart(2,"0")}</td><td>${r.live?r.date:"▸ "+r.date}</td><td class="num"><span class="bar" style="width:${Math.round(60*(r.views||0)/mxv)}px"></span>${fmt(r.views)}</td><td class="num">${r.pct==null?"":r.pct+"%"}</td><td class="num">${r.dur==null?"":r.dur}</td><td class="num">${fmt(r.likes)}</td><td class="num">${fmt(r.shr)}</td><td class="num">${fmt(r.subs)}</td></tr>`).join("")}</tbody></table></div>`;
+ st.querySelectorAll("th").forEach(h=>h.onclick=()=>{const k=h.dataset.k;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:(k==="title"||k==="talk"||k==="date")?1:-1};drawTable()});
+ st.querySelectorAll("tr.row").forEach(tr=>tr.onclick=()=>select({t:"reel",id:tr.dataset.id}))}
+
+/* ---------- glue ---------- */
+function render(fit){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
+ if(S.view==="tree"){if(!$("#tree"))TV=null;drawTree(fit)}else{TV=null}
+ if(S.view==="scatter"){if(!$("#sc"))SV=null;drawScatter()}else{SV=null}
+ if(S.view==="table")drawTable()}
+function update(refit){refilter();drawKpis();drawFilters();if(refit&&S.view==="tree"&&TV){drawTree(true)}else render();syncHash()}
+function syncHash(){const p=[`v=${S.view}`];if(S.q)p.push("q="+encodeURIComponent(S.q));if(S.sel)p.push("sel="+S.sel.t+":"+encodeURIComponent(S.sel.id));history.replaceState(null,"","#"+p.join("&"))}
+function readHash(){const h=location.hash.slice(1);if(!h)return;h.split("&").forEach(kv=>{const i=kv.indexOf("="),k=kv.slice(0,i),v=decodeURIComponent(kv.slice(i+1));if(k==="v"&&["tree","scatter","table"].includes(v))S.view=v;if(k==="th"&&(v==="light"||v==="dark"))document.body.dataset.theme=v;if(k==="q"){S.q=v.toLowerCase();$("#q").value=v}if(k==="sel"){const j=v.indexOf(":");S.sel={t:v.slice(0,j),id:v.slice(j+1)};if(S.sel.t==="reel"){const r=byId.get(S.sel.id);if(r)S.openTalk.add(r.slug)}if(S.sel.t==="talk")S.openTalk.add(S.sel.id)}})}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{S.view=b.dataset.v;TV=null;SV=null;hideTip();render(true);syncHash()});
+$("#q").oninput=e=>{S.q=e.target.value.trim().toLowerCase();update(true)};
+$("#ftog").onclick=()=>{document.body.classList.toggle("showf");render()};
+$("#theme").onclick=()=>{const d=document.body.dataset.theme==="dark"?"light":"dark";document.body.dataset.theme=d;try{localStorage.setItem("mr-theme",d)}catch(e){}render()};
+$("#share").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{$("#share").textContent="Copied ✓";setTimeout(()=>$("#share").textContent="Copy link",1400)})};
+addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}else if(e.key==="Escape"){$("#q").blur();S.sel=null;side();render();syncHash()}});
+addEventListener("resize",()=>{if(S.view==="tree"&&TV)fitTree();else if(S.view==="scatter")drawScatter()});
+try{const t=localStorage.getItem("mr-theme");if(t)document.body.dataset.theme=t}catch(e){}
+readHash();refilter();drawKpis();drawFilters();side();render(true);
+</script></body></html>

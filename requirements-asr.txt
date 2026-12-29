@@ -1,0 +1,6 @@
+# Optional: open Kannada speech recogniser (asr.backend = "indic-conformer"). Large downloads.
+torch
+torchaudio
+transformers
+onnx==1.20.1
+onnxruntime==1.20.1

@@ -25,3 +25,5 @@ docs/.review-*.md
 
 # Tool caches
 .ruff_cache/
+.venv/
+config.json

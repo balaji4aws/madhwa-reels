@@ -1,0 +1,19 @@
+{
+  "_comment": "Copy to config.json and edit. config.json stays on your computer (it is git-ignored).",
+  "channel": {
+    "name": "Your Channel",
+    "handle": "@yourchannel",
+    "url": "https://www.youtube.com/@yourchannel",
+    "icon": ".assets/channel_icon.jpg"
+  },
+  "title_suffix": " \ud83d\ude4f | Your Channel",
+  "base_hashtag": "#YourChannel",
+  "youtube": { "category_id": "22", "made_for_kids": false },
+  "slots": { "utc_offset": "+05:30", "times": ["13:00", "19:00"] },
+  "asr": {
+    "backend": "none",
+    "_backends": "none | indic-conformer (Hugging Face, see docs/BUILD_GUIDE.md section 4.5) | pipeline (your own module)",
+    "language": "kn",
+    "pipeline_path": ""
+  }
+}
