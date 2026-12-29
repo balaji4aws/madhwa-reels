@@ -20,10 +20,22 @@ if not chrome:
     print("no Chrome/Chromium found; previews not refreshed")
     sys.exit(0)
 os.makedirs(OUT, exist_ok=True)
-shots = [("explorer-tree.png", "v=tree&sel=talk:sundarakanda-day04"), ("explorer-timeline.png", "v=scatter")]
-for name, frag in shots:
+shots = [("explorer-tree.png", "index.html", "v=tree&sel=talk:sundarakanda-day04", 900), ("explorer-timeline.png", "index.html", "v=scatter", 900),
+         ("library.png", "library.html", "sort=views", 1000)]
+for name, page, frag, height in shots:
     dst = os.path.join(OUT, name)
     subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
-                    "--window-size=1500,900", "--virtual-time-budget=6000", f"--screenshot={dst}",
-                    f"file://{INDEX}#{frag}"], capture_output=True, timeout=120)
+                    f"--window-size=1500,{height}", "--virtual-time-budget=12000", f"--screenshot={dst}",
+                    f"file://{os.path.join(ROOT, 'docs', page)}#{frag}"], capture_output=True, timeout=180)
     print("wrote", os.path.relpath(dst, ROOT), os.path.getsize(dst) // 1024, "KB")
+
+# convert to jpeg: the library picture is big, so keep it small for the README (ffmpeg is already a requirement)
+big = os.path.join(OUT, "library.png")
+small = os.path.join(OUT, "library.jpg")
+if os.path.exists(big):
+    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", big, "-q:v", "4", small], capture_output=True)
+    if r.returncode == 0 and os.path.exists(small):
+        os.remove(big)
+        print("wrote docs/img/library.jpg", os.path.getsize(small) // 1024, "KB")
+    else:
+        print("could not convert the library picture:", r.stderr.decode()[:200])

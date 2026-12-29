@@ -97,6 +97,9 @@ for sname in ser_order:
 payload = {"series": ser_order, "talks": talks, "reels": reels, "totals": {"talks": n_src, "reels": n_reels}}
 page = open(TEMPLATE, encoding="utf-8").read().replace("__DATA__", json.dumps(payload, ensure_ascii=False)).replace("__STAMP__", stamp).replace("__CHANNEL__", CHANNEL)
 open(OUT, "w", encoding="utf-8").write(page)
+_lib = open(os.path.join(ROOT, ".work", "library_template.html"), encoding="utf-8").read()
+open(os.path.join(ROOT, "docs", "library.html"), "w", encoding="utf-8").write(
+    _lib.replace("__DATA__", json.dumps(payload, ensure_ascii=False)).replace("__STAMP__", stamp).replace("__CHANNEL__", CHANNEL))
 open(OLD, "w", encoding="utf-8").write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=index.html"><title>Moved</title><a href="index.html">Open the reels explorer</a>\n')
 
 # Mermaid overview (renders natively on GitHub): series -> talks, with reel counts
