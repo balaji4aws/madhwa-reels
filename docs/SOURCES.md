@@ -6,7 +6,7 @@ YouTube link hasn't been uploaded yet.
 **Date** is the day the reel went public on YouTube (India time). *Goes live
 DATE* means it is uploaded and YouTube will make it public then.
 
-Last published: **2026-12-29, 6 AM IST**. Scheduled through **2027-01-06, 6 AM IST**. Next free slot: 2027-01-06, 6 PM IST.
+Last published: **2026-12-29, 6 AM IST**. Scheduled through **2027-01-12, 7 PM IST**. Next free slot: 2027-01-13, 7 AM IST.
 
 | Source | Reel | Date | YouTube |
 |--------|------|------|---------|
@@ -158,6 +158,20 @@ Last published: **2026-12-29, 6 AM IST**. Scheduled through **2027-01-06, 6 AM I
 | [kallapura-sundarakanda-day03](https://www.youtube.com/watch?v=pOV2KLXK06M) | 05 · Kali Waited Twelve Years for One Slip | goes live 2027-01-05, 6 AM IST | [youtu.be/ba2ektM4XQg](https://youtu.be/ba2ektM4XQg) |
 | [kallapura-sundarakanda-day03](https://www.youtube.com/watch?v=pOV2KLXK06M) | 06 · "My Child Must Have Left It Here" | goes live 2027-01-05, 6 PM IST | [youtu.be/FO8AsVRpglI](https://youtu.be/FO8AsVRpglI) |
 | [kallapura-sundarakanda-day03](https://www.youtube.com/watch?v=pOV2KLXK06M) | 07 · "I'm a Monkey. What Else Would I Break?" | goes live 2027-01-06, 6 AM IST | [youtu.be/7BWpwLavQ-U](https://youtu.be/7BWpwLavQ-U) |
+| [kallapura-sundarakanda-day05](https://www.youtube.com/watch?v=EXwBuPCTaQQ) | 01 · "We Know It's Wrong. So Why Do We Do It?" | goes live 2027-01-06, 1 PM IST | [youtu.be/V3caDmZe68s](https://youtu.be/V3caDmZe68s) |
+| [kallapura-sundarakanda-day05](https://www.youtube.com/watch?v=EXwBuPCTaQQ) | 02 · "Because You Spat, I Bathed 108 Times" | goes live 2027-01-06, 7 PM IST | [youtu.be/Y8mXASlD3jU](https://youtu.be/Y8mXASlD3jU) |
+| [kallapura-sundarakanda-day05](https://www.youtube.com/watch?v=EXwBuPCTaQQ) | 03 · Calm Looks Like Weakness. It Is Strength | goes live 2027-01-07, 1 PM IST | [youtu.be/-fElisKx0ds](https://youtu.be/-fElisKx0ds) |
+| [kallapura-sundarakanda-day05](https://www.youtube.com/watch?v=EXwBuPCTaQQ) | 04 · "Please Don't Go," Begged Everyone in Hell | goes live 2027-01-07, 7 PM IST | [youtu.be/lPZFy7RhgqI](https://youtu.be/lPZFy7RhgqI) |
+| [kallapura-sundarakanda-day05](https://www.youtube.com/watch?v=EXwBuPCTaQQ) | 05 · "Ayyo, Paapa": Two Words That Doubled His Merit | goes live 2027-01-08, 1 PM IST | [youtu.be/mhv0sbrzQzo](https://youtu.be/mhv0sbrzQzo) |
+| [kallapura-sundarakanda-day05](https://www.youtube.com/watch?v=EXwBuPCTaQQ) | 06 · Serving Salt Is a Big Job Too | goes live 2027-01-08, 7 PM IST | [youtu.be/fEtUHU8KOjo](https://youtu.be/fEtUHU8KOjo) |
+| [kallapura-sundarakanda-day05](https://www.youtube.com/watch?v=EXwBuPCTaQQ) | 07 · "Like a Cow After Her Calf," Said Dhruva | goes live 2027-01-09, 1 PM IST | [youtu.be/2FnpprnTD1Q](https://youtu.be/2FnpprnTD1Q) |
+| [kallapura-sundarakanda-day04](https://www.youtube.com/watch?v=elCt6ls5y4o) | 01 · "It's Only a Notice. If You've Paid, Ignore It" | goes live 2027-01-09, 7 PM IST | [youtu.be/iGZg3xHGs_g](https://youtu.be/iGZg3xHGs_g) |
+| [kallapura-sundarakanda-day04](https://www.youtube.com/watch?v=elCt6ls5y4o) | 02 · "It Went Well? God Did It? I Was Up at 4:30!" | goes live 2027-01-10, 1 PM IST | [youtu.be/upfaPuvBOkc](https://youtu.be/upfaPuvBOkc) |
+| [kallapura-sundarakanda-day04](https://www.youtube.com/watch?v=elCt6ls5y4o) | 03 · Don't Slap the Postman for Bad News | goes live 2027-01-10, 7 PM IST | [youtu.be/qIo4aPQ0zKA](https://youtu.be/qIo4aPQ0zKA) |
+| [kallapura-sundarakanda-day04](https://www.youtube.com/watch?v=elCt6ls5y4o) | 04 · "Whatever You Give Him, He Gives Back" | goes live 2027-01-11, 1 PM IST | [youtu.be/tuFSsP3YeNU](https://youtu.be/tuFSsP3YeNU) |
+| [kallapura-sundarakanda-day04](https://www.youtube.com/watch?v=elCt6ls5y4o) | 05 · The Cassette Got the Merit. What Did You Get? | goes live 2027-01-11, 7 PM IST | [youtu.be/HZamqM2jaJc](https://youtu.be/HZamqM2jaJc) |
+| [kallapura-sundarakanda-day04](https://www.youtube.com/watch?v=elCt6ls5y4o) | 06 · "What Did You Do?" Yama Will Ask | goes live 2027-01-12, 1 PM IST | [youtu.be/JIpJJmpG3aE](https://youtu.be/JIpJJmpG3aE) |
+| [kallapura-sundarakanda-day04](https://www.youtube.com/watch?v=elCt6ls5y4o) | 07 · Just Say "Krishna" When You Wake Up | goes live 2027-01-12, 7 PM IST | [youtu.be/OEsWzcxTeLU](https://youtu.be/OEsWzcxTeLU) |
 
 ## Unused good moments (candidates for future reels)
 
