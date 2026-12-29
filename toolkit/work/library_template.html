@@ -38,6 +38,7 @@ h2.grp small{color:var(--mute);font-weight:400;font-size:12.5px}h2.grp a{font-si
 #empty{padding:60px;text-align:center;color:var(--mute)}
 @media (max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}header{padding:8px 10px}main{padding:4px 10px 50px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body.embed{background:transparent}body.embed header{position:static;background:transparent;border-bottom:0;padding-top:4px}body.embed .brand{display:none}body.embed #filters{border-bottom:0}body.embed main{padding-bottom:20px}
 </style></head><body data-theme="dark">
 <header>
  <div class="brand">__CHANNEL__ reels<small>watch every reel</small></div>
@@ -90,6 +91,12 @@ $("#sort").onchange=e=>{S.sort=e.target.value;S.seed=Math.random();render();hash
 $("#theme").onclick=()=>{const d=document.body.dataset.theme==="dark"?"light":"dark";document.body.dataset.theme=d;try{localStorage.setItem("mr-theme",d)}catch(e){}};
 try{const t=localStorage.getItem("mr-theme");if(t)document.body.dataset.theme=t}catch(e){}
 location.hash.slice(1).split("&").forEach(kv=>{const i=kv.indexOf("=");if(i<0)return;const k=kv.slice(0,i),v=decodeURIComponent(kv.slice(i+1));if(k==="q"){S.q=v.toLowerCase();$("#q").value=v}if(k==="sort"&&["new","old","views","shares","shuffle"].includes(v)){S.sort=v;$("#sort").value=v}if(k==="th")document.body.dataset.theme=v});
+(function(){const P=new URLSearchParams(location.search);if(P.get("embed")==="1"||/(^|&)embed=1/.test(location.hash.slice(1)))document.body.classList.add("embed");
+ const th=P.get("theme");if(th==="light"||th==="dark")document.body.dataset.theme=th;
+ const q=P.get("q");if(q){S.q=q.toLowerCase();$("#q").value=q}const so=P.get("sort");if(so&&["new","old","views","shares","shuffle"].includes(so)){S.sort=so;$("#sort").value=so}
+ const se=P.get("series");if(se){const hit=SER.filter(s=>s.toLowerCase().includes(se.toLowerCase()));if(hit.length)S.series=new Set(hit)}})();
 filters();render();
+(function(){if(window.parent===window)return;let last=0;const send=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(h!==last){last=h;parent.postMessage({type:"madhwa16-library-height",height:h},"*")}};
+ if("ResizeObserver" in window)new ResizeObserver(send).observe(document.body);addEventListener("load",send);setTimeout(send,300)})();
 (function(){const m=location.hash.match(/play=([A-Za-z0-9_-]{11})/);if(!m)return;const c=document.querySelector('a.card[data-id="'+m[1]+'"]');if(c){c.scrollIntoView({block:"center"});setTimeout(()=>start(c),400)}})();
 </script></body></html>
