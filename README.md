@@ -26,51 +26,6 @@ sortable table, with views, retention and filters.
 (GitHub cannot run a player or scripts inside this page, so these are pictures; click any of them to open the real
 thing.)
 
-And the overview, drawn by GitHub itself (series, talks, and how many reels came from each):
-
-<!-- graph:start -->
-```mermaid
-flowchart LR
-  CH(["Madhwa16: 162 reels from 26 talks"])
-  CH --> S0["Venkatachala series<br/>7 talks, 43 reels"]
-  S0 --> T0_0["Venkatachala · Episode 1<br/>5 reels"]
-  S0 --> T0_1["Venkatachala · Episode 2<br/>5 reels"]
-  S0 --> T0_2["Venkatachala · Episode 3<br/>5 reels"]
-  S0 --> T0_3["Venkatachala · Episode 4<br/>7 reels"]
-  S0 --> T0_4["Venkatachala · Episode 5<br/>5 reels"]
-  S0 --> T0_5["Venkatachala · Episode 6<br/>9 reels"]
-  S0 --> T0_6["Venkatachala · Episode 7<br/>7 reels"]
-  CH --> S1["Madhwacharya Avatara<br/>1 talks, 5 reels"]
-  S1 --> T1_0["Madhwacharya Avatara<br/>5 reels"]
-  CH --> S2["Satyaparayana Mahime<br/>1 talks, 5 reels"]
-  S2 --> T2_0["Satyaparayana Mahime<br/>5 reels"]
-  CH --> S3["Madhwa Mata · Prabhanjanacharya<br/>1 talks, 6 reels"]
-  S3 --> T3_0["Madhwa Mata · Prabhanjanacharya<br/>6 reels"]
-  CH --> S4["Sandhyavandane &amp; Tulasi · Prabhanjanacharya<br/>1 talks, 6 reels"]
-  S4 --> T4_0["Sandhyavandane &amp; Tulasi · Prabhanjanacharya<br/>6 reels"]
-  CH --> S5["Madhwajayanti · Sarkara<br/>1 talks, 3 reels"]
-  S5 --> T5_0["Madhwajayanti · Sarkara<br/>3 reels"]
-  CH --> S6["Karthika Snana &amp; Arghya<br/>1 talks, 3 reels"]
-  S6 --> T6_0["Karthika Snana &amp; Arghya<br/>3 reels"]
-  CH --> S7["Divine Effects of Daily Rituals<br/>1 talks, 7 reels"]
-  S7 --> T7_0["Divine Effects of Daily Rituals<br/>7 reels"]
-  CH --> S8["Sundarakanda · Vid. Sathyamurthy Achar<br/>7 talks, 49 reels"]
-  S8 --> T8_0["Sathyamurthy · Day 1<br/>7 reels"]
-  S8 --> T8_1["Sathyamurthy · Day 2<br/>7 reels"]
-  S8 --> T8_2["Sathyamurthy · Day 3<br/>7 reels"]
-  S8 --> T8_3["Sathyamurthy · Day 4<br/>7 reels"]
-  S8 --> T8_4["Sathyamurthy · Day 5<br/>7 reels"]
-  S8 --> T8_5["Sathyamurthy · Day 6<br/>7 reels"]
-  S8 --> T8_6["Sathyamurthy · Day 7<br/>7 reels"]
-  CH --> S9["Sundarakanda 2016 · Vid. Kallapura Pavamanachar<br/>5 talks, 35 reels"]
-  S9 --> T9_0["Kallapura · Day 1<br/>7 reels"]
-  S9 --> T9_1["Kallapura · Day 2<br/>7 reels"]
-  S9 --> T9_2["Kallapura · Day 3<br/>7 reels"]
-  S9 --> T9_3["Kallapura · Day 4<br/>7 reels"]
-  S9 --> T9_4["Kallapura · Day 5<br/>7 reels"]
-```
-<!-- graph:end -->
-
 ## Why it exists
 
 - The talks carry practical, timeless teaching, but most run an hour or more.

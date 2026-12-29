@@ -122,7 +122,7 @@ for i, (s, slugs) in enumerate(sorted(series.items(), key=lambda kv: rank.index(
         mm.append('  S%d --> T%d_%d["%s<br/>%d reels"]' % (i, i, j, html.escape(nice(slug) if series_of(slug) != "Other talks" else nice(slug), quote=False), len(sources[slug]["reels"])))
 mm.append("```")
 block = "<!-- graph:start -->\n" + "\n".join(mm) + "\n<!-- graph:end -->"
-for _path in (DOC, os.path.join(ROOT, "README.md")):
+for _path in (DOC,):
     if not os.path.exists(_path):
         continue
     _t = open(_path, encoding="utf-8").read()
