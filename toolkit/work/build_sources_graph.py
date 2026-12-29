@@ -75,7 +75,7 @@ def nice(slug):
         return f"Sathyamurthy \u00b7 Day {int(m[1])}"
     if slug.startswith("venkatachala") and m:
         return f"Venkatachala \u00b7 Episode {int(m[1])}"
-    return slug.replace("-", " ").capitalize()
+    return TALK_NAMES.get(slug, slug.replace("-", " ").capitalize())
 
 
 series = {}
