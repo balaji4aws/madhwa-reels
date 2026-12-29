@@ -17,7 +17,10 @@ WORK = ["dips.py", "quiet_dip.py", "first_words.py", "transcribe_talk.py", "buil
         "sources_add.py", "sources_sync_public.py", "sources_update.py", "list_sched.py", "daily_counts.py",
         "channel_stats.py", "channel_stats2.py", "pace_check.py", "title_patterns.py", "ypp_progress.py",
         "retitle.py", "build_sources_graph.py", "graph_template.html"]
-BAD = re.compile(r"/Users/|venkyb|balaji4aws|client_secret\.json\"|AIza|ya29\.|GOCSPX|refresh_token\"\s*:", re.I)
+import getpass
+_ME = [re.escape(x) for x in {getpass.getuser(), os.path.basename(os.path.expanduser("~"))} if x]
+# private paths, this computer's user name, and secret-looking strings
+BAD = re.compile("|".join([r"/Users/", r"/home/\w+/", r"C:\\Users"] + _ME + [r"AIza", r"ya29\.", r"GOCSPX", r'refresh_token"\s*:']), re.I)
 ALLOW_LINES = re.compile(r"client_secret\.json")           # the file NAME may be mentioned in docs and code
 
 plan = []
