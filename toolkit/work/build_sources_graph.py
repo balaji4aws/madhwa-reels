@@ -46,6 +46,17 @@ for line in text.splitlines():
         "live": not live, "id": vid, "link": link, "stats": views.get(vid)})
 
 
+TALK_NAMES = {
+    "madhwacharya-avatara": "Madhwacharya Avatara",
+    "satyaparayana-mahime": "Satyaparayana Mahime",
+    "madhwa-mata-prabhanjanacharya": "Madhwa Mata \u00b7 Prabhanjanacharya",
+    "sandhyavandane-tulasi-prabhanjanacharya": "Sandhyavandane & Tulasi \u00b7 Prabhanjanacharya",
+    "madhwajayanti-sarkara": "Madhwajayanti \u00b7 Sarkara",
+    "karthika-snana-arghya": "Karthika Snana & Arghya",
+    "divine-effects-daily-rituals": "Divine Effects of Daily Rituals",
+}
+
+
 def series_of(slug):
     if slug.startswith("kallapura-sundarakanda"):
         return "Sundarakanda 2016 · Vid. Kallapura Pavamanachar"
@@ -53,7 +64,7 @@ def series_of(slug):
         return "Sundarakanda · Vid. Sathyamurthy Achar"
     if slug.startswith("venkatachala"):
         return "Venkatachala series"
-    return "Other talks"
+    return TALK_NAMES.get(slug, slug.replace("-", " ").capitalize())
 
 
 def nice(slug):
@@ -70,7 +81,7 @@ def nice(slug):
 series = {}
 for slug in order:
     series.setdefault(series_of(slug), []).append(slug)
-rank = ["Venkatachala series", "Other talks", "Sundarakanda · Vid. Sathyamurthy Achar", "Sundarakanda 2016 · Vid. Kallapura Pavamanachar"]
+rank = ["Venkatachala series"] + list(TALK_NAMES.values()) + ["Sundarakanda · Vid. Sathyamurthy Achar", "Sundarakanda 2016 · Vid. Kallapura Pavamanachar"]
 n_src = len(order)
 n_reels = sum(len(sources[x]["reels"]) for x in order)
 stamp = datetime.date.today().isoformat()
