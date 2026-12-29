@@ -16,7 +16,7 @@ TOOLS_SKIP = {"local_fonts.py", "spec_common.py"}          # fonts are local; sp
 WORK = ["dips.py", "quiet_dip.py", "first_words.py", "transcribe_talk.py", "build_transcript.py", "vtt_cues.py",
         "sources_add.py", "sources_sync_public.py", "sources_update.py", "list_sched.py", "daily_counts.py",
         "channel_stats.py", "channel_stats2.py", "pace_check.py", "title_patterns.py", "ypp_progress.py",
-        "retitle.py", "build_sources_graph.py", "graph_template.html"]
+        "retitle.py", "build_sources_graph.py", "graph_template.html", "make_explorer_preview.py"]
 import getpass
 _ME = [re.escape(x) for x in {getpass.getuser(), os.path.basename(os.path.expanduser("~"))} if x]
 # private paths, this computer's user name, and secret-looking strings

@@ -108,7 +108,15 @@ for i, (s, slugs) in enumerate(sorted(series.items(), key=lambda kv: rank.index(
         mm.append('  S%d --> T%d_%d["%s<br/>%d reels"]' % (i, i, j, html.escape(nice(slug) if series_of(slug) != "Other talks" else nice(slug), quote=False), len(sources[slug]["reels"])))
 mm.append("```")
 block = "<!-- graph:start -->\n" + "\n".join(mm) + "\n<!-- graph:end -->"
-if "<!-- graph:start -->" in text:
-    text = re.sub(r"<!-- graph:start -->.*?<!-- graph:end -->", lambda m: block, text, flags=re.S)
-    open(DOC, "w", encoding="utf-8").write(text)
+for _path in (DOC, os.path.join(ROOT, "README.md")):
+    if not os.path.exists(_path):
+        continue
+    _t = open(_path, encoding="utf-8").read()
+    if "<!-- graph:start -->" in _t:
+        _t = re.sub(r"<!-- graph:start -->.*?<!-- graph:end -->", lambda m: block, _t, flags=re.S)
+        open(_path, "w", encoding="utf-8").write(_t)
+_prev = os.path.join(ROOT, ".work", "make_explorer_preview.py")
+if os.path.exists(_prev):
+    import subprocess
+    subprocess.run([sys.executable, _prev], check=False)
 print("wrote", OUT, f"({n_src} talks, {n_reels} reels, {len(views)} with analytics)")

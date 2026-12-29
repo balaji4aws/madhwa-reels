@@ -9,6 +9,55 @@ This project turns long Kannada devotional talks (pravachanas) from the
 Madhwa (Dvaita) tradition into short vertical videos, called reels, for the
 **Madhwa16** YouTube channel: [youtube.com/@madhwa16](https://www.youtube.com/@madhwa16/).
 
+## See every reel
+
+**[Open the interactive explorer](https://balaji4aws.github.io/madhwa-reels/)**: every talk and the reels cut from it, as
+a tree, a timeline and a sortable table, with views, filters and search. (GitHub cannot run it inside this page, so
+here are two pictures of it; click either one to open the real thing.)
+
+[![The explorer: talks and their reels as a tree, with a detail panel](docs/img/explorer-tree.png)](https://balaji4aws.github.io/madhwa-reels/)
+
+[![The explorer: every reel on a timeline, higher means more views](docs/img/explorer-timeline.png)](https://balaji4aws.github.io/madhwa-reels/#v=scatter)
+
+And the overview, drawn by GitHub itself (series, talks, and how many reels came from each):
+
+<!-- graph:start -->
+```mermaid
+flowchart LR
+  CH(["Madhwa16: 162 reels from 26 talks"])
+  CH --> S0["Venkatachala series<br/>7 talks, 43 reels"]
+  S0 --> T0_0["Venkatachala · Episode 1<br/>5 reels"]
+  S0 --> T0_1["Venkatachala · Episode 2<br/>5 reels"]
+  S0 --> T0_2["Venkatachala · Episode 3<br/>5 reels"]
+  S0 --> T0_3["Venkatachala · Episode 4<br/>7 reels"]
+  S0 --> T0_4["Venkatachala · Episode 5<br/>5 reels"]
+  S0 --> T0_5["Venkatachala · Episode 6<br/>9 reels"]
+  S0 --> T0_6["Venkatachala · Episode 7<br/>7 reels"]
+  CH --> S1["Other talks<br/>7 talks, 35 reels"]
+  S1 --> T1_0["Madhwacharya avatara<br/>5 reels"]
+  S1 --> T1_1["Satyaparayana mahime<br/>5 reels"]
+  S1 --> T1_2["Madhwajayanti sarkara<br/>3 reels"]
+  S1 --> T1_3["Karthika snana arghya<br/>3 reels"]
+  S1 --> T1_4["Madhwa mata prabhanjanacharya<br/>6 reels"]
+  S1 --> T1_5["Sandhyavandane tulasi prabhanjanacharya<br/>6 reels"]
+  S1 --> T1_6["Divine effects daily rituals<br/>7 reels"]
+  CH --> S2["Sundarakanda · Vid. Sathyamurthy Achar<br/>7 talks, 49 reels"]
+  S2 --> T2_0["Sathyamurthy · Day 1<br/>7 reels"]
+  S2 --> T2_1["Sathyamurthy · Day 2<br/>7 reels"]
+  S2 --> T2_2["Sathyamurthy · Day 3<br/>7 reels"]
+  S2 --> T2_3["Sathyamurthy · Day 4<br/>7 reels"]
+  S2 --> T2_4["Sathyamurthy · Day 5<br/>7 reels"]
+  S2 --> T2_5["Sathyamurthy · Day 6<br/>7 reels"]
+  S2 --> T2_6["Sathyamurthy · Day 7<br/>7 reels"]
+  CH --> S3["Sundarakanda 2016 · Vid. Kallapura Pavamanachar<br/>5 talks, 35 reels"]
+  S3 --> T3_0["Kallapura · Day 1<br/>7 reels"]
+  S3 --> T3_1["Kallapura · Day 2<br/>7 reels"]
+  S3 --> T3_2["Kallapura · Day 3<br/>7 reels"]
+  S3 --> T3_3["Kallapura · Day 4<br/>7 reels"]
+  S3 --> T3_4["Kallapura · Day 5<br/>7 reels"]
+```
+<!-- graph:end -->
+
 ## Why it exists
 
 - The talks carry practical, timeless teaching, but most run an hour or more.
