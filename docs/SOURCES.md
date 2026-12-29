@@ -6,7 +6,7 @@ YouTube link hasn't been uploaded yet.
 **Date** is the day the reel went public on YouTube (India time). *Goes live
 DATE* means it is uploaded and YouTube will make it public then.
 
-Last published: **2026-12-29, 6 AM IST**. Scheduled through **2027-01-02, 6 PM IST**. Next free slot: 2027-01-03, 6 AM IST.
+Last published: **2026-12-29, 6 AM IST**. Scheduled through **2027-01-06, 6 AM IST**. Next free slot: 2027-01-06, 6 PM IST.
 
 | Source | Reel | Date | YouTube |
 |--------|------|------|---------|
@@ -151,6 +151,13 @@ Last published: **2026-12-29, 6 AM IST**. Scheduled through **2027-01-02, 6 PM I
 | [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 05 · "There Are No Barbers in the World" | goes live 2027-01-01, 6 PM IST | [youtu.be/OsiV2DCceR8](https://youtu.be/OsiV2DCceR8) |
 | [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 06 · Lakshmana Knew Only Her Anklets | goes live 2027-01-02, 6 AM IST | [youtu.be/nTLQW4E8Ias](https://youtu.be/nTLQW4E8Ias) |
 | [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 07 · Guha's Gift: The Ring Rama Never Took Off | goes live 2027-01-02, 6 PM IST | [youtu.be/3-tr8Qsw2-8](https://youtu.be/3-tr8Qsw2-8) |
+| [kallapura-sundarakanda-day03](https://www.youtube.com/watch?v=pOV2KLXK06M) | 01 · "I Like Your House," Said the Guru | goes live 2027-01-03, 6 AM IST | [youtu.be/GRgBKejoZp0](https://youtu.be/GRgBKejoZp0) |
+| [kallapura-sundarakanda-day03](https://www.youtube.com/watch?v=pOV2KLXK06M) | 02 · Seven Births? This One Is Enough | goes live 2027-01-03, 6 PM IST | [youtu.be/gfEA-OEnZZQ](https://youtu.be/gfEA-OEnZZQ) |
+| [kallapura-sundarakanda-day03](https://www.youtube.com/watch?v=pOV2KLXK06M) | 03 · Indra Lost Heaven and Went on a "Natural Diet" | goes live 2027-01-04, 6 AM IST | [youtu.be/A8ihnRvdhV4](https://youtu.be/A8ihnRvdhV4) |
+| [kallapura-sundarakanda-day03](https://www.youtube.com/watch?v=pOV2KLXK06M) | 04 · Loans Begin With "Not Enough" | goes live 2027-01-04, 6 PM IST | [youtu.be/MOCgVcQwz_g](https://youtu.be/MOCgVcQwz_g) |
+| [kallapura-sundarakanda-day03](https://www.youtube.com/watch?v=pOV2KLXK06M) | 05 · Kali Waited Twelve Years for One Slip | goes live 2027-01-05, 6 AM IST | [youtu.be/ba2ektM4XQg](https://youtu.be/ba2ektM4XQg) |
+| [kallapura-sundarakanda-day03](https://www.youtube.com/watch?v=pOV2KLXK06M) | 06 · "My Child Must Have Left It Here" | goes live 2027-01-05, 6 PM IST | [youtu.be/FO8AsVRpglI](https://youtu.be/FO8AsVRpglI) |
+| [kallapura-sundarakanda-day03](https://www.youtube.com/watch?v=pOV2KLXK06M) | 07 · "I'm a Monkey. What Else Would I Break?" | goes live 2027-01-06, 6 AM IST | [youtu.be/7BWpwLavQ-U](https://youtu.be/7BWpwLavQ-U) |
 
 ## Unused good moments (candidates for future reels)
 
