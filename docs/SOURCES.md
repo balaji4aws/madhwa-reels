@@ -218,27 +218,3 @@ flowchart LR
 | [kallapura-sundarakanda-day04](https://www.youtube.com/watch?v=elCt6ls5y4o) | 05 · The Cassette Got the Merit. What Did You Get? | goes live 2027-01-11, 7 PM IST | [youtu.be/HZamqM2jaJc](https://youtu.be/HZamqM2jaJc) |
 | [kallapura-sundarakanda-day04](https://www.youtube.com/watch?v=elCt6ls5y4o) | 06 · "What Did You Do?" Yama Will Ask | goes live 2027-01-12, 1 PM IST | [youtu.be/JIpJJmpG3aE](https://youtu.be/JIpJJmpG3aE) |
 | [kallapura-sundarakanda-day04](https://www.youtube.com/watch?v=elCt6ls5y4o) | 07 · Just Say "Krishna" When You Wake Up | goes live 2027-01-12, 7 PM IST | [youtu.be/OEsWzcxTeLU](https://youtu.be/OEsWzcxTeLU) |
-
-## Unused good moments (candidates for future reels)
-
-Rough positions in the talk, in seconds. A topic that already has a reel above
-is not repeated.
-
-- **ep04:** time and the meaning of "padma" (1466–1560); Ganapati and the bowing
-  elephant (1795–1837); the Lord as hunter of all beings (135–204); the Lord not
-  "travelling" (69–135); elders arranging the marriage, and consent
-  (2039–2130); the horse and the senses (2133–2260); Vayu as horse, ornament and
-  voice (600–690).
-- **ep01:** the Matanga sages and Anjanadevi (590–760); the brahmin Madhava
-  (1131–1205); the name in your hometown (793–859); the four names of the hill
-  (130–175).
-- **ep02:** previous-incarnation intro (45–115); Narada and the sages (190–320);
-  Brahma and Rudra tested by Bhrigu (420–650); the marks on the chest
-  (1109–1200); Lakshmi and Karaveera (1203–1262).
-- **ep03:** Lakshmi as cow, Brahma as bull (370–403); milk to the Lord and
-  Saraswati (499–592); the cowherd and the king (802–872); the remedy for the
-  curse (1003–1038); Brihaspati and the medicine (1075–1138); Varaha gives land
-  (1392–1450).
-- **karthika-snana-arghya:** only about 6 minutes long; little left after 3 reels.
-- Skipped on purpose (ask the owner first): the cow-slaughter passage (ep03,
-  657–770) and "qualities girls should have" (ep04, 1405–1470).
