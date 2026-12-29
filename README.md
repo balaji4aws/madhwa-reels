@@ -11,11 +11,11 @@ Madhwa (Dvaita) tradition into short vertical videos, called reels, for the
 
 ## See every reel
 
-**[Open the reel library](https://balaji4aws.github.io/madhwa-reels/library.html)**: every reel in one place, grouped by
-the talk it was cut from. **Hover a reel to play it** (tap on a phone), click to open it on YouTube, and search,
-sort or filter by series. Scheduled reels show their release date.
+**[Open the reel library](https://balaji4aws.github.io/madhwa-reels/library.html)**: every reel in one collection, best first.
+**Hover a reel to play it** (tap on a phone), click to open it on YouTube, and search, sort or filter by series.
+Reels not yet public wait in a "Coming soon" row at the end.
 
-[![The reel library: every reel as a card with its real frame, grouped by talk; hover to play](docs/img/library.jpg)](https://balaji4aws.github.io/madhwa-reels/library.html)
+[![The reel library: every reel as a card with its real frame; hover to play](docs/img/library.jpg)](https://balaji4aws.github.io/madhwa-reels/library.html)
 
 **[Open the interactive explorer](https://balaji4aws.github.io/madhwa-reels/)**: the same reels as a tree, a timeline and a
 sortable table, with views, retention and filters.

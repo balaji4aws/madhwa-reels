@@ -21,7 +21,7 @@ if not chrome:
     sys.exit(0)
 os.makedirs(OUT, exist_ok=True)
 shots = [("explorer-tree.png", "index.html", "v=tree&sel=talk:sundarakanda-day04", 900), ("explorer-timeline.png", "index.html", "v=scatter", 900),
-         ("library.png", "library.html", "sort=views", 1000)]
+         ("library.png", "library.html", "", 1000)]
 for name, page, frag, height in shots:
     dst = os.path.join(OUT, name)
     subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",

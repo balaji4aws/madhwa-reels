@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Madhwa16 reels library: watch every reel</title>
-<meta name="description" content="Every Madhwa16 reel in one place, grouped by the talk it was cut from. Hover a reel to play it.">
+<meta name="description" content="Every Madhwa16 reel in one collection. Hover a reel to play it.">
 <style>
 :root{--bg:#0e1319;--bg2:#151c25;--bg3:#1c2531;--ink:#e9eef4;--mute:#92a2b4;--line:#2a3746;--acc:#f5a623}
 [data-theme=light]{--bg:#f6f4ef;--bg2:#fff;--bg3:#efece4;--ink:#1b232c;--mute:#5d6b7a;--line:#d9d4c7;--acc:#c77700}
@@ -42,7 +42,7 @@ h2.grp small{color:var(--mute);font-weight:400;font-size:12.5px}h2.grp a{font-si
  <div class="brand">Madhwa16 reels<small>watch every reel</small></div>
  <nav><a href="index.html">Explorer</a><a class="on" href="library.html">Library</a></nav>
  <input id="q" placeholder="Search reels or talks…" autocomplete="off">
- <select id="sort"><option value="talk">Talk order</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="views">Most viewed</option><option value="shares">Most shared</option></select>
+ <select id="sort"><option value="views">Most viewed</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="shares">Most shared</option><option value="shuffle">Surprise me</option></select>
  <button class="btn" id="theme" title="Light / dark">◐</button>
 </header>
 <div id="filters"></div>
@@ -55,19 +55,22 @@ const SC={};SER.forEach((s,i)=>SC[s]=["#c06cff","#4db3ff","#3fb96b","#f5a623"][i
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=n=>n==null?"":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e4?Math.round(n/1e3)+"k":n>=1e3?(n/1e3).toFixed(1)+"k":String(n);
 const touch=matchMedia("(hover: none)").matches;
-const S={q:"",series:new Set(SER),sort:"talk"};
+const S={q:"",series:new Set(SER),sort:"views",seed:Math.random()};
 const thumb=r=>`https://i.ytimg.com/vi/${r.id}/maxresdefault.jpg`;
 const dateTxt=r=>{const d=new Date(r.date+"T12:00:00Z");return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})};
 function match(r){if(!S.series.has(r.series))return false;if(!S.q)return true;const t=talkBy.get(r.slug);return (r.title+" "+t.name+" "+t.series).toLowerCase().includes(S.q)}
 function card(r){const t=talkBy.get(r.slug);const meta=`${esc(t.name)} · ${r.live?dateTxt(r):"goes live "+dateTxt(r)}`;
  if(!r.live)return `<div class="card" title="Scheduled: not public yet"><div class="thumb"><div class="soon"><span>🔒 Scheduled</span><b>${esc(r.when.replace(/^goes live /,""))}</b></div></div><div class="cap">${esc(r.title)}</div><div class="meta">${meta}</div></div>`;
  return `<a class="card" href="${r.link}" target="_blank" rel="noopener" data-id="${r.id}"><div class="thumb"><img loading="lazy" src="${thumb(r)}" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/mqdefault.jpg'">${r.views!=null?`<span class="badge">▶ ${fmt(r.views)}</span>`:""}<button class="snd" title="Sound on / off" aria-label="Sound">🔇</button></div><div class="cap">${esc(r.title)}</div><div class="meta">${meta}</div></a>`}
-function render(){const list=R.filter(match);const sorters={talk:null,new:(a,b)=>b.date.localeCompare(a.date),old:(a,b)=>a.date.localeCompare(b.date),views:(a,b)=>(b.views||-1)-(a.views||-1),shares:(a,b)=>(b.shr||-1)-(a.shr||-1)};
+function shuffled(list){const k=S.seed;return list.map((r,i)=>[Math.sin((i+1)*12.9898*(k+1))*43758.5453%1,r]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+function render(){const list=R.filter(match);
+ const sorters={new:(a,b)=>b.date.localeCompare(a.date),old:(a,b)=>a.date.localeCompare(b.date),views:(a,b)=>(b.views||-1)-(a.views||-1),shares:(a,b)=>(b.shr||-1)-(a.shr||-1)};
+ const live=list.filter(r=>r.live),soon=list.filter(r=>!r.live).sort((a,b)=>a.date.localeCompare(b.date)||a.num-b.num);
+ const ordered=S.sort==="shuffle"?shuffled(live):live.slice().sort(sorters[S.sort]);
  let h="";if(!list.length)h='<div id="empty">No reels match.</div>';
- else if(S.sort==="talk"){for(const t of T){const rs=list.filter(r=>r.slug===t.slug).sort((a,b)=>a.num-b.num);if(!rs.length)continue;const v=rs.reduce((a,r)=>a+(r.views||0),0);
-   h+=`<h2 class="grp"><span style="color:${SC[t.series]}">●</span> ${esc(t.name)} <small>${esc(t.series)} · ${rs.length} reels${v?" · "+fmt(v)+" views":""}</small><a href="${t.url}" target="_blank" rel="noopener">Full talk ↗</a></h2><div class="grid">${rs.map(card).join("")}</div>`}}
- else h=`<div class="grid" style="margin-top:14px">${list.slice().sort(sorters[S.sort]).map(card).join("")}</div>`;
- $("#main").innerHTML=h;const pub=R.filter(r=>r.live).length;$("#count").textContent=`${list.length} of ${R.length} reels · ${pub} playable now`;bind()}
+ else{h=`<div class="grid" style="margin-top:14px">${ordered.map(card).join("")}</div>`;
+  if(soon.length)h+=`<h2 class="grp">Coming soon <small>${soon.length} reels scheduled</small></h2><div class="grid">${soon.map(card).join("")}</div>`}
+ $("#main").innerHTML=h;const pub=R.filter(r=>r.live).length;$("#count").textContent=`${live.length} reels to watch · ${soon.length} coming soon`;bind()}
 function filters(){$("#filters").innerHTML=SER.map(s=>`<span class="chip ${S.series.has(s)?"on":""}" style="--c:${SC[s]}" data-s="${esc(s)}"><i></i>${esc(s)}</span>`).join("")+'<span id="count"></span>';
  $("#filters").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const s=c.dataset.s;S.series.has(s)?S.series.delete(s):S.series.add(s);filters();render();hash()})}
 /* ---- hover to play: one preview at a time ---- */
@@ -81,12 +84,12 @@ function bind(){document.querySelectorAll("a.card").forEach(c=>{
   else c.addEventListener("click",e=>{if(cur!==c){e.preventDefault();start(c)}});
   const b=c.querySelector(".snd");b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const f=c.querySelector("iframe");if(!f)return;const on=b.textContent==="🔇";f.contentWindow.postMessage(JSON.stringify({event:"command",func:on?"unMute":"mute",args:[]}),"*");if(on)f.contentWindow.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[80]}),"*");b.textContent=on?"🔊":"🔇"})})}
 addEventListener("scroll",()=>{if(cur&&!touch)stop()},{passive:true});
-function hash(){const p=[];if(S.q)p.push("q="+encodeURIComponent(S.q));if(S.sort!=="talk")p.push("sort="+S.sort);history.replaceState(null,"","#"+p.join("&"))}
+function hash(){const p=[];if(S.q)p.push("q="+encodeURIComponent(S.q));if(S.sort!=="views")p.push("sort="+S.sort);history.replaceState(null,"","#"+p.join("&"))}
 $("#q").oninput=e=>{S.q=e.target.value.trim().toLowerCase();render();hash()};
-$("#sort").onchange=e=>{S.sort=e.target.value;render();hash()};
+$("#sort").onchange=e=>{S.sort=e.target.value;S.seed=Math.random();render();hash()};
 $("#theme").onclick=()=>{const d=document.body.dataset.theme==="dark"?"light":"dark";document.body.dataset.theme=d;try{localStorage.setItem("mr-theme",d)}catch(e){}};
 try{const t=localStorage.getItem("mr-theme");if(t)document.body.dataset.theme=t}catch(e){}
-location.hash.slice(1).split("&").forEach(kv=>{const i=kv.indexOf("=");if(i<0)return;const k=kv.slice(0,i),v=decodeURIComponent(kv.slice(i+1));if(k==="q"){S.q=v.toLowerCase();$("#q").value=v}if(k==="sort"&&["talk","new","old","views","shares"].includes(v)){S.sort=v;$("#sort").value=v}if(k==="th")document.body.dataset.theme=v});
+location.hash.slice(1).split("&").forEach(kv=>{const i=kv.indexOf("=");if(i<0)return;const k=kv.slice(0,i),v=decodeURIComponent(kv.slice(i+1));if(k==="q"){S.q=v.toLowerCase();$("#q").value=v}if(k==="sort"&&["new","old","views","shares","shuffle"].includes(v)){S.sort=v;$("#sort").value=v}if(k==="th")document.body.dataset.theme=v});
 filters();render();
 (function(){const m=location.hash.match(/play=([A-Za-z0-9_-]{11})/);if(!m)return;const c=document.querySelector('a.card[data-id="'+m[1]+'"]');if(c){c.scrollIntoView({block:"center"});setTimeout(()=>start(c),400)}})();
 </script></body></html>
