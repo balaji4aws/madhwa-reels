@@ -71,8 +71,8 @@ function render(){const list=R.filter(match);
  else{h=`<div class="grid" style="margin-top:14px">${ordered.map(card).join("")}</div>`;
 }
  $("#main").innerHTML=h;const pub=R.filter(r=>r.live).length;$("#count").textContent=`${live.length} reels to watch`;bind()}
-function filters(){$("#filters").innerHTML=SER.map(s=>`<span class="chip ${S.series.has(s)?"on":""}" style="--c:${SC[s]}" data-s="${esc(s)}"><i></i>${esc(s)}</span>`).join("")+'<span id="count"></span>';
- $("#filters").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const s=c.dataset.s;S.series.has(s)?S.series.delete(s):S.series.add(s);filters();render();hash()})}
+function filters(){$("#filters").innerHTML=(S.series.size<SER.length?`<span class="chip on" data-all="1"><i></i>Show all</span>`:"")+SER.map(s=>`<span class="chip ${S.series.has(s)?"on":""}" style="--c:${SC[s]}" data-s="${esc(s)}"><i></i>${esc(s)}</span>`).join("")+'<span id="count"></span>';
+ $("#filters").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(c.dataset.all){S.series=new Set(SER)}else{const s=c.dataset.s;if(S.series.size===SER.length)S.series=new Set([s]);else{S.series.has(s)?S.series.delete(s):S.series.add(s);if(!S.series.size)S.series=new Set(SER)}}filters();render();hash()})}
 /* ---- hover to play: one preview at a time ---- */
 let cur=null,timer=null;
 function stop(){clearTimeout(timer);if(cur){const f=cur.querySelector("iframe");if(f)f.remove();cur.classList.remove("play","ready");const b=cur.querySelector(".snd");if(b)b.textContent="🔇";cur=null}}

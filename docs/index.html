@@ -101,12 +101,13 @@ function drawKpis(){const v=F.reduce((a,r)=>a+(r.views||0),0),sh=F.reduce((a,r)=
  const best=F.filter(r=>r.views!=null).sort((a,b)=>b.views-a.views)[0];const tk=new Set(F.map(r=>r.slug)).size;
  $("#kpis").innerHTML=[[F.length+" / "+R.length,"reels shown"],[tk+" / "+T.length,"talks"],[fmt(v),"views"],[fmt(sh),"shares"],[full(sb),"subscribers gained"],[best?fmt(best.views):"–","best reel"]].map(a=>`<div class="kpi"><b>${a[0]}</b><span>${a[1]}</span></div>`).join("")}
 function drawFilters(){const h=[];SER.forEach(s=>h.push(`<span role="button" tabindex="0" aria-pressed="${S.series.has(s)}" class="chip ${S.series.has(s)?"on":""}" style="--c:${SC[s]}" data-ser="${esc(s)}"><i></i>${esc(s)}</span>`));
+ if(S.series.size<SER.length)h.push(`<span role="button" tabindex="0" class="chip on" data-all="1"><i></i>Show all</span>`);
  h.push(`<span role="button" tabindex="0" class="chip ${S.pub?"on":""}" style="--c:#3fb96b" data-st="pub"><i></i>public</span><span role="button" tabindex="0" class="chip ${S.sch?"on":""}" style="--c:#f5a623" data-st="sch"><i></i>scheduled</span>`);
  if(S.view!=="table")h.push(`<label>Colour <select id="fc"><option value="series">series</option><option value="status">status</option><option value="views">views</option></select></label>`);
  if(S.view!=="table")h.push(`<label>Size <select id="fs"><option value="views">views</option><option value="shares">shares</option><option value="likes">likes</option><option value="subs">subscribers gained</option><option value="equal">equal</option></select></label>`);
  h.push(`<label>Min views <select id="fm"><option value="0">any</option><option value="100">100+</option><option value="1000">1k+</option><option value="10000">10k+</option><option value="100000">100k+</option></select></label>`);
  $("#filters").innerHTML=h.join("");$("#fc").value=S.color;$("#fs").value=S.size;$("#fm").value=S.min;
- $("#filters").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(c.dataset.ser){const s=c.dataset.ser;S.series.has(s)?S.series.delete(s):S.series.add(s)}else{c.dataset.st==="pub"?S.pub=!S.pub:S.sch=!S.sch}update(true)});
+ $("#filters").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(c.dataset.all){S.series=new Set(SER)}else if(c.dataset.ser){const s=c.dataset.ser;if(S.series.size===SER.length)S.series=new Set([s]);else{S.series.has(s)?S.series.delete(s):S.series.add(s);if(!S.series.size)S.series=new Set(SER)}}else{c.dataset.st==="pub"?S.pub=!S.pub:S.sch=!S.sch}update(true)});
  $("#filters").querySelectorAll(".chip").forEach(c=>c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.click()}});
  $("#fc").onchange=e=>{S.color=e.target.value;update()};$("#fs").onchange=e=>{S.size=e.target.value;update()};$("#fm").onchange=e=>{S.min=+e.target.value;update(true)}}
 
