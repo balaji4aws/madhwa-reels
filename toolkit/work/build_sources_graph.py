@@ -2,15 +2,15 @@
 """Build docs/index.html (the GitHub Pages home page): an interactive explorer of every source talk and the reels cut from it
 (Tree, Timeline and Table views, filters, search, detail panel). docs/sources_graph.html is kept as a redirect to it.
 
-Reads docs/SOURCES.md (the table) and, if present, .work/channel_stats_all.txt (analytics per video id, from
+Reads docs/records/SOURCES.md (the table) and, if present, .work/channel_stats_all.txt (analytics per video id, from
 `channel_stats.py 2026-10-01 > .work/channel_stats_all.txt`). Writes one self-contained HTML file (no external scripts), and refreshes the Mermaid overview block inside
-docs/SOURCES.md between the markers <!-- graph:start --> and <!-- graph:end -->.
+docs/records/SOURCES.md between the markers <!-- graph:start --> and <!-- graph:end -->.
 Run:  python3 .work/build_sources_graph.py
 """
 import json, os, re, html, datetime, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-DOC = os.path.join(ROOT, "docs", "SOURCES.md")
+DOC = os.path.join(ROOT, "docs", "records", "SOURCES.md")
 OUT = os.path.join(ROOT, "docs", "index.html")
 OLD = os.path.join(ROOT, "docs", "sources_graph.html")
 TEMPLATE = os.path.join(ROOT, ".work", "graph_template.html")

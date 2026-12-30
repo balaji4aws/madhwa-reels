@@ -27,8 +27,8 @@ What changed and what was learned, newest first. Each rule in `STYLE.md` and
   in `toolkit/` (checked for private paths and secrets on every export), with an
   installer, a setup check (`scripts/doctor.py`), a synthetic test clip and example
   spec for a smoke test, one settings file for the channel's identity and slots
-  (`config.example.json`), a choice of speech recogniser, `requirements*.txt`, an
-  MIT licence for the code and `docs/RIGHTS.md` (permission, credit, YouTube's
+  (`examples/config.example.json`), a choice of speech recogniser, `requirements/`, an
+  MIT licence for the code and `docs/guides/RIGHTS.md` (permission, credit, YouTube's
   rules). Tested from a fresh clone: install, doctor, test clip, build and checks
   pass. A cold-start trial by a fresh AI model followed.
 - **The docs now stand alone.** `BUILD_GUIDE.md` and `REEL_SPEC.md` were

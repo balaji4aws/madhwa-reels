@@ -2,7 +2,7 @@
 """Upload finished reels of one source to YouTube, one after another, each
 scheduled into the next free daily slot (see config.json). Stops at the first failure
 (for example the daily quota). Logs every success to .upload/upload_log.tsv
-(slug, reel number, video id, goes-live time) - use it to fill docs/SOURCES.md.
+(slug, reel number, video id, goes-live time) - use it to fill docs/records/SOURCES.md.
 Usage:  python3 .upload/upload_batch.py <slug> <NN> [NN ...]
 Run from anywhere."""
 

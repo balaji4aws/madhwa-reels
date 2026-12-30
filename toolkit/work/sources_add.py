@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Append scheduled rows for one or more slugs to docs/SOURCES.md, right
+"""Append scheduled rows for one or more slugs to docs/records/SOURCES.md, right
 after the last existing table row, from .upload/upload_log.tsv and each
 slug's reels.json. Then refresh 'Scheduled through' / 'Next free slot'
 from the latest row added. Skips a slug that already has rows.
@@ -8,7 +8,7 @@ import json, os, re, sys
 from datetime import datetime, timedelta
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-DOC = os.path.join(ROOT, "docs", "SOURCES.md")
+DOC = os.path.join(ROOT, "docs", "records", "SOURCES.md")
 text = open(DOC, encoding="utf-8").read()
 log = [l.split("\t") for l in open(os.path.join(ROOT, ".upload", "upload_log.tsv"), encoding="utf-8").read().splitlines() if l.strip()]
 

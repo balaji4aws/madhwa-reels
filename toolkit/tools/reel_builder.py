@@ -4,7 +4,7 @@
 Replaces copy-pasting a build_reelNN.py per reel. Each source keeps ONE spec
 file, .work/<slug>/reels.json, describing every reel cut from it (cut points,
 title, subtitles, caption text). This script turns a spec entry into a
-finished reel, following docs/STYLE.md + docs/WORKFLOW.md:
+finished reel, following docs/guides/STYLE.md + docs/guides/WORKFLOW.md:
 
   1. cut the raw clip from .sources/<slug>/source.mp4 (re-encoded, frame-accurate)
   2. reframe to 1080x1920 with .tools/overlays_lib.crop_reframe_filter(crop_x)
@@ -66,7 +66,7 @@ from kannada_check import check as kannada_check  # noqa: E402
 from reel_numbering import reel_dir, format_reel_number  # noqa: E402
 from glitch_scan import scan as glitch_scan  # noqa: E402
 
-FADE = 0.2  # owner-confirmed cut fade (docs/STYLE.md, "Cut placement")
+FADE = 0.2  # owner-confirmed cut fade (docs/guides/STYLE.md, "Cut placement")
 MAX_LEN = 60.0  # strict rule: every reel must be UNDER 60s
 WATERMARK = os.path.join(ROOT, ".assets", "watermark.png")
 from local_fonts import FONT_GEO_BOLD  # noqa: E402  (kept off the repository)

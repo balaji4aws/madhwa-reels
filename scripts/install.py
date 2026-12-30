@@ -7,7 +7,7 @@
   (existing files are kept unless you pass --force)
 * creates .sources/ and .reels/, and config.json from config.example.json (edit it!)
 * --fonts  downloads the free Noto Sans fonts (SIL Open Font License) and writes .tools/local_fonts.py
-* --venv   creates the uploader's isolated environment at .upload/.venv and installs requirements-upload.txt
+* --venv   creates the uploader's isolated environment at .upload/.venv and installs requirements/upload.txt
 Then run:  python3 scripts/doctor.py
 """
 import os, shutil, subprocess, sys, urllib.request
@@ -42,7 +42,7 @@ for d in (".sources", ".reels", ".work", ".assets/fonts"):
     os.makedirs(os.path.join(ROOT, d), exist_ok=True)
 cfg = os.path.join(ROOT, "config.json")
 if not os.path.exists(cfg):
-    shutil.copyfile(os.path.join(ROOT, "config.example.json"), cfg)
+    shutil.copyfile(os.path.join(ROOT, "examples", "config.example.json"), cfg)
     print("created config.json from config.example.json: EDIT IT (channel name, URL, slots, speech recogniser)")
 lf = os.path.join(ROOT, ".tools", "local_fonts.py")
 if not os.path.exists(lf):
@@ -63,6 +63,6 @@ if "--venv" in sys.argv:
     if not os.path.exists(v):
         subprocess.run([sys.executable, "-m", "venv", v], check=True)
     subprocess.run([os.path.join(v, "bin", "python"), "-m", "pip", "install", "-q", "-r",
-                    os.path.join(ROOT, "requirements-upload.txt")], check=True)
+                    os.path.join(ROOT, "requirements/upload.txt")], check=True)
     print("uploader environment ready at .upload/.venv")
 print("\nnext: python3 scripts/doctor.py   (then edit config.json)")

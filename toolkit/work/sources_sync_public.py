@@ -9,7 +9,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(ROOT, ".upload"))
 import youtube_upload as U  # noqa: E402
 
-DOC = os.path.join(ROOT, "docs", "SOURCES.md")
+DOC = os.path.join(ROOT, "docs", "records", "SOURCES.md")
 text = open(DOC, encoding="utf-8").read()
 row_re = re.compile(r"^(\| \[[^\]]+\]\([^)]*\) \| [^|]+\| )goes live (\d{4}-\d\d-\d\d), (\d+) ([AP])M IST( \| \[youtu\.be/([\w-]+)\]\([^)]*\) \|)$", re.M)
 ids = sorted({m.group(6) for m in row_re.finditer(text)})

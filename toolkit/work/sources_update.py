@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""One-off: add Sundarakanda Day 3-5 rows to docs/SOURCES.md from the upload
+"""One-off: add Sundarakanda Day 3-5 rows to docs/records/SOURCES.md from the upload
 log, mark the now-public Day 1-2 rows with plain dates, refresh the header."""
 import json, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-DOC = os.path.join(ROOT, "docs", "SOURCES.md")
+DOC = os.path.join(ROOT, "docs", "records", "SOURCES.md")
 URLS = {"sundarakanda-day03": "https://www.youtube.com/watch?v=qEA-jca7WWs",
         "sundarakanda-day04": "https://www.youtube.com/watch?v=K7dPi1BV4S0",
         "sundarakanda-day05": "https://www.youtube.com/watch?v=DfAjVEO81XI"}

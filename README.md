@@ -27,7 +27,7 @@ repository lets you (or an AI assistant working for you) do the same with talks 
 4. **Make the video**: cut it where the speaker pauses, turn it upright for phones, and add the title, subtitles and channel name.
 5. **Check, then schedule**: the computer runs checks and a person looks at the result, then YouTube publishes it on time.
 
-The details are in [`docs/WORKFLOW.md`](docs/WORKFLOW.md).
+The details are in [`docs/guides/WORKFLOW.md`](docs/guides/WORKFLOW.md).
 
 ## See every reel
 
@@ -55,16 +55,16 @@ talk and the reels cut from it, Timeline shows each reel by date and views, and 
 4. **The live channel is protected.** A published video is deleted or replaced only when the owner names that video.
 5. **The owner decides the rules.** A one-off request is not a new standing rule.
 6. **Learn from the numbers.** The channel's own results decide which kinds of reel to make more of.
-7. **Respect the platform.** Follow YouTube's copyright rules ([`docs/RIGHTS.md`](docs/RIGHTS.md)).
+7. **Respect the platform.** Follow YouTube's copyright rules ([`docs/guides/RIGHTS.md`](docs/guides/RIGHTS.md)).
 
 ## Want to try it yourself?
 
 You can. The repository holds the working scripts, the rules and a small practice run that needs no real talk and no
 YouTube login. It takes about 20 minutes.
 
-- **Start here:** [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md). It is written for someone comfortable with a
+- **Start here:** [`docs/guides/GETTING_STARTED.md`](docs/guides/GETTING_STARTED.md). It is written for someone comfortable with a
   computer, or for an AI assistant working on your behalf, and it includes a ready-made instruction you can give one.
-- **Read this first:** [`docs/RIGHTS.md`](docs/RIGHTS.md). You need permission from the speaker or the publisher before
+- **Read this first:** [`docs/guides/RIGHTS.md`](docs/guides/RIGHTS.md). You need permission from the speaker or the publisher before
   you cut up a talk.
 
 You will need to bring your own YouTube channel, talks you have permission to use, and your own judgement. The tools do
@@ -74,17 +74,17 @@ the cutting and checking; a person decides what goes out.
 
 | Page | What it covers |
 |---|---|
-| [`docs/RIGHTS.md`](docs/RIGHTS.md) | Permission, credit, and YouTube's rules. Read before publishing. |
-| [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) | Set it up and run the practice reel. |
-| [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | How a talk becomes live reels, step by step. |
-| [`docs/STYLE.md`](docs/STYLE.md) | How a reel should look and read. |
-| [`docs/GUARDRAILS.md`](docs/GUARDRAILS.md) | The checks and safeguards we use. |
-| [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md) | The detailed technical guide to every script. |
-| [`docs/REEL_SPEC.md`](docs/REEL_SPEC.md) | The file that describes each reel, and how moments are chosen. |
-| [`docs/NOTES.md`](docs/NOTES.md) | The speech-to-text tools we tried and what we learned. |
-| [`docs/SOURCES.md`](docs/SOURCES.md) | Every reel made, and the talk it came from. |
-| [`docs/EMBED.md`](docs/EMBED.md) | How to show the reel library on another website. |
-| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | What changed and what we learned, by date. |
+| [`docs/guides/RIGHTS.md`](docs/guides/RIGHTS.md) | Permission, credit, and YouTube's rules. Read before publishing. |
+| [`docs/guides/GETTING_STARTED.md`](docs/guides/GETTING_STARTED.md) | Set it up and run the practice reel. |
+| [`docs/guides/WORKFLOW.md`](docs/guides/WORKFLOW.md) | How a talk becomes live reels, step by step. |
+| [`docs/guides/STYLE.md`](docs/guides/STYLE.md) | How a reel should look and read. |
+| [`docs/guides/GUARDRAILS.md`](docs/guides/GUARDRAILS.md) | The checks and safeguards we use. |
+| [`docs/guides/BUILD_GUIDE.md`](docs/guides/BUILD_GUIDE.md) | The detailed technical guide to every script. |
+| [`docs/guides/REEL_SPEC.md`](docs/guides/REEL_SPEC.md) | The file that describes each reel, and how moments are chosen. |
+| [`docs/guides/NOTES.md`](docs/guides/NOTES.md) | The speech-to-text tools we tried and what we learned. |
+| [`docs/records/SOURCES.md`](docs/records/SOURCES.md) | Every reel made, and the talk it came from. |
+| [`docs/guides/EMBED.md`](docs/guides/EMBED.md) | How to show the reel library on another website. |
+| [`docs/records/CHANGELOG.md`](docs/records/CHANGELOG.md) | What changed and what we learned, by date. |
 
 ## What is not in this repository
 

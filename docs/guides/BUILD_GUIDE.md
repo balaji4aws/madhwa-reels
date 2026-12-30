@@ -214,7 +214,7 @@ audio.
 `"none"` runs everything with empty text (for a dry run). `"indic-conformer"`
 uses AI4Bharat's open IndicConformer from Hugging Face (MIT licence, 22 Indian
 languages including Kannada; set `asr.language` to `kn`): run
-`pip install -r requirements-asr.txt`; the first run downloads about 2.5 GB,
+`pip install -r requirements/asr.txt`; the first run downloads about 2.5 GB,
 and a long talk takes a while on a laptop (not tested here on a machine
 without a GPU for a whole talk). `"pipeline"` loads your own module from
 `asr.pipeline_path`. Then `python3 .work/transcribe_talk.py <slug>` writes the
@@ -281,9 +281,9 @@ never slot a new reel in front of ones already booked.
 
 | Script | What it does |
 |---|---|
-| `sources_add.py <slug>` | Adds one row per uploaded reel to `docs/SOURCES.md` from the upload log and `reels.json`, and refreshes the "Last published / scheduled through / next free slot" header line. |
+| `sources_add.py <slug>` | Adds one row per uploaded reel to `docs/records/SOURCES.md` from the upload log and `reels.json`, and refreshes the "Last published / scheduled through / next free slot" header line. |
 | `sources_sync_public.py` | Turns "goes live DATE" rows into plain dates once a reel is public. |
-| `build_sources_graph.py` | Reads `docs/SOURCES.md` plus the latest analytics (`channel_stats.py 2026-10-01 > .work/channel_stats_all.txt`) and writes `docs/index.html`, the **GitHub Pages home page**: one self-contained file (no external scripts) with three views (a collapsible tree *series → talk → reels*, a timeline scatter of views against date, and a sortable table), filters (series, public or scheduled, minimum views, colour and size by series, status, views, shares, likes or subscribers), search, a detail panel with thumbnail and retention numbers, a light and dark theme and shareable `#` links. It also refreshes the Mermaid overview between `<!-- graph:start -->` and `<!-- graph:end -->` in `SOURCES.md` and keeps `docs/sources_graph.html` as a redirect. The HTML shell lives in `.work/graph_template.html`. Run it after `sources_add.py` (which calls it) and after a fresh stats pull. Pages is switched on once in the repository settings (Source: `main`, folder `/docs`); `docs/.nojekyll` keeps GitHub from processing the folder. |
+| `build_sources_graph.py` | Reads `docs/records/SOURCES.md` plus the latest analytics (`channel_stats.py 2026-10-01 > .work/channel_stats_all.txt`) and writes `docs/index.html`, the **GitHub Pages home page**: one self-contained file (no external scripts) with three views (a collapsible tree *series → talk → reels*, a timeline scatter of views against date, and a sortable table), filters (series, public or scheduled, minimum views, colour and size by series, status, views, shares, likes or subscribers), search, a detail panel with thumbnail and retention numbers, a light and dark theme and shareable `#` links. It also refreshes the Mermaid overview between `<!-- graph:start -->` and `<!-- graph:end -->` in `SOURCES.md` and keeps `docs/sources_graph.html` as a redirect. The HTML shell lives in `.work/graph_template.html`. Run it after `sources_add.py` (which calls it) and after a fresh stats pull. Pages is switched on once in the repository settings (Source: `main`, folder `/docs`); `docs/.nojekyll` keeps GitHub from processing the folder. |
 | `library_template.html` / `docs/library.html` | The **reel library**, built by the same script: one collection of cards, each with the reel's real frame (best first by default), with search, sort (most viewed, newest, oldest, most shared, surprise me) and series filters; reels not yet public wait in a "Coming soon" row. Hovering a card plays the reel in YouTube's embedded player (muted, looping, a sound button on the card); on a phone the first tap plays and the second opens YouTube. A link such as `library.html#play=<video id>` starts one reel. It only works from a web address (GitHub Pages or a local `python3 -m http.server`), not from a file opened off disk, because YouTube refuses to embed into pages with no web address. |
 | `embed_fix.py [--apply]` | Lists public reels whose YouTube setting forbids embedding (the library cannot play those) and, with `--apply`, turns embedding on. Nothing else about the video changes. `embeddable_check.py` only counts. |
 | `make_explorer_preview.py` | Takes the README pictures (`docs/img/`) of the explorer and the library with headless Chrome; the graph build runs it. |
@@ -298,7 +298,7 @@ Analytics lag by about a day, so numbers read here run behind Studio.
 ## 5. The runbook: one talk, start to finish
 
 1. **Link.** The owner gives a YouTube link. Check it is not already used
-   (`grep` the link in `docs/SOURCES.md` and the spec files).
+   (`grep` the link in `docs/records/SOURCES.md` and the spec files).
 2. **Download the whole talk**, never a piece (add `--cookies-from-browser chrome`
    only if YouTube asks you to sign in; it reads your browser's login, so use your own):
    `yt-dlp -f "bv*[height<=1080]+ba/b[height<=1080]" --merge-output-format mp4 -o .sources/<slug>/source.mp4 <url>`.
@@ -328,7 +328,7 @@ Analytics lag by about a day, so numbers read here run behind Studio.
 10. **Upload and schedule** (needs the one-time setup in `.upload/SETUP.md` and `python3 scripts/install.py --venv`): `python3 .upload/upload_batch.py <slug> 1 2 3 4 5 6 7`. Upload **one reel first** (`youtube_upload.py <reel.mp4> --privacy private`), look at it in Studio, and only then the rest.
 11. **Verify live:** run `list_sched.py` and confirm each video id shows as
     private with the right publish time. Never report a schedule from memory.
-12. **Record:** `sources_add.py <slug>`, commit `docs/SOURCES.md`, and add
+12. **Record:** `sources_add.py <slug>`, commit `docs/records/SOURCES.md`, and add
     anything learned to `CHANGELOG.md`. Do not push to the main branch
     yourself; the owner pushes.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Shared cut-transition fade helper, used across all source videos.
 
-Context (see docs/CHANGELOG.md's "abrupt cuts" entries): reels 03/04 had
+Context (see docs/records/CHANGELOG.md's "abrupt cuts" entries): reels 03/04 had
 tight, frame-accurate cuts with no transition at all, and the channel owner
 flagged them as abrupt. A follow-up build (05/06) widened the SILENCE MARGIN
 at each cut boundary (snapping further into the surrounding pause) -- that

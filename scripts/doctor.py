@@ -27,8 +27,8 @@ try:
     add("PASS" if features.check("raqm") else "WARN", "Pillow has libraqm (correct Kannada shaping)",
         "Only needed if Kannada text is drawn on screen; install libraqm and reinstall Pillow (pip install --force-reinstall Pillow).")
 except ImportError:
-    add("FAIL", "Pillow installed", "pip install -r requirements.txt")
-add("PASS" if importlib.util.find_spec("numpy") else "FAIL", "numpy installed", "pip install -r requirements.txt")
+    add("FAIL", "Pillow installed", "pip install -r requirements/core.txt")
+add("PASS" if importlib.util.find_spec("numpy") else "FAIL", "numpy installed", "pip install -r requirements/core.txt")
 add("PASS" if shutil.which("yt-dlp") or importlib.util.find_spec("yt_dlp") else "WARN", "yt-dlp installed (downloads talks)", "pip install yt-dlp")
 add("PASS" if os.path.exists("/usr/share/dict/words") else "WARN", "English word list for the spelling check (/usr/share/dict/words)",
     "Ubuntu: sudo apt install wamerican. Without it the spelling check only knows the name list.")

@@ -14,9 +14,9 @@ for line in open(os.path.join(HERE, "..", ".upload", "upload_log.tsv"), encoding
     for x in line.rstrip("\n").split("\t")[1:]:
         if len(x) == 11 and x.replace("-", "").replace("_", "").isalnum() and x not in ids and not x[:4].isdigit():
             ids.append(x)
-# also every reel listed in docs/SOURCES.md (the upload log misses the earliest reels)
+# also every reel listed in docs/records/SOURCES.md (the upload log misses the earliest reels)
 import re as _re
-for _m in _re.finditer(r"youtu\.be/([A-Za-z0-9_-]{11})", open(os.path.join(HERE, "..", "docs", "SOURCES.md"), encoding="utf-8").read()):
+for _m in _re.finditer(r"youtu\.be/([A-Za-z0-9_-]{11})", open(os.path.join(HERE, "..", "docs", "records", "SOURCES.md"), encoding="utf-8").read()):
     if _m[1] not in ids:
         ids.append(_m[1])
 info = {}

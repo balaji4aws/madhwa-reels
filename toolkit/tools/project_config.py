@@ -1,6 +1,6 @@
 """Project settings: the channel's identity, publishing slots and speech-to-text choice.
 
-Reads <project>/config.json (your own, git-ignored) and falls back to config.example.json.
+Reads <project>/config.json (your own, git-ignored) and falls back to examples/config.example.json.
 Every script imports `cfg` from here instead of hard-coding the channel name, URL, slots or paths.
 """
 import json
@@ -29,8 +29,8 @@ def _merge(a, b):
 
 def load():
     cfg = _DEFAULTS
-    for name in ("config.example.json", "config.json"):
-        p = os.path.join(ROOT, name)
+    for name in ("examples/config.example.json", "config.json"):
+        p = os.path.join(ROOT, *name.split("/"))
         if os.path.exists(p):
             with open(p, encoding="utf-8") as f:
                 cfg = _merge(cfg, {k: v for k, v in json.load(f).items() if not k.startswith("_")})

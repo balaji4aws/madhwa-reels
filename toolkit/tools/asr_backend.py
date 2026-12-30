@@ -3,7 +3,7 @@
 Choose the backend in config.json -> "asr":
   "none"             no recogniser; scripts still run but print empty text (good for a first dry run).
   "indic-conformer"  AI4Bharat IndicConformer from Hugging Face (open, MIT licence, 22 Indian languages incl. Kannada).
-                     pip install -r requirements-asr.txt   (torch, torchaudio, transformers, onnx, onnxruntime)
+                     pip install -r requirements/asr.txt   (torch, torchaudio, transformers, onnx, onnxruntime)
                      The first run downloads the model (about 2.5 GB). Untested on a GPU-less laptop for long talks: slow but works.
   "pipeline"         your own module on disk: set "pipeline_path"; it must offer
                      pravachana.asr.DiscourseModel().transcribe(float32_16k_mono) -> {"ctc": str, "rnnt": str}.

@@ -134,7 +134,7 @@ Rank in this order:
 Skip: plot-only narration; stretches that are mostly verse recitation; talk
 that attacks other schools, communities or people; harsh remarks about named
 people or women; detail of suicide or violence; moments that need a long setup.
-Check each pick against `docs/SOURCES.md` so no story or punchline repeats a
+Check each pick against `docs/records/SOURCES.md` so no story or punchline repeats a
 published reel, and space reels that share a theme.
 
 For each pick, write: start and end seconds on whole transcript segments, a
