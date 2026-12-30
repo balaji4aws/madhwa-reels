@@ -18,8 +18,8 @@ spec file and caption rules are in `REEL_SPEC.md`.
 
 ## 1. Download
 
-The owner shares a YouTube link. The **whole** talk is downloaded once, never
-a trimmed piece. Every frame is scanned for glitches, such as black flashes or
+The owner shares a YouTube link. One command (`new_talk.py`) first checks the talk has not been used before, then
+downloads the **whole** talk once, never a trimmed piece. Every frame is scanned for glitches, such as black flashes or
 placeholder cards, so no reel is cut across one.
 
 ## 2. Transcript

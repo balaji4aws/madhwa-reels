@@ -287,6 +287,7 @@ never slot a new reel in front of ones already booked.
 | `library_template.html` / `docs/library.html` | The **reel library**, built by the same script: one collection of cards, each with the reel's real frame (best first by default), with search, sort (most viewed, newest, oldest, most shared, surprise me) and series filters; reels not yet public wait in a "Coming soon" row. Hovering a card plays the reel in YouTube's embedded player (muted, looping, a sound button on the card); on a phone the first tap plays and the second opens YouTube. A link such as `library.html#play=<video id>` starts one reel. It only works from a web address (GitHub Pages or a local `python3 -m http.server`), not from a file opened off disk, because YouTube refuses to embed into pages with no web address. |
 | `embed_fix.py [--apply]` | Lists public reels whose YouTube setting forbids embedding (the library cannot play those) and, with `--apply`, turns embedding on. Nothing else about the video changes. `embeddable_check.py` only counts. |
 | `make_explorer_preview.py` | Takes the README pictures (`docs/img/`) of the explorer and the library with headless Chrome; the graph build runs it. |
+| `new_talk.py <url> [--slug S] [--force]` | One command for a new talk: duplicate check, download, glitch scan, frame sheet, transcript and a shortlist brief, then it stops for review. Nothing is uploaded. |
 | `check_processing.py [--all]` | Lists videos stuck in YouTube's processing (no duration, no thumbnail). Fix a stuck one by re-uploading it with `youtube_upload.py <reel.mp4> --replace <old id> --yes`. |
 | `list_sched.py` | Lists every scheduled video with its publish time, read live from YouTube. Use it before saying anything about the schedule. |
 | `daily_counts.py YYYY-MM` | Reels per day for a month, to spot gaps. |
@@ -297,6 +298,11 @@ never slot a new reel in front of ones already booked.
 Analytics lag by about a day, so numbers read here run behind Studio.
 
 ## 5. The runbook: one talk, start to finish
+
+**Shortcut for steps 1 to 3 and the frame look:** `python3 .work/new_talk.py <youtube-url>` checks the talk is new,
+downloads it and its captions, scans it for glitches, makes a sheet of six frames to look at, builds the
+transcript, writes the shortlist brief, and then stops for your review. It never uploads anything. The steps below
+are what it does, in case you need to run one by hand.
 
 1. **Link.** The owner gives a YouTube link. Check it is not already used
    (`grep` the link in `docs/records/SOURCES.md` and the spec files).

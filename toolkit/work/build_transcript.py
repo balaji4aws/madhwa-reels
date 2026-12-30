@@ -15,6 +15,8 @@ CUE = re.compile(r"(\d\d):(\d\d):(\d\d)\.(\d+)\s*-->\s*(\d\d):(\d\d):(\d\d)\.(\d
 
 
 def parse(path):
+    if not os.path.exists(path):
+        return []  # a missing caption file (for example no English) is fine
     txt = open(path, encoding="utf-8").read()
     cues = []
     for b in txt.split("\n\n"):
