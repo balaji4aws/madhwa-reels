@@ -76,6 +76,11 @@ def get_service():
                 sys.exit(
                     f"Missing {CLIENT_SECRET}.\nSee .upload/SETUP.md to create it."
                 )
+            if os.environ.get("M16_NONINTERACTIVE") == "1":
+                # a scheduled job: nobody can click "Allow", so stop at once and say what to do
+                sys.exit("SIGN-IN EXPIRED: the YouTube sign-in needs renewing. Run any YouTube script by hand "
+                         "(for example  python3 .upload/youtube_upload.py --help  then  .work/list_sched.py) and approve it in the browser. "
+                         "Publishing the Google app (OAuth consent screen, Publish app) stops this from repeating every 7 days.")
             flow = InstalledAppFlow.from_client_secrets_file(CLIENT_SECRET, SCOPES)
             creds = flow.run_local_server(port=0)
         with open(TOKEN, "w") as f:

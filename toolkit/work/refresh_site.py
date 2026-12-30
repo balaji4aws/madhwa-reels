@@ -43,7 +43,8 @@ def warn(m):
 
 
 def run(cmd, **kw):
-    return subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True, **kw)
+    env = {**os.environ, "M16_NONINTERACTIVE": "1"}      # never open a browser and wait: say "sign-in expired" instead
+    return subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True, env=env, **kw)
 
 
 def tail(r, n=3):
