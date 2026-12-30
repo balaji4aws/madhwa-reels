@@ -160,8 +160,9 @@ function start(c){if(cur===c)return;stop();cur=c;c.classList.add("play");const i
  f.allow="autoplay; encrypted-media";f.referrerPolicy="strict-origin-when-cross-origin";f.setAttribute("title","preview");f.addEventListener("load",()=>setTimeout(()=>{if(cur===c)c.classList.add("ready")},700));c.querySelector(".thumb").appendChild(f)}
 function toast(m){const e=document.createElement("div");e.className="toast";e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
 function shareReel(id){track("share",id);const r=R.find(x=>x.id===id);const url=new URL("r/"+id+".html",location.href).href;   // a small page with the reel's own title and picture, so the link looks right in WhatsApp
- if(navigator.share){navigator.share({title:r?r.title:"Madhwa16 reel",url}).catch(()=>{})}
- else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast(tx().copied),()=>toast(url))}else toast(url)}
+ const copy=()=>{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>toast(tx().copied),()=>toast(url));else toast(url)};
+ if(navigator.share){navigator.share({title:r?r.title:"Madhwa16 reel",url}).catch(e=>{if(!e||e.name!=="AbortError")copy()})}   // the person closing the share sheet is not an error
+ else copy()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-share]");if(b){e.preventDefault();shareReel(b.dataset.share);return}
  const f=e.target.closest("[data-fav]");if(f){e.preventDefault();const id=f.dataset.fav;if(FAV.has(id)){FAV.delete(id);track("unsave",id)}else{FAV.add(id);track("save",id)}saveFav();f.setAttribute("aria-pressed",FAV.has(id));f.textContent=FAV.has(id)?tx().saved:tx().save;filters();if(S.fav&&!FAV.has(id))render();return}
  const o=e.target.closest("[data-open]");if(o){e.preventDefault();if(MODAL)openPlayer(o.dataset.open);else window.open("https://youtu.be/"+o.dataset.open,"_blank");return}
