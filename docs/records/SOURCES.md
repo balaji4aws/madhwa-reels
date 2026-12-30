@@ -12,7 +12,7 @@ Last published: **2026-12-29, 6 PM IST**. Scheduled through **2027-01-12, 7 PM I
 
 One talk, many reels. The overview below shows each series, its talks and how many reels came from each. For every
 reel, with views, search and links, open the
-[interactive explorer](https://balaji4aws.github.io/madhwa-reels/) (a tree, a timeline and a sortable table, with views, filters and search; the page is [`index.html`](index.html), one file that needs no server).
+[interactive explorer](https://balaji4aws.github.io/madhwa-reels/) (a tree, a timeline and a sortable table, with views, filters and search; the page is [`index.html`](../index.html), one file that needs no server).
 
 <!-- graph:start -->
 ```mermaid
