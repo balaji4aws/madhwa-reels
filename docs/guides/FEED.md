@@ -27,7 +27,7 @@ point at your site once `site.library_url` is set in `config.json`.
     "id": "q_vBFCoXYKc", "title": "...", "kn": "Kannada description", "en": "English description", "type": "Lesson",
     "published": "2026-12-30T18:00:00+05:30", "talk": "...", "talkSlug": "...", "series": "...", "credit": "From the ... by ...",
     "reelNumber": 3, "views": 1234, "watchUrl": "https://youtu.be/...", "embedUrl": "https://www.youtube-nocookie.com/embed/...",
-    "fullTalkUrl": "https://www.youtube.com/watch?v=...", "talkPage": "...", "libraryUrl": "...#play=...",
+    "fullTalkUrl": "https://www.youtube.com/watch?v=...", "talkPage": "...", "libraryUrl": "...#play=...", "shareUrl": ".../r/<id>.html",
     "thumbnail": { "medium": "...", "high": "...", "max": "..." }
   }]
 }

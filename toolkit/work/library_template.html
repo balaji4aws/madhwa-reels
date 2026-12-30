@@ -151,7 +151,7 @@ function start(c){if(cur===c)return;stop();cur=c;c.classList.add("play");const i
  f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1${location.protocol.startsWith("http")?"&origin="+encodeURIComponent(location.origin):""}`;
  f.allow="autoplay; encrypted-media";f.referrerPolicy="strict-origin-when-cross-origin";f.setAttribute("title","preview");f.addEventListener("load",()=>setTimeout(()=>{if(cur===c)c.classList.add("ready")},700));c.querySelector(".thumb").appendChild(f)}
 function toast(m){const e=document.createElement("div");e.className="toast";e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
-function shareReel(id){track("share",id);const r=R.find(x=>x.id===id);const url=embedded?"https://youtu.be/"+id:location.origin+location.pathname+"#play="+id;
+function shareReel(id){track("share",id);const r=R.find(x=>x.id===id);const url=new URL("r/"+id+".html",location.href).href;   // a small page with the reel's own title and picture, so the link looks right in WhatsApp
  if(navigator.share){navigator.share({title:r?r.title:"Madhwa16 reel",url}).catch(()=>{})}
  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast(tx().copied),()=>toast(url))}else toast(url)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-share]");if(b){e.preventDefault();shareReel(b.dataset.share);return}

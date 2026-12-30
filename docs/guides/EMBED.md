@@ -157,6 +157,15 @@ from `i.ytimg.com` as they load.
 - **Refresh.** A daily job rebuilds all of these. Copy the new files from `.work/site_export/` when you want the site to
   match.
 
+## Share links that look right in WhatsApp
+
+Each public reel has a small page, `r/<id>.html`, with the reel's own title, description and a 1200 x 630 picture
+(`share/<id>.jpg`) in its social tags. The library's Share button shares that page's link, so WhatsApp, Telegram and
+similar apps show a proper preview, and tapping it opens the reel in the pop-up player. `.work/site_export/` holds copies
+(`r/` and `share/`) whose addresses use your site when `site.library_url` is set, so keep those two folders next to
+`library.html`. `reels.json` carries each reel's `shareUrl`. `daily_share.py` writes today's reel as a message you can
+paste into a group.
+
 ## What each reel card offers
 
 Hover (or tap) to preview, click to open the reel on YouTube, **Full talk** opens the original talk, and **Share** shares

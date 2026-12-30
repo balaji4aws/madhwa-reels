@@ -316,6 +316,7 @@ def _feeds(base, outdir):
                 "watchUrl": r["link"], "embedUrl": f"https://www.youtube-nocookie.com/embed/{r['id']}", "fullTalkUrl": t["url"],
                 "talkPage": (base + "talks/" + r["slug"] + ".html") if base else "talks/" + r["slug"] + ".html",
                 "libraryUrl": (base + "library.html#play=" + r["id"]) if base else "library.html#play=" + r["id"],
+                "shareUrl": (base + "r/" + r["id"] + ".html") if base else "r/" + r["id"] + ".html",
                 "thumbnail": {"medium": f"https://i.ytimg.com/vi/{r['id']}/mqdefault.jpg", "high": f"https://i.ytimg.com/vi/{r['id']}/hqdefault.jpg", "max": f"https://i.ytimg.com/vi/{r['id']}/maxresdefault.jpg"}}
 
     doc = {"schema": 1, "channel": {"name": CHANNEL, "url": cfg["channel"]["url"], "subscribeUrl": cfg["channel"]["url"] + "?sub_confirmation=1"},
@@ -348,6 +349,56 @@ def _feeds(base, outdir):
 
 _n_feed = _feeds(_pages_base(), os.path.join(ROOT, "docs"))
 
+
+# ---- share pages: a small page per reel with its own title and picture, for WhatsApp and other apps -------------------
+def _share_pages(base, outdir, make_cards):
+    os.makedirs(os.path.join(outdir, "r"), exist_ok=True)
+    os.makedirs(os.path.join(outdir, "share"), exist_ok=True)
+    try:
+        import share_cards
+    except Exception:
+        sys.path.insert(0, os.path.join(ROOT, ".work"))
+        try:
+            import share_cards
+        except Exception:
+            share_cards = None
+    tn = {t["slug"]: t for t in talks}
+    n = 0
+    for r in [x for x in reels if x["live"]]:
+        t = tn[r["slug"]]
+        card = os.path.join(ROOT, "docs", "share", r["id"] + ".jpg")
+        if make_cards and share_cards and not os.path.exists(card):
+            try:
+                share_cards.make_card(r["id"], r["title"], t["name"], r.get("kn", ""), CHANNEL)
+            except Exception as e:
+                print("  (no share card for", r["id"], ":", str(e)[:60] + ")")
+        has = os.path.exists(card)
+        if outdir != os.path.join(ROOT, "docs") and has:
+            shutil.copy2(card, os.path.join(outdir, "share", r["id"] + ".jpg"))
+        desc = (r.get("en") or r["title"])[:200]
+        img = (base + "share/" + r["id"] + ".jpg") if (base and has) else (f"https://i.ytimg.com/vi/{r['id']}/hqdefault.jpg")
+        me = (base + "r/" + r["id"] + ".html") if base else ""
+        lib = "../library.html#play=" + r["id"]
+        page = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                f'<title>{_h.escape(r["title"])} | {_h.escape(CHANNEL)}</title><meta name="description" content="{_h.escape(desc, quote=True)}">'
+                f'<meta property="og:type" content="video.other"><meta property="og:site_name" content="{_h.escape(CHANNEL)}">'
+                f'<meta property="og:title" content="{_h.escape(r["title"], quote=True)}"><meta property="og:description" content="{_h.escape(desc, quote=True)}">'
+                f'<meta property="og:image" content="{_h.escape(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+                + (f'<meta property="og:url" content="{_h.escape(me)}"><link rel="canonical" href="{_h.escape(me)}">' if me else "")
+                + '<meta name="twitter:card" content="summary_large_image">'
+                '<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#0e1319;color:#e9eef4;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:20px}'
+                'a{color:#f5a623}img{max-width:min(520px,92vw);border-radius:12px}.b{display:inline-block;margin:14px 6px;padding:12px 22px;border-radius:99px;background:#f5a623;color:#111;font-weight:700;text-decoration:none}</style>'
+                f'<script>location.replace("{lib}")</script></head><body><div>'
+                f'<p><img src="{_h.escape(img)}" alt=""></p><h1 style="font-size:22px">{_h.escape(r["title"])}</h1><p>{_h.escape(t["name"])}</p>'
+                f'<a class="b" href="{lib}">Watch the reel</a><a class="b" style="background:none;border:1px solid #f5a623;color:#f5a623" href="{_h.escape(r["link"])}">Open on YouTube</a>'
+                '</div></body></html>')
+        open(os.path.join(outdir, "r", r["id"] + ".html"), "w", encoding="utf-8").write(page)
+        n += 1
+    return n
+
+
+_n_share = _share_pages(_pages_base(), os.path.join(ROOT, "docs"), True)
+
 # installable-app files for the standalone pages
 open(os.path.join(ROOT, "docs", "sw.js"), "w", encoding="utf-8").write(open(os.path.join(ROOT, ".work", "sw_template.js"), encoding="utf-8").read().replace("__STAMP__", stamp))
 open(os.path.join(ROOT, "docs", "manifest.webmanifest"), "w", encoding="utf-8").write(open(os.path.join(ROOT, ".work", "manifest_template.json"), encoding="utf-8").read().replace("__CHANNEL__", CHANNEL))
@@ -367,6 +418,7 @@ for _f in glob.glob(os.path.join(_te, "*.html")):
     _t = open(_f, encoding="utf-8").read().replace("../index.html", "../explorer.html")
     open(_f, "w", encoding="utf-8").write(_t)
 _feeds(_site_base() or _pages_base(), _exp)
+_share_pages(_site_base() or _pages_base(), _exp, False)
 _urls = [u for u in (_site.get("library_url"), _site.get("explorer_url")) if u]
 if _site_base():
     _urls += [_site_base() + "talks/" + sl + ".html" for sl in _talk_done]
