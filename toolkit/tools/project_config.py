@@ -17,7 +17,7 @@ _DEFAULTS = {
     "youtube": {"category_id": "22", "made_for_kids": False},
     "slots": {"utc_offset": "+05:30", "times": ["13:00", "19:00"]},
     "asr": {"backend": "none", "language": "kn", "pipeline_path": ""},
-    "site": {"library_url": "", "explorer_url": "", "goatcounter": "", "contact_email": ""},
+    "site": {"library_url": "", "explorer_url": "", "goatcounter": "", "contact_email": "", "deploy_command": ""},
 }
 
 

@@ -99,6 +99,21 @@ else:
     else:
         warn("the rebuild failed: " + tail(r))
 
+# ---- 3b. copy the website folder to the website, when a deploy command is configured -------------------------------
+try:
+    from project_config import cfg as _cfg
+    _deploy = (_cfg.get("site") or {}).get("deploy_command", "")
+except Exception:
+    _deploy = ""
+if _deploy and not a.dry_run:
+    r = subprocess.run(_deploy, shell=True, cwd=ROOT, text=True, capture_output=True, env={**os.environ, "M16_EXPORT_DIR": os.path.join(ROOT, ".work", "site_export")})
+    if r.returncode == 0:
+        say("website: copied (site.deploy_command)")
+    else:
+        warn("copying the website failed (site.deploy_command): " + tail(r))
+elif not _deploy:
+    say("website: no deploy command set (config.json site.deploy_command); the folder .work/site_export/ is ready to copy")
+
 # ---- 4. stuck uploads ---------------------------------------------------------------------------------------------
 cp = os.path.join(ROOT, ".work", "check_processing.py")
 if os.path.exists(cp) and not a.dry_run:

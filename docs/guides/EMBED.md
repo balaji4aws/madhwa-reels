@@ -175,6 +175,14 @@ the data (speaker, institution, talks, link to each full talk). The other three 
 Until then it points to the channel's About tab on YouTube. The library's "Report a problem" link opens
 `contact.html#reel=<id>`, so keep `contact.html` next to `library.html`.
 
+## Putting the library under /reels/ on your site
+
+Set `site.library_url` (for example `https://madhwa16.com/reels/`) and `site.contact_email` in `config.json`, rebuild, and copy the
+whole folder `.work/site_export/` to the site. It is the library only (no Explorer) unless `site.explorer_url` is set. The folder
+has its own `README.md` listing what the website must allow (no catch-all rewrite or service-worker fallback over `/reels/`,
+a Referrer-Policy other than `no-referrer`, a Content-Security-Policy that allows YouTube's pictures and player). To copy the folder
+automatically after each daily rebuild, set `site.deploy_command` (a shell command that copies `$M16_EXPORT_DIR`).
+
 ## What each reel card offers
 
 Hover (or tap) to preview, click to open the reel on YouTube, **Full talk** opens the original talk, and **Share** shares
