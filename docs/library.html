@@ -170,7 +170,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-share]");i
 /* ---- the pop-up player ---- */
 const MODAL=!embedded||new URLSearchParams(location.search).get("player")==="1";   // a frame sized to its content cannot centre a pop-up, so those open YouTube instead
 let pmId=null,pmBack=null;
-function openPlayer(id){const i=CUR.findIndex(r=>r.id===id);const r=i>=0?CUR[i]:R.find(x=>x.id===id);if(!r)return;if(r.noembed){track("play",id);window.open(r.link,"_blank","noopener");return}   // embedding is off for this reel on YouTube: open it therestop();pmId=id;pmBack=document.activeElement;const t=talkBy.get(r.slug),x=tx();
+function openPlayer(id){const i=CUR.findIndex(r=>r.id===id);const r=i>=0?CUR[i]:R.find(x=>x.id===id);if(!r)return;if(r.noembed){track("play",id);window.open(r.link,"_blank","noopener");return}
+ stop();pmId=id;pmBack=document.activeElement;const t=talkBy.get(r.slug),x=tx();
  $("#pm-t").textContent=r.title;$("#pm-m").textContent=`${t.name} · ${dateTxt(r)}${r.type?" · "+(x.types[r.type]||r.type):""}`;$("#pm-kn").textContent=r.kn||"";$("#pm-en").textContent=r.kn?"":(r.en||"");
  $("#pm-share").textContent=x.share;$("#pm-fav").textContent=FAV.has(id)?x.saved:x.save;$("#pm-full").textContent=x.full;$("#pm-full").href=t.url;$("#pm-yt").textContent=x.yt;$("#pm-yt").href=r.link;$("#pm-talk").textContent=x.talk;$("#pm-talk").href=talkPage(r.slug);$("#pm-report").textContent=x.report;$("#pm-report").href="contact.html#reel="+id;$("#pm-full").dataset.track="fulltalk";$("#pm-full").dataset.id=id;
  $("#pm-prev").textContent=x.prev;$("#pm-next").textContent=x.next;$("#pm-x").setAttribute("aria-label",x.close);$("#pm-prev").disabled=i<=0;$("#pm-next").disabled=i<0||i>=CUR.length-1;
