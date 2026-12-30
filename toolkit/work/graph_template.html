@@ -66,6 +66,9 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:700px){#kpis,#filters{display:none}#viewbar .vh{display:none}body.showf #kpis{display:flex}body.showf #filters{display:flex}#ftog{display:inline-block}header{gap:6px;padding:6px 8px}#q{flex:1 1 140px}#side{max-height:38%;padding:10px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}th,td{padding:5px 6px}}
 @media (max-width:900px){#side{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:42%;border-left:0;border-top:1px solid var(--line);z-index:20}.brand small{display:none}}
 body.embed header{background:transparent;border-bottom:0}body.embed .brand,body.embed nav.site{display:none}body.embed{background:transparent}
+@media (max-width:700px){.brand small{display:none}#share{display:none}header{gap:8px}#q{order:3;flex:1 1 100%;max-width:none}#tabs{order:4}header>span{display:none}#ftog{order:5;margin-left:auto}#theme{order:6}nav.site a{padding:6px 11px}body:not(.has-sel) #side{display:none}#side{position:fixed;left:0;right:0;bottom:0;max-height:55%;z-index:20}}
+@media (max-width:700px){#legend{display:none}}
+#sideclose{display:none}@media (max-width:900px){body:not(.has-sel) #side{display:none}#sideclose{display:inline-block;float:right;margin:-4px 0 6px 8px}}
 </style></head><body data-theme="dark">
 <header>
  <div class="brand">__CHANNEL__ reels<small>watch and explore</small></div>
@@ -110,10 +113,10 @@ function drawFilters(){const h=[];SER.forEach(s=>h.push(`<span role="button" tab
  if(S.view!=="table")h.push(`<label>Colour <select id="fc"><option value="series">series</option><option value="status">status</option><option value="views">views</option></select></label>`);
  if(S.view!=="table")h.push(`<label>Size <select id="fs"><option value="views">views</option><option value="shares">shares</option><option value="likes">likes</option><option value="subs">subscribers gained</option><option value="equal">equal</option></select></label>`);
  h.push(`<label>Min views <select id="fm"><option value="0">any</option><option value="100">100+</option><option value="1000">1k+</option><option value="10000">10k+</option><option value="100000">100k+</option></select></label>`);
- $("#filters").innerHTML=h.join("");$("#fc").value=S.color;$("#fs").value=S.size;$("#fm").value=S.min;
+ $("#filters").innerHTML=h.join("");if($("#fc"))$("#fc").value=S.color;if($("#fs"))$("#fs").value=S.size;$("#fm").value=S.min;
  $("#filters").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(c.dataset.all){S.series=new Set(SER)}else if(c.dataset.ser){const s=c.dataset.ser;if(S.series.size===SER.length)S.series=new Set([s]);else{S.series.has(s)?S.series.delete(s):S.series.add(s);if(!S.series.size)S.series=new Set(SER)}}else{c.dataset.st==="pub"?S.pub=!S.pub:S.sch=!S.sch}update(true)});
  $("#filters").querySelectorAll(".chip").forEach(c=>c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.click()}});
- $("#fc").onchange=e=>{S.color=e.target.value;update()};$("#fs").onchange=e=>{S.size=e.target.value;update()};$("#fm").onchange=e=>{S.min=+e.target.value;update(true)}}
+ if($("#fc"))$("#fc").onchange=e=>{S.color=e.target.value;update()};if($("#fs"))$("#fs").onchange=e=>{S.size=e.target.value;update()};$("#fm").onchange=e=>{S.min=+e.target.value;update(true)}}
 
 /* ---------- side panel ---------- */
 function bars(list,cur,onclick){const mx=Math.max(1,...list.map(r=>r.views||0));return `<div class="mini">${list.map(r=>`<div class="${r.id===cur?"cur":""}" data-r="${r.id}" title="${esc(r.title)}: ${full(r.views)}" style="height:${Math.max(3,100*(r.views||0)/mx)}%"></div>`).join("")}</div>`}
@@ -139,7 +142,7 @@ function side(){const el=$("#side");let h="";const s=S.sel;
   h=`<h2>How to explore</h2><p style="color:var(--mute)">${DATA.totals.talks} talks, ${DATA.totals.reels} reels. <b>Tree</b>: click a talk to open its reels. <b>Timeline</b>: each dot is a reel, higher = more views. <b>Table</b>: sort and compare. Use the filters, search, scroll to zoom, drag to move.</p>
   <h3>Most-viewed reels</h3><ul class="lb">${top.map((r,i)=>`<li data-r="${r.id}"><span>${i+1}. ${esc(r.title.length>38?r.title.slice(0,37)+"…":r.title)}</span><em>${fmt(r.views)}</em></li>`).join("")}</ul>
   <p style="color:var(--mute);font-size:12px;margin-top:14px">Numbers from YouTube Analytics as of ${STAMP}; they lag about a day. Scheduled reels have no views yet.</p>`}
- el.innerHTML=h;
+ document.body.classList.toggle("has-sel",!!(s&&s.t));if(s&&s.t)h=`<button class="btn" id="sideclose" aria-label="Close">✕ Close</button>`+h;el.innerHTML=h;const sc=$("#sideclose");if(sc)sc.onclick=()=>{S.sel=null;side();render();syncHash()};
  el.querySelectorAll("[data-r]").forEach(e=>e.onclick=()=>select({t:"reel",id:e.dataset.r}));el.querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>select({t:"talk",id:e.dataset.t}))}
 function select(sel,noRender){S.sel=sel;if(sel&&sel.t==="reel"){const r=byId.get(sel.id);if(r)S.openTalk.add(r.slug)}if(sel&&sel.t==="talk")S.openTalk.add(sel.id);side();if(!noRender)render();syncHash()}
 
@@ -191,7 +194,7 @@ function drawTree(fitNow){const st=$("#stage");if(!TV){st.innerHTML=`<div id="tr
 function applyTV(){$("#vp").setAttribute("transform",`translate(${TV.tx},${TV.ty}) scale(${TV.k})`)}
 function zoomAt(f,cx,cy){const r=$("#tree svg").getBoundingClientRect(),mx=cx-r.left,my=cy-r.top;TV.tx=mx-(mx-TV.tx)*f;TV.ty=my-(my-TV.ty)*f;TV.k=Math.max(.15,Math.min(3,TV.k*f));applyTV()}
 function fitTree(){const ns=TV.ns;if(!ns||!ns.length)return;const sv=$("#tree svg");const W=sv.clientWidth,H=sv.clientHeight;const maxY=Math.max(...ns.map(n=>n.y)),maxX=Math.max(...ns.map(n=>n.x));
- const anyReel=ns.some(n=>n.k==="reel");const wx=maxX+(anyReel?420:320);TV.k=Math.max(.2,Math.min(1.15,Math.min((W-50)/wx,(H-60)/(maxY+50))));TV.tx=24;TV.ty=24+Math.max(0,(H-60-(maxY+30)*TV.k)/2);applyTV()}
+ const anyReel=ns.some(n=>n.k==="reel");const wx=maxX+(anyReel?420:320);TV.k=W<700?Math.max(.45,Math.min(.72,(H-60)/(maxY+50))):Math.max(.2,Math.min(1.15,Math.min((W-50)/wx,(H-60)/(maxY+50))));TV.tx=W<700?8:24;TV.ty=24+Math.max(0,(H-60-(maxY+30)*TV.k)/2);applyTV()}
 function legendHtml(){if(S.color==="series")return `<span>colours = series (see the chips above)</span><span>size = ${S.size}</span>`;
  if(S.color==="status")return `<span><i style="background:#3fb96b"></i>public</span><span><i style="background:#f5a623"></i>scheduled</span><span>size = ${S.size}</span>`;
  return [10,100,1e3,1e4,1e5,1e6].map(v=>`<span><i style="background:${viewColor(v)}"></i>${fmt(v)}</span>`).join("")+`<span><i style="background:#6b7a8c"></i>no data</span><span>size = ${S.size}</span>`}
@@ -208,10 +211,10 @@ function drawScatter(){const st=$("#stage");if(!SV){st.innerHTML=`<svg id="sc"><
  const all=R.map(r=>d2t(r.date));const lo=Math.min(...all)-4*864e5,hi=Math.max(...all)+4*864e5;if(SV.x0==null){SV.x0=lo;SV.x1=hi}
  const X=t=>L+(t-SV.x0)/(SV.x1-SV.x0)*(W-L-Rr);const vmax=Math.max(...R.map(r=>r.views||1))*1.6,ymin=10;const Y=v=>Tp+(1-(Math.log10(Math.max(v,ymin))-1)/(Math.log10(vmax)-1))*(H-Tp-B);
  const g=[];[10,100,1e3,1e4,1e5,1e6].filter(v=>v<=vmax).forEach(v=>g.push(`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" fill="var(--mute)" font-size="11">${fmt(v)}</text>`));
- const d0=new Date(SV.x0),d1=new Date(SV.x1);const span=(SV.x1-SV.x0)/864e5;const stepDays=span>240?30:span>90?14:span>40?7:1;
+ const d0=new Date(SV.x0),d1=new Date(SV.x1);const span=(SV.x1-SV.x0)/864e5;const stepDays=(span>240?30:span>90?14:span>40?7:1)*(W<600?(span>240?2:2):1);
  for(let t=Math.ceil(SV.x0/864e5/stepDays)*stepDays*864e5;t<=SV.x1;t+=stepDays*864e5){const d=new Date(t);g.push(`<line x1="${X(t)}" x2="${X(t)}" y1="${Tp}" y2="${H-B}" stroke="var(--line)" opacity=".5"/><text x="${X(t)}" y="${H-B+16}" text-anchor="middle" fill="var(--mute)" font-size="11">${d.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"})}</text>`)}
  const nowT=d2t(STAMP);g.push(`<line x1="${X(nowT)}" x2="${X(nowT)}" y1="${Tp}" y2="${H-B}" stroke="var(--acc)" stroke-dasharray="4 4"/><text x="${X(nowT)+6}" y="${Tp+12}" fill="var(--acc)" font-size="11">today</text>`);
- const mx=maxMetric();const pts=[];const tops=new Set(F.filter(r=>r.views!=null).sort((a,b)=>b.views-a.views).slice(0,6).map(r=>r.id));
+ const mx=maxMetric();const pts=[];const tops=new Set(F.filter(r=>r.views!=null).sort((a,b)=>b.views-a.views).slice(0,innerWidth<600?3:6).map(r=>r.id));
  F.forEach(r=>{const x=X(d2t(r.date));if(x<L-10||x>W-Rr+10)return;const m=!S.q||qmatch(r);const sel=S.sel&&S.sel.t==="reel"&&S.sel.id===r.id;
   if(r.views==null){pts.push(`<path class="pt" data-id="${r.id}" d="M${x},${H-B-12}l6,6l-6,6l-6,-6z" fill="#f5a623" opacity="${m?.9:.2}"/>`);return}
   const rr=radOf(r,mx),y=Y(r.views);pts.push(`<circle class="pt" data-id="${r.id}" cx="${x}" cy="${y}" r="${rr}" fill="${colorOf(r)}" fill-opacity="${m?.82:.12}" stroke="${sel?"var(--acc)":"var(--bg)"}" stroke-width="${sel?4:1.2}" style="cursor:pointer"/>`);
