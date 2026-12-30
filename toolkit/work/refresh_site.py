@@ -75,6 +75,19 @@ else:
     else:
         warn("could not sync which reels are public: " + tail(r))
 
+# ---- 2b. reels that vanished or cannot be embedded -----------------------------------------------------------------
+rh = os.path.join(ROOT, ".work", "reel_health.py")
+if os.path.exists(rh) and not a.dry_run:
+    r = run([UP, rh, "--quiet"])
+    if r.returncode == 0:
+        say("reel health: all public reels are public and playable")
+    else:
+        for line in (r.stdout or "").splitlines()[1:]:
+            if line.strip():
+                warn("reel health: " + line.strip())
+        if not (r.stdout or "").strip():
+            warn("could not check the reels on YouTube: " + tail(r))
+
 # ---- 3. rebuild --------------------------------------------------------------------------------------------------
 bg = os.path.join(ROOT, ".work", "build_sources_graph.py")
 if a.dry_run:

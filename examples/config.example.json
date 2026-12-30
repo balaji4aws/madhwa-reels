@@ -11,7 +11,7 @@
   "youtube": { "category_id": "22", "made_for_kids": false },
   "slots": { "utc_offset": "+05:30", "times": ["13:00", "19:00"] },
   "backup": { "dir": "~/madhwa-reels-backup", "_comment": "Where scripts/backup.py puts its zips. Pick a folder that is copied off this computer (cloud-synced or an external drive)." },
-  "site": { "library_url": "", "explorer_url": "", "_comment": "Optional. The public addresses where the library and explorer pages will live on your own website; used for search-engine tags and the sitemap." },
+  "site": { "library_url": "", "explorer_url": "", "contact_email": "", "goatcounter": "", "_comment": "Optional. The public addresses where the library and explorer pages will live on your own website; used for search-engine tags and the sitemap." },
   "asr": {
     "backend": "none",
     "_backends": "none | indic-conformer (Hugging Face, see docs/BUILD_GUIDE.md section 4.5) | pipeline (your own module)",

@@ -30,6 +30,17 @@ if os.path.exists(STATS):
             views[m[2]] = dict(views=int(m[3]), dur=int(m[4]), pct=int(m[5]), likes=int(m[6]), cmt=int(m[7]), shr=int(m[8]), subs=int(m[9]))
 
 row = re.compile(r"^\| \[([^\]]+)\]\((https?://[^)]+)\) \| (\d+) · (.+?) \| (.+?) \| \[youtu\.be/([^\]]+)\]\(([^)]+)\) \|\s*$")
+_health = {}
+_hp = os.path.join(ROOT, ".work", "reel_health.json")
+if os.path.exists(_hp):
+    try:
+        _health = json.load(open(_hp, encoding="utf-8"))
+    except Exception:
+        _health = {}
+_dropped = set(_health.get("gone", [])) | set(_health.get("private", [])) | set(_health.get("stuck", []))
+_noembed = set(_health.get("noembed", []))
+
+
 sources = {}
 order = []
 for line in text.splitlines():
@@ -41,9 +52,11 @@ for line in text.splitlines():
         sources[slug] = {"slug": slug, "url": url, "reels": []}
         order.append(slug)
     live = when.lower().startswith("goes live")
+    if vid in _dropped and not live:
+        continue                      # deleted, private or stuck on YouTube: left out of the pages (see .work/reel_health.py)
     sources[slug]["reels"].append({
         "num": int(num), "title": title.strip(), "when": when.replace("goes live", "goes live").strip(),
-        "live": not live, "id": vid, "link": link, "stats": views.get(vid)})
+        "live": not live, "id": vid, "link": link, "stats": views.get(vid), "noembed": vid in _noembed})
 
 
 TALK_NAMES = {
@@ -135,7 +148,7 @@ for sname in ser_order:
             dm = re.search(r"\d{4}-\d\d-\d\d", r["when"])
             reels.append({"id": r["id"], "slug": slug, "series": sname, "num": r["num"], "title": r["title"], "when": r["when"],
                           "date": dm[0] if dm else stamp, "live": r["live"], "link": r["link"],
-                          "views": st.get("views"), "dur": st.get("dur"), "pct": st.get("pct"), "likes": st.get("likes"),
+                          "views": st.get("views"), "noembed": bool(r.get("noembed")), "dur": st.get("dur"), "pct": st.get("pct"), "likes": st.get("likes"),
                           "cmt": st.get("cmt"), "shr": st.get("shr"), "subs": st.get("subs"), "type": _tags.get(r["id"], ""), **_caption(slug, r["num"])})
 json.dump({t["slug"]: {"name": t["name"], "series": t["series"], "url": t["url"]} for t in talks}, open(os.path.join(ROOT, ".work", "talk_names.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 payload = {"series": ser_order, "talks": talks, "reels": reels, "totals": {"talks": n_src, "reels": n_reels}}
@@ -242,7 +255,7 @@ def _talk_pages():
         cards = []
         for r in rs:
             tag = (f"<p>{_h.escape(r['type'])}</p>" if r.get("type") else "")
-            cards.append(f'<li class="card"><a class="th" href="../library.html#play={r["id"]}" aria-label="Play {_h.escape(r["title"])}"><img loading="lazy" src="https://i.ytimg.com/vi/{r["id"]}/mqdefault.jpg" alt="{_h.escape(r["title"])}"></a>'
+            cards.append(f'<li class="card"><a class="th" href="../library.html#play={r["id"]}" aria-label="Play {_h.escape(r["title"])}"><img loading="lazy" width="300" height="533" src="../thumb/{r["id"]}.webp" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/{r["id"]}/mqdefault.jpg\'" alt="{_h.escape(r["title"])}"></a>'
                          f'<h2>{_h.escape(r["title"])}</h2>' + (f'<p class="kn" lang="kn">{_h.escape(r["kn"])}</p>' if r.get("kn") else "") + (f'<p>{_h.escape(r["en"])}</p>' if r.get("en") else "") + tag +
                          f'<div class="row"><a href="../library.html#play={r["id"]}">Play here</a><a href="{_h.escape(r["link"])}" target="_blank" rel="noopener">YouTube ↗</a><span style="color:var(--mute);font-size:12px">{r["date"]}</span></div></li>')
         sib = [x for x in live_talks if x["series"] == t["series"]]
@@ -373,8 +386,18 @@ def _share_pages(base, outdir, make_cards):
             except Exception as e:
                 print("  (no share card for", r["id"], ":", str(e)[:60] + ")")
         has = os.path.exists(card)
-        if outdir != os.path.join(ROOT, "docs") and has:
-            shutil.copy2(card, os.path.join(outdir, "share", r["id"] + ".jpg"))
+        if make_cards and share_cards and not os.path.exists(os.path.join(ROOT, "docs", "thumb", r["id"] + ".webp")):
+            try:
+                share_cards.make_thumb(r["id"])
+            except Exception as e:
+                print("  (no thumbnail for", r["id"], ":", str(e)[:60] + ")")
+        if outdir != os.path.join(ROOT, "docs"):
+            if has:
+                shutil.copy2(card, os.path.join(outdir, "share", r["id"] + ".jpg"))
+            tsrc = os.path.join(ROOT, "docs", "thumb", r["id"] + ".webp")
+            if os.path.exists(tsrc):
+                os.makedirs(os.path.join(outdir, "thumb"), exist_ok=True)
+                shutil.copy2(tsrc, os.path.join(outdir, "thumb", r["id"] + ".webp"))
         desc = (r.get("en") or r["title"])[:200]
         img = (base + "share/" + r["id"] + ".jpg") if (base and has) else (f"https://i.ytimg.com/vi/{r['id']}/hqdefault.jpg")
         me = (base + "r/" + r["id"] + ".html") if base else ""
@@ -394,10 +417,35 @@ def _share_pages(base, outdir, make_cards):
                 '</div></body></html>')
         open(os.path.join(outdir, "r", r["id"] + ".html"), "w", encoding="utf-8").write(page)
         n += 1
+    keep = {r["id"] for r in reels if r["live"]}
+    for sub_dir, ext in (("r", ".html"), ("share", ".jpg"), ("thumb", ".webp")):
+        d = os.path.join(outdir, sub_dir)
+        if os.path.isdir(d):
+            for f in os.listdir(d):
+                if f.endswith(ext) and f[:-len(ext)] not in keep:
+                    os.remove(os.path.join(d, f))
     return n
 
 
 _n_share = _share_pages(_pages_base(), os.path.join(ROOT, "docs"), True)
+
+# ---- About, Speakers and credits, Takedown and contact, Privacy ----------------------------------------------------------
+sys.path.insert(0, os.path.join(ROOT, ".work"))
+import site_pages
+
+
+def _page_head(name, title, desc):
+    url = (_site_base() + name) if _site_base() else ""
+    h = [f'<meta property="og:type" content="website"><meta property="og:title" content="{_h.escape(title, quote=True)}"><meta property="og:description" content="{_h.escape(desc, quote=True)}">']
+    if url:
+        h.append(f'<link rel="canonical" href="{_h.escape(url)}"><meta property="og:url" content="{_h.escape(url)}">')
+    return "\n".join(h)
+
+
+_page_names, _n_speakers, _has_contact = site_pages.build(talks, reels, os.path.join(ROOT, "docs"), CHANNEL, cfg["channel"]["url"],
+                                                          _site.get("contact_email", ""), _site.get("goatcounter", ""), _site_base(), _page_head)
+if not _has_contact:
+    print("  NOTE: no contact email is set (config.json: site.contact_email). The contact page points to the YouTube channel's About tab until you add one.")
 
 # installable-app files for the standalone pages
 open(os.path.join(ROOT, "docs", "sw.js"), "w", encoding="utf-8").write(open(os.path.join(ROOT, ".work", "sw_template.js"), encoding="utf-8").read().replace("__STAMP__", stamp))
@@ -419,7 +467,11 @@ for _f in glob.glob(os.path.join(_te, "*.html")):
     open(_f, "w", encoding="utf-8").write(_t)
 _feeds(_site_base() or _pages_base(), _exp)
 _share_pages(_site_base() or _pages_base(), _exp, False)
+for _pn in _page_names:
+    shutil.copy2(os.path.join(ROOT, "docs", _pn + ".html"), os.path.join(_exp, _pn + ".html"))
 _urls = [u for u in (_site.get("library_url"), _site.get("explorer_url")) if u]
+if _site_base():
+    _urls += [_site_base() + _pn + ".html" for _pn in _page_names]
 if _site_base():
     _urls += [_site_base() + "talks/" + sl + ".html" for sl in _talk_done]
 if _urls:

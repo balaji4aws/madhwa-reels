@@ -6,6 +6,14 @@ self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
   const u = new URL(r.url);
+  if (u.origin === location.origin && /\/(thumb|share)\//.test(u.pathname)) {   // our own small pictures: show the saved one at once, refresh in the background
+    e.respondWith(caches.open(IMG).then(async c => {
+      const hit = await c.match(r);
+      const net = fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }).catch(() => hit);
+      return hit || net;
+    }));
+    return;
+  }
   if (u.origin === location.origin) {                      // our own pages: newest from the network, else the saved copy
     e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; })
       .catch(() => caches.match(r).then(m => m || (r.mode === "navigate" ? caches.match("library.html") : Response.error()))));

@@ -82,6 +82,28 @@ def _frame(vid):
     return p if os.path.exists(p) else None
 
 
+THUMBS = os.path.join(ROOT, "docs", "thumb")
+
+
+def make_thumb(vid, force=False):
+    """A small 300 x 533 WebP of the reel's frame (about 11 KB) for the library cards, instead of YouTube's 1280 x 720 picture (about 75 KB)."""
+    out = os.path.join(THUMBS, vid + ".webp")
+    if os.path.exists(out) and not force:
+        return out
+    fp = _frame(vid)
+    if not fp:
+        return None
+    from PIL import Image
+    im = Image.open(fp).convert("RGB")
+    if im.width > im.height:                                   # YouTube's picture of a vertical reel has black bars at the sides
+        w = int(im.height * 9 / 16)
+        im = im.crop(((im.width - w) // 2, 0, (im.width + w) // 2, im.height))
+    im = im.resize((300, int(300 * im.height / im.width)), Image.LANCZOS)
+    os.makedirs(THUMBS, exist_ok=True)
+    im.save(out, "WEBP", quality=72, method=6)
+    return out
+
+
 def make_card(vid, title, talk, kn="", channel="Madhwa16", force=False):
     out = os.path.join(OUT, vid + ".jpg")
     if os.path.exists(out) and not force:

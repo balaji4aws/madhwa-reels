@@ -52,6 +52,7 @@ main{padding:6px 16px 60px;max-width:1500px;margin:0 auto}
 .strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.strip button{flex:0 0 auto;width:78px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg3);cursor:pointer}.strip img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
 .pm-more h4{margin:6px 0 6px;font-size:13px;color:var(--mute);font-weight:600}
 @media (max-width:600px){#hero{flex-direction:row;padding:10px}#hero img{width:84px}#hero h2{font-size:16px}}
+#foot{border-top:1px solid var(--line);padding:18px 16px 28px;text-align:center;font-size:14px}#foot a{margin:0 10px;color:var(--mute)}body.embed #foot{display:none}
 #empty{padding:60px;text-align:center;color:var(--mute)}
 /* the pop-up player */
 #pm[hidden]{display:none}#pm{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center}
@@ -82,11 +83,12 @@ body.embed{background:transparent}body.embed header{position:static;background:t
 <div id="filters"></div>
 <div id="types"></div>
 <main id="main">__SEO_BODY__</main>
+<footer id="foot"><a href="about.html">About</a><a href="speakers.html">Speakers and credits</a><a href="contact.html">Takedown and contact</a><a href="privacy.html">Privacy</a></footer>
 <div id="pm" hidden role="dialog" aria-modal="true" aria-label="Reel player"><div class="pm-back"></div><div class="pm-box">
  <button class="pm-x" id="pm-x" aria-label="Close">✕</button>
  <div class="pm-vid" id="pm-vid"></div>
  <div class="pm-info"><h3 id="pm-t"></h3><p id="pm-m"></p><p class="kn" id="pm-kn" lang="kn"></p><p id="pm-en"></p>
-  <div class="pm-acts"><button class="btn" id="pm-fav"></button><button class="btn" id="pm-share"></button><a class="btn" id="pm-full" target="_blank" rel="noopener"></a><a class="btn" id="pm-yt" target="_blank" rel="noopener"></a><a class="btn" id="pm-talk"></a></div>
+  <div class="pm-acts"><button class="btn" id="pm-fav"></button><button class="btn" id="pm-share"></button><a class="btn" id="pm-full" target="_blank" rel="noopener"></a><a class="btn" id="pm-yt" target="_blank" rel="noopener"></a><a class="btn" id="pm-talk"></a><a class="btn" id="pm-report"></a></div>
   <div class="pm-more" id="pm-more"></div>
   <div class="pm-nav"><button class="btn" id="pm-prev"></button><button class="btn" id="pm-next"></button></div></div></div></div>
 <script>
@@ -100,9 +102,9 @@ const fmt=n=>n==null?"":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e4?Math.round(n/1e3)+"
 const touch=matchMedia("(hover: none)").matches;
 const embedded=window.parent!==window;
 /* ---- words on the page, in English and Kannada ---- */
-const L={en:{ph:"Search reels or talks…",sort:["Most viewed","Newest first","Oldest first","Most shared","Surprise me"],subs:"Subscribe on YouTube",full:"Full talk ↗",share:"Share",all:"All",type:"Type",showall:"Show all",n:n=>n+" reels to watch",none:"No reels match.",prev:"← Previous",next:"Next →",close:"Close",yt:"Open on YouTube ↗",talk:"More from this talk",copied:"Link copied",tag:"watch and explore",day:"Reel of the day",play:"▶ Play",save:"☆ Save",saved:"★ Saved",savedChip:"★ Saved",moreTalk:"More from this talk",moreLike:"More like this",nofav:"No saved reels yet. Tap ☆ Save on a reel.",
+const L={en:{ph:"Search reels or talks…",sort:["Most viewed","Newest first","Oldest first","Most shared","Surprise me"],subs:"Subscribe on YouTube",full:"Full talk ↗",share:"Share",all:"All",type:"Type",showall:"Show all",n:n=>n+" reels to watch",none:"No reels match.",prev:"← Previous",next:"Next →",close:"Close",yt:"Open on YouTube ↗",talk:"More from this talk",copied:"Link copied",tag:"watch and explore",report:"Report a problem",day:"Reel of the day",play:"▶ Play",save:"☆ Save",saved:"★ Saved",savedChip:"★ Saved",moreTalk:"More from this talk",moreLike:"More like this",nofav:"No saved reels yet. Tap ☆ Save on a reel.",
   types:{Lesson:"Lesson",Story:"Story",Analogy:"Analogy",Humour:"Humour",Glory:"Glory"},langBtn:"ಕನ್ನಡ",langTitle:"Show Kannada descriptions"},
- kn:{ph:"ಹುಡುಕಿ…",sort:["ಹೆಚ್ಚು ವೀಕ್ಷಣೆ","ಹೊಸದು ಮೊದಲು","ಹಳೆಯದು ಮೊದಲು","ಹೆಚ್ಚು ಹಂಚಿಕೆ","ಯಾದೃಚ್ಛಿಕ"],subs:"ಚಂದಾದಾರರಾಗಿ",full:"ಪೂರ್ಣ ಪ್ರವಚನ ↗",share:"ಹಂಚಿಕೊಳ್ಳಿ",all:"ಎಲ್ಲಾ",type:"ವಿಧ",showall:"ಎಲ್ಲವನ್ನೂ ತೋರಿಸಿ",n:n=>n+" ರೀಲ್‌ಗಳು",none:"ಯಾವುದೂ ಸಿಗಲಿಲ್ಲ.",prev:"← ಹಿಂದಿನದು",next:"ಮುಂದಿನದು →",close:"ಮುಚ್ಚಿ",yt:"YouTube ನಲ್ಲಿ ತೆರೆಯಿರಿ ↗",talk:"ಈ ಪ್ರವಚನದ ಇನ್ನಷ್ಟು",copied:"ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ",tag:"ನೋಡಿ ಮತ್ತು ತಿಳಿಯಿರಿ",day:"ಇಂದಿನ ರೀಲ್",play:"▶ ನೋಡಿ",save:"☆ ಉಳಿಸಿ",saved:"★ ಉಳಿಸಲಾಗಿದೆ",savedChip:"★ ಉಳಿಸಿದ್ದು",moreTalk:"ಈ ಪ್ರವಚನದ ಇನ್ನಷ್ಟು",moreLike:"ಇದೇ ರೀತಿಯವು",nofav:"ಇನ್ನೂ ಯಾವುದನ್ನೂ ಉಳಿಸಿಲ್ಲ. ರೀಲ್‌ನಲ್ಲಿ ☆ ಉಳಿಸಿ ಒತ್ತಿ.",
+ kn:{ph:"ಹುಡುಕಿ…",sort:["ಹೆಚ್ಚು ವೀಕ್ಷಣೆ","ಹೊಸದು ಮೊದಲು","ಹಳೆಯದು ಮೊದಲು","ಹೆಚ್ಚು ಹಂಚಿಕೆ","ಯಾದೃಚ್ಛಿಕ"],subs:"ಚಂದಾದಾರರಾಗಿ",full:"ಪೂರ್ಣ ಪ್ರವಚನ ↗",share:"ಹಂಚಿಕೊಳ್ಳಿ",all:"ಎಲ್ಲಾ",type:"ವಿಧ",showall:"ಎಲ್ಲವನ್ನೂ ತೋರಿಸಿ",n:n=>n+" ರೀಲ್‌ಗಳು",none:"ಯಾವುದೂ ಸಿಗಲಿಲ್ಲ.",prev:"← ಹಿಂದಿನದು",next:"ಮುಂದಿನದು →",close:"ಮುಚ್ಚಿ",yt:"YouTube ನಲ್ಲಿ ತೆರೆಯಿರಿ ↗",talk:"ಈ ಪ್ರವಚನದ ಇನ್ನಷ್ಟು",copied:"ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ",tag:"ನೋಡಿ ಮತ್ತು ತಿಳಿಯಿರಿ",report:"ಸಮಸ್ಯೆ ತಿಳಿಸಿ",day:"ಇಂದಿನ ರೀಲ್",play:"▶ ನೋಡಿ",save:"☆ ಉಳಿಸಿ",saved:"★ ಉಳಿಸಲಾಗಿದೆ",savedChip:"★ ಉಳಿಸಿದ್ದು",moreTalk:"ಈ ಪ್ರವಚನದ ಇನ್ನಷ್ಟು",moreLike:"ಇದೇ ರೀತಿಯವು",nofav:"ಇನ್ನೂ ಯಾವುದನ್ನೂ ಉಳಿಸಿಲ್ಲ. ರೀಲ್‌ನಲ್ಲಿ ☆ ಉಳಿಸಿ ಒತ್ತಿ.",
   types:{Lesson:"ಪಾಠ",Story:"ಕಥೆ",Analogy:"ಉಪಮೆ",Humour:"ಹಾಸ್ಯ",Glory:"ಮಹಿಮೆ"},langBtn:"English",langTitle:"Show English descriptions"}};
 const S={q:"",series:new Set(SER),sort:"views",seed:Math.random(),type:"",lang:"en",text:0,fav:false};
 let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem("mr-fav")||"[]"))}catch(e){}
@@ -110,7 +112,8 @@ function saveFav(){try{localStorage.setItem("mr-fav",JSON.stringify([...FAV]))}c
 /* counting: a page event for the host site, and (optionally) a privacy-friendly counter. No cookies, no visitor data. */
 function track(name,id){try{window.dispatchEvent(new CustomEvent("m16:event",{detail:{name,id}}));if(window.parent!==window)parent.postMessage({type:"madhwa16-event",name,id:id||""},"*");if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name+(id?"/"+id:""),title:name,event:true})}catch(e){}}
 const tx=()=>L[S.lang];
-const thumb=r=>`https://i.ytimg.com/vi/${r.id}/maxresdefault.jpg`;
+const thumb=r=>`thumb/${r.id}.webp`;   // a small copy (about 11 KB); the YouTube picture is the fallback
+const ytThumb=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const dateTxt=r=>{const d=new Date(r.date+"T12:00:00Z");return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})};
 const talkPage=slug=>"talks/"+slug+".html";
 function match(r){if(S.fav&&!FAV.has(r.id))return false;if(!S.series.has(r.series))return false;if(S.type&&r.type!==S.type)return false;if(!S.q)return true;const t=talkBy.get(r.slug);return (r.title+" "+t.name+" "+t.series+" "+(r.kn||"")+" "+(r.en||"")).toLowerCase().includes(S.q)}
@@ -127,12 +130,12 @@ for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?"0":"")
 function reelOfTheDay(){const day=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());const ids=R.map(r=>r.id).sort();if(!ids.length)return null;
  const id=ids[Number(BigInt("0x"+sha256(day))%BigInt(ids.length))];return R.find(r=>r.id===id)}
 function heroHtml(){if(S.q||S.type||S.fav||S.series.size!==SER.length)return"";const r=reelOfTheDay();if(!r)return"";const t=talkBy.get(r.slug),x=tx();const txt=(S.lang==="kn"&&r.kn)?r.kn:(r.en||"");
- return `<div id="hero"><img src="https://i.ytimg.com/vi/${r.id}/mqdefault.jpg" alt="" data-open="${r.id}"><div><div class="lbl">${x.day}</div><h2>${esc(r.title)}</h2><p${S.lang==="kn"&&r.kn?' lang="kn"':""}>${esc(txt)}</p><div class="row"><button class="btn pri" data-open="${r.id}">${x.play}</button><button class="btn" data-share="${r.id}">${x.share}</button><a class="btn" href="${t.url}" target="_blank" rel="noopener" data-track="fulltalk" data-id="${r.id}">${x.full}</a></div></div></div>`}
+ return `<div id="hero"><img src="${thumb(r)}" alt="" data-open="${r.id}" onerror="this.onerror=null;this.src=ytThumb('${r.id}')"><div><div class="lbl">${x.day}</div><h2>${esc(r.title)}</h2><p${S.lang==="kn"&&r.kn?' lang="kn"':""}>${esc(txt)}</p><div class="row"><button class="btn pri" data-open="${r.id}">${x.play}</button><button class="btn" data-share="${r.id}">${x.share}</button><a class="btn" href="${t.url}" target="_blank" rel="noopener" data-track="fulltalk" data-id="${r.id}">${x.full}</a></div></div></div>`}
 let CUR=[];
 function card(r){const t=talkBy.get(r.slug);const meta=`${esc(t.name)} · ${dateTxt(r)}`;const kn=S.lang==="kn"&&r.kn;
  const cap=kn?`<div class="cap kn" lang="kn">${esc(r.kn)}</div>`:`<div class="cap">${esc(r.title)}</div>`;
  const typ=r.type&&TYPES.length?`<span class="typ">${esc(tx().types[r.type]||r.type)}</span>`:"";
- return `<div class="item"><a class="card" href="${r.link}" target="_blank" rel="noopener" data-id="${r.id}" aria-label="${esc(r.title)}"><div class="thumb"><img loading="lazy" src="${thumb(r)}" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/mqdefault.jpg'">${typ}${r.views!=null?`<span class="badge">▶ ${fmt(r.views)}</span>`:""}<button class="snd" title="Sound on / off" aria-label="Sound">🔇</button></div>${cap}<div class="meta">${meta}</div></a><div class="acts"><a class="act" data-track="fulltalk" data-id="${r.id}" href="${t.url}" target="_blank" rel="noopener" title="Watch the full talk on YouTube">${tx().full}</a><button class="act" data-share="${r.id}" title="Share this reel">${tx().share}</button><button class="act fav" data-fav="${r.id}" aria-pressed="${FAV.has(r.id)}">${FAV.has(r.id)?tx().saved:tx().save}</button></div></div>`}
+ return `<div class="item"><a class="card" href="${r.link}" target="_blank" rel="noopener" data-id="${r.id}" aria-label="${esc(r.title)}"><div class="thumb"><img loading="lazy" decoding="async" width="300" height="533" src="${thumb(r)}" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/hqdefault.jpg'">${typ}${r.views!=null?`<span class="badge">▶ ${fmt(r.views)}</span>`:""}<button class="snd" title="Sound on / off" aria-label="Sound">🔇</button></div>${cap}<div class="meta">${meta}</div></a><div class="acts"><a class="act" data-track="fulltalk" data-id="${r.id}" href="${t.url}" target="_blank" rel="noopener" title="Watch the full talk on YouTube">${tx().full}</a><button class="act" data-share="${r.id}" title="Share this reel">${tx().share}</button><button class="act fav" data-fav="${r.id}" aria-pressed="${FAV.has(r.id)}">${FAV.has(r.id)?tx().saved:tx().save}</button></div></div>`}
 function shuffled(list){const k=S.seed;return list.map((r,i)=>[Math.sin((i+1)*12.9898*(k+1))*43758.5453%1,r]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
 function render(){const list=R.filter(match);
  const sorters={new:(a,b)=>b.date.localeCompare(a.date),old:(a,b)=>a.date.localeCompare(b.date),views:(a,b)=>(b.views||-1)-(a.views||-1),shares:(a,b)=>(b.shr||-1)-(a.shr||-1)};
@@ -162,13 +165,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-share]");i
 /* ---- the pop-up player ---- */
 const MODAL=!embedded||new URLSearchParams(location.search).get("player")==="1";   // a frame sized to its content cannot centre a pop-up, so those open YouTube instead
 let pmId=null,pmBack=null;
-function openPlayer(id){const i=CUR.findIndex(r=>r.id===id);const r=i>=0?CUR[i]:R.find(x=>x.id===id);if(!r)return;stop();pmId=id;pmBack=document.activeElement;const t=talkBy.get(r.slug),x=tx();
+function openPlayer(id){const i=CUR.findIndex(r=>r.id===id);const r=i>=0?CUR[i]:R.find(x=>x.id===id);if(!r)return;if(r.noembed){track("play",id);window.open(r.link,"_blank","noopener");return}   // embedding is off for this reel on YouTube: open it therestop();pmId=id;pmBack=document.activeElement;const t=talkBy.get(r.slug),x=tx();
  $("#pm-t").textContent=r.title;$("#pm-m").textContent=`${t.name} · ${dateTxt(r)}${r.type?" · "+(x.types[r.type]||r.type):""}`;$("#pm-kn").textContent=r.kn||"";$("#pm-en").textContent=r.kn?"":(r.en||"");
- $("#pm-share").textContent=x.share;$("#pm-fav").textContent=FAV.has(id)?x.saved:x.save;$("#pm-full").textContent=x.full;$("#pm-full").href=t.url;$("#pm-yt").textContent=x.yt;$("#pm-yt").href=r.link;$("#pm-talk").textContent=x.talk;$("#pm-talk").href=talkPage(r.slug);$("#pm-full").dataset.track="fulltalk";$("#pm-full").dataset.id=id;
+ $("#pm-share").textContent=x.share;$("#pm-fav").textContent=FAV.has(id)?x.saved:x.save;$("#pm-full").textContent=x.full;$("#pm-full").href=t.url;$("#pm-yt").textContent=x.yt;$("#pm-yt").href=r.link;$("#pm-talk").textContent=x.talk;$("#pm-talk").href=talkPage(r.slug);$("#pm-report").textContent=x.report;$("#pm-report").href="contact.html#reel="+id;$("#pm-full").dataset.track="fulltalk";$("#pm-full").dataset.id=id;
  $("#pm-prev").textContent=x.prev;$("#pm-next").textContent=x.next;$("#pm-x").setAttribute("aria-label",x.close);$("#pm-prev").disabled=i<=0;$("#pm-next").disabled=i<0||i>=CUR.length-1;
  const fr=document.createElement("iframe");fr.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1${location.protocol.startsWith("http")?"&origin="+encodeURIComponent(location.origin):""}`;
  fr.allow="autoplay; encrypted-media; fullscreen";fr.allowFullscreen=true;fr.referrerPolicy="strict-origin-when-cross-origin";fr.title=r.title;fr.addEventListener("load",()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*");fr.contentWindow.postMessage(JSON.stringify({event:"command",func:"addEventListener",args:["onStateChange"]}),"*")}catch(e){}});
- const strip=(title,list)=>list.length?`<h4>${title}</h4><div class="strip">${list.map(o=>`<button data-open="${o.id}" title="${esc(o.title)}" aria-label="${esc(o.title)}"><img alt="" src="https://i.ytimg.com/vi/${o.id}/mqdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('mqdefault','hqdefault')"></button>`).join("")}</div>`:"";
+ const strip=(title,list)=>list.length?`<h4>${title}</h4><div class="strip">${list.map(o=>`<button data-open="${o.id}" title="${esc(o.title)}" aria-label="${esc(o.title)}"><img alt="" width="78" height="138" src="${thumb(o)}" onerror="this.onerror=null;this.src=ytThumb('${o.id}')"></button>`).join("")}</div>`:"";
  const sameTalk=R.filter(o=>o.slug===r.slug&&o.id!==r.id).sort((p,q)=>p.num-q.num).slice(0,10);
  const alike=r.type?R.filter(o=>o.type===r.type&&o.slug!==r.slug&&o.id!==r.id).sort((p,q)=>(q.views||0)-(p.views||0)).slice(0,10):[];
  $("#pm-more").innerHTML=strip(x.moreTalk,sameTalk)+strip(x.moreLike,alike);track("play",id);
