@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">__SEO_HEAD__
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="__CHANNEL__">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1319"><meta name="color-scheme" content="dark light">
 <title>__CHANNEL__ reel library: Kannada devotional teachings in short videos</title>
@@ -112,4 +113,8 @@ filters();render();
 (function(){if(window.parent===window)return;let last=0;const send=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(h!==last){last=h;parent.postMessage({type:"madhwa16-library-height",height:h},"*")}};
  if("ResizeObserver" in window)new ResizeObserver(send).observe(document.body);addEventListener("load",send);setTimeout(send,300)})();
 (function(){const m=location.hash.match(/play=([A-Za-z0-9_-]{11})/);if(!m)return;const c=document.querySelector('a.card[data-id="'+m[1]+'"]');if(c){c.scrollIntoView({block:"center"});setTimeout(()=>start(c),400)}})();
-</script></body></html>
+</script><script>
+/* installable app: only on the standalone pages, never when embedded in another site or copied onto your own domain */
+if("serviceWorker" in navigator&&/\.github\.io$/.test(location.hostname)&&window.parent===window)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body></html>

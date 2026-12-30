@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">__SEO_HEAD__
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="__CHANNEL__">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1319"><meta name="color-scheme" content="dark light">
 <title>__CHANNEL__ reel explorer: every talk and the reels cut from it</title>
@@ -69,6 +70,11 @@ body.embed header{background:transparent;border-bottom:0}body.embed .brand,body.
 @media (max-width:700px){.brand small{display:none}#share{display:none}header{gap:8px}#q{order:3;flex:1 1 100%;max-width:none}#tabs{order:4}header>span{display:none}#ftog{order:5;margin-left:auto}#theme{order:6}nav.site a{padding:6px 11px}body:not(.has-sel) #side{display:none}#side{position:fixed;left:0;right:0;bottom:0;max-height:55%;z-index:20}}
 @media (max-width:700px){#legend{display:none}}
 #sideclose{display:none}@media (max-width:900px){body:not(.has-sel) #side{display:none}#sideclose{display:inline-block;float:right;margin:-4px 0 6px 8px}}
+#tlist{height:100%;overflow:auto;padding:6px 10px 80px}#tlist details{border-bottom:1px solid var(--line)}#tlist summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:center;padding:12px 4px;min-height:44px}#tlist summary::-webkit-details-marker{display:none}
+#tlist summary::before{content:"▸";color:var(--mute);width:14px;transition:transform .15s}#tlist details[open]>summary::before{transform:rotate(90deg)}
+#tlist .dot{flex:0 0 auto}#tlist .nm{flex:1;min-width:0;font-weight:600}#tlist em{font-style:normal;color:var(--mute);font-size:12px;white-space:nowrap}
+#tlist .talk{margin-left:14px}#tlist .talk summary{font-weight:500;padding:10px 4px}#tlist ul{list-style:none;margin:0 0 8px 28px;padding:0}#tlist li{display:flex;gap:8px;align-items:baseline;padding:11px 6px;min-height:44px;border-top:1px solid var(--line);cursor:pointer}#tlist li.sel{background:var(--bg3);box-shadow:inset 3px 0 var(--acc)}#tlist li span{flex:1}#tlist li em{margin-left:auto}
+#tlist .info{border:1px solid var(--line);background:transparent;border-radius:99px;padding:3px 9px;font-size:12px;color:var(--mute);cursor:pointer}
 </style></head><body data-theme="dark">
 <header>
  <div class="brand">__CHANNEL__ reels<small>watch and explore</small></div>
@@ -232,10 +238,28 @@ function drawTable(){const st=$("#stage");const key=S.sort.k,d=S.sort.d;const va
  st.querySelectorAll("th").forEach(h=>h.onclick=()=>{const k=h.dataset.k;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:(k==="title"||k==="talk"||k==="date")?1:-1};drawTable()});
  st.querySelectorAll("tr.row").forEach(tr=>tr.onclick=()=>select({t:"reel",id:tr.dataset.id}))}
 
+/* ---------- phone tree: a collapsible list (series, then talk, then reels) ---------- */
+const NARROW=()=>innerWidth<700;let OPEN=new Set();
+function drawTreeList(){const st=$("#stage");const bySer=new Map();F.forEach(r=>{(bySer.get(r.series)||bySer.set(r.series,new Map()).get(r.series));const m=bySer.get(r.series);(m.get(r.slug)||m.set(r.slug,[]).get(r.slug)).push(r)});
+ const forced=!!S.q;let h='<div id="tlist">';
+ SER.filter(x=>bySer.has(x)).forEach(se=>{const talks=bySer.get(se);let n=0,v=0;talks.forEach(rs=>rs.forEach(r=>{n++;v+=r.views||0}));
+  const single=talks.size===1&&[...talks.keys()].every(sl=>talkBy.get(sl).name===se);
+  if(!single)  h+=`<details data-k="s:${esc(se)}" ${forced||OPEN.has("s:"+se)?"open":""}><summary><i class="dot" style="background:${SC[se]}"></i><span class="nm">${esc(se)}</span><em>${talks.size} talk${talks.size>1?"s":""} · ${n} reels · ${fmt(v)}</em></summary>`;
+  talks.forEach((rs,slug)=>{const t=talkBy.get(slug);rs.sort((a,b)=>a.num-b.num);const tv=rs.reduce((a,r)=>a+(r.views||0),0);
+   h+=`<details class="${single?"":"talk"}" data-k="t:${slug}" ${forced||OPEN.has("t:"+slug)?"open":""}><summary>${single?`<i class="dot" style="background:${SC[se]}"></i>`:""}<span class="nm">${esc(t.name)}</span><em>${rs.length} reels · ${fmt(tv)}</em><button class="info" data-t="${slug}" aria-label="Details">Info</button></summary><ul>`;
+   rs.forEach(r=>{h+=`<li data-r="${r.id}" class="${S.sel&&S.sel.t==="reel"&&S.sel.id===r.id?"sel":""}"><span>${String(r.num).padStart(2,"0")} · ${esc(r.title)}</span><em>${r.views==null?(r.live?"":"scheduled"):fmt(r.views)}</em></li>`});
+   h+="</ul></details>"});
+  if(!single)h+="</details>"});
+ if(!bySer.size)h+='<p style="color:var(--mute);padding:20px">No reels match.</p>';
+ st.innerHTML=h+"</div>";
+ st.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{d.open?OPEN.add(d.dataset.k.slice(0,2)==="s:"?d.dataset.k:d.dataset.k):OPEN.delete(d.dataset.k)}));
+ st.querySelectorAll("details").forEach(d=>{const k=d.dataset.k;if(OPEN.has(k))d.open=true});
+ st.querySelectorAll(".info").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();select({t:"talk",id:b.dataset.t},true);side();document.querySelectorAll("#tlist li.sel").forEach(x=>x.classList.remove("sel"))}));
+ st.querySelectorAll("li[data-r]").forEach(li=>li.addEventListener("click",()=>{select({t:"reel",id:li.dataset.r},true);st.querySelectorAll("li.sel").forEach(x=>x.classList.remove("sel"));li.classList.add("sel")}))}
 /* ---------- glue ---------- */
 const HINTS={tree:"Click a talk to open its reels",scatter:"Each dot is a reel; higher = more views",table:"Click a column to sort"};
 function render(fit){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
- if(S.view==="tree"){if(!$("#tree"))TV=null;drawTree(fit)}else{TV=null}
+ if(S.view==="tree"){if(NARROW()){TV=null;drawTreeList()}else{if(!$("#tree"))TV=null;drawTree(fit)}}else{TV=null}
  if(S.view==="scatter"){if(!$("#sc"))SV=null;drawScatter()}else{SV=null}
  if(S.view==="table")drawTable()}
 function update(refit){refilter();drawKpis();drawFilters();if(refit&&S.view==="tree"&&TV){drawTree(true)}else render();syncHash()}
@@ -247,9 +271,13 @@ $("#ftog").onclick=()=>{document.body.classList.toggle("showf");render()};
 $("#theme").onclick=()=>{const d=document.body.dataset.theme==="dark"?"light":"dark";document.body.dataset.theme=d;try{localStorage.setItem("mr-theme",d)}catch(e){}render()};
 $("#share").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{$("#share").textContent="Copied ✓";setTimeout(()=>$("#share").textContent="Copy link",1400)})};
 addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}else if(e.key==="Escape"){$("#q").blur();S.sel=null;side();render();syncHash()}});
-addEventListener("resize",()=>{if(S.view==="tree"&&TV)fitTree();else if(S.view==="scatter")drawScatter()});
+let _nw=NARROW();addEventListener("resize",()=>{if(NARROW()!==_nw){_nw=NARROW();TV=null;SV=null;render(true);return}if(S.view==="tree"&&TV)fitTree();else if(S.view==="scatter")drawScatter()});
 try{const t=localStorage.getItem("mr-theme");if(t)document.body.dataset.theme=t}catch(e){}
 (function(){const P=new URLSearchParams(location.search);if(P.get("embed")==="1"||/(^|&)embed=1/.test(location.hash.slice(1)))document.body.classList.add("embed");
  const v=P.get("v");if(["tree","scatter","table"].includes(v))S.view=v;const th=P.get("theme");if(th==="light"||th==="dark")document.body.dataset.theme=th;const q=P.get("q");if(q){S.q=q.toLowerCase();$("#q").value=q}})();
 readHash();refilter();drawKpis();drawFilters();side();render(true);
-</script></body></html>
+</script><script>
+/* installable app: only on the standalone pages, never when embedded in another site or copied onto your own domain */
+if("serviceWorker" in navigator&&/\.github\.io$/.test(location.hostname)&&window.parent===window)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body></html>

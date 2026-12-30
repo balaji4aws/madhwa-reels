@@ -129,6 +129,19 @@ themselves live on YouTube, so Google often shows the YouTube page for a video, 
 searches about the collection (for example the speaker's name, the talk, "Sundarakanda reels in Kannada"). The page text
 is in English only; adding a Kannada title to each reel on the page would help Kannada searches.
 
+## Install as an app (the standalone pages)
+
+The pages on GitHub Pages are installable: on a phone, open the library and use "Add to Home Screen" (iPhone: Share, then
+Add to Home Screen; Android: the install prompt or the browser menu). They have a manifest, icons from the channel picture,
+and a small service worker (`sw.js`). After the first visit the page shell opens without internet, the newest copy is
+fetched whenever you are online, and thumbnails you have seen are kept. Previews and the playing of reels still need the
+internet.
+
+The service worker only registers on the `github.io` pages. The copies in `.work/site_export/` do not register one and
+have the manifest link removed, because madhwa16.com has its own manifest and service worker. Add these two pages to
+that service worker's cache (cache-first or network-first for `library.html` and `explorer.html`) and cache thumbnails
+from `i.ytimg.com` as they load.
+
 ## What each reel card offers
 
 Hover (or tap) to preview, click to open the reel on YouTube, **Full talk** opens the original talk, and **Share** shares

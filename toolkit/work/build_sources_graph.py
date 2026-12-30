@@ -177,12 +177,17 @@ open(OUT, "w", encoding="utf-8").write(page)
 _lib = open(os.path.join(ROOT, ".work", "library_template.html"), encoding="utf-8").read()
 open(os.path.join(ROOT, "docs", "library.html"), "w", encoding="utf-8").write(
     _fill(_lib, "library", _LT, _LD).replace("__DATA__", json.dumps(payload, ensure_ascii=False)).replace("__STAMP__", stamp).replace("__CHANNEL__", CHANNEL))
+# installable-app files for the standalone pages
+open(os.path.join(ROOT, "docs", "sw.js"), "w", encoding="utf-8").write(open(os.path.join(ROOT, ".work", "sw_template.js"), encoding="utf-8").read().replace("__STAMP__", stamp))
+open(os.path.join(ROOT, "docs", "manifest.webmanifest"), "w", encoding="utf-8").write(open(os.path.join(ROOT, ".work", "manifest_template.json"), encoding="utf-8").read().replace("__CHANNEL__", CHANNEL))
 # ready-to-copy files for your own website (same pages, the explorer renamed explorer.html, plus a sitemap if the addresses are set)
 _exp = os.path.join(ROOT, ".work", "site_export")
 os.makedirs(_exp, exist_ok=True)
 _lp = open(os.path.join(ROOT, "docs", "library.html"), encoding="utf-8").read().replace('href="index.html"', 'href="explorer.html"')
+_strip = lambda x: re.sub(r'<link rel="(manifest|apple-touch-icon)"[^>]*>', "", x)
+_lp = _strip(_lp)
 open(os.path.join(_exp, "library.html"), "w", encoding="utf-8").write(_lp)
-open(os.path.join(_exp, "explorer.html"), "w", encoding="utf-8").write(open(OUT, encoding="utf-8").read().replace('href="index.html"', 'href="explorer.html"'))
+open(os.path.join(_exp, "explorer.html"), "w", encoding="utf-8").write(_strip(open(OUT, encoding="utf-8").read().replace('href="index.html"', 'href="explorer.html"')))
 _urls = [u for u in (_site.get("library_url"), _site.get("explorer_url")) if u]
 if _urls:
     open(os.path.join(_exp, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{_h.escape(u)}</loc><lastmod>{stamp}</lastmod></url>\n" for u in _urls) + "</urlset>\n")
