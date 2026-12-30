@@ -16,7 +16,7 @@ TOOLS_SKIP = {"local_fonts.py", "spec_common.py", "ypp_progress.py"}          # 
 WORK = ["dips.py", "quiet_dip.py", "first_words.py", "transcribe_talk.py", "build_transcript.py", "vtt_cues.py",
         "sources_add.py", "sources_sync_public.py", "sources_update.py", "list_sched.py", "daily_counts.py",
         "channel_stats.py", "channel_stats2.py", "pace_check.py", "title_patterns.py",
-        "retitle.py", "build_sources_graph.py", "graph_template.html", "library_template.html", "make_explorer_preview.py", "embed_fix.py", "check_processing.py", "new_talk.py", "finish_talk.py", "speaker_check.py", "dup_moments.py", "refresh_site.py", "talk_template.html", "sw_template.js", "manifest_template.json", "make_pwa_icons.py", "embeddable_check.py"]
+        "retitle.py", "build_sources_graph.py", "graph_template.html", "library_template.html", "make_explorer_preview.py", "embed_fix.py", "check_processing.py", "new_talk.py", "finish_talk.py", "speaker_check.py", "dup_moments.py", "refresh_site.py", "loudness_check.py", "playlists.py", "talk_template.html", "sw_template.js", "manifest_template.json", "make_pwa_icons.py", "embeddable_check.py"]
 import getpass
 _ME = [re.escape(x) for x in {getpass.getuser(), os.path.basename(os.path.expanduser("~"))} if x]
 # private paths, this computer's user name, and secret-looking strings

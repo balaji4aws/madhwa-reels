@@ -137,6 +137,7 @@ for sname in ser_order:
                           "date": dm[0] if dm else stamp, "live": r["live"], "link": r["link"],
                           "views": st.get("views"), "dur": st.get("dur"), "pct": st.get("pct"), "likes": st.get("likes"),
                           "cmt": st.get("cmt"), "shr": st.get("shr"), "subs": st.get("subs"), "type": _tags.get(r["id"], ""), **_caption(slug, r["num"])})
+json.dump({t["slug"]: {"name": t["name"], "series": t["series"], "url": t["url"]} for t in talks}, open(os.path.join(ROOT, ".work", "talk_names.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 payload = {"series": ser_order, "talks": talks, "reels": reels, "totals": {"talks": n_src, "reels": n_reels}}
 
 # ---- search-engine visibility: plain HTML list + VideoObject markup + social tags + optional canonical/sitemap -----

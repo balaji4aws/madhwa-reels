@@ -62,6 +62,8 @@ def used_as():
         if vid in open(f, encoding="utf-8").read():
             hits.append(os.path.basename(os.path.dirname(f)))
     for f in glob.glob(os.path.join(ROOT, ".work", "*", "reels.json")):
+        if os.path.basename(os.path.dirname(f)) == "site_export":
+            continue
         try:
             if vid in open(f, encoding="utf-8").read()[:3000]:
                 hits.append(os.path.basename(os.path.dirname(f)))

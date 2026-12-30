@@ -5,6 +5,13 @@ What changed and what was learned, newest first. Each rule in `STYLE.md` and
 
 ## December 2026
 
+- **Volume and hooks** (30 Dec). Measured all 162 reels: median -13 LUFS, from -19.9 to -9.4 (spread 1.5). Seven were
+  quieter than -15.5 and the Kallapura talks sit about 2 LU below the Sathyamurthy talks. A check now flags quiet reels
+  and can fix the audio of one that is not uploaded yet. The first-line check only flags objective weak spots: in the
+  channel's own data (95 reels) openers with a question or a quote did not do better, and the sample is too small to
+  say more.
+- **Playlists** (30 Dec). One public playlist per talk, reels in order, so a viewer can keep going. Added over a few days
+  because of YouTube's daily quota; the daily job keeps them up to date.
 - **The pages grew up** (30 Dec). The library has a Kannada/English switch, larger text and a high-contrast theme (about
   46% of the audience is 55 or older), a pop-up player with next and previous, filters by type (Lesson, Story, Analogy,
   Humour, Glory), and one page per talk. The explorer shows a collapsible list on phones. Both pages install as an app.

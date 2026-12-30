@@ -43,9 +43,9 @@ my_vid = vid_of(me.get("source_url"))
 others = {}
 for p in glob.glob(os.path.join(ROOT, ".work", "*", "reels.json")):
     s = os.path.basename(os.path.dirname(p))
-    if s != a.slug:
+    if s != a.slug and s != "site_export":          # site_export holds the website copy of reels.json, not a spec
         d = load(s)
-        if d:
+        if d and d.get("source_url") and all("subs" in x for x in d.get("reels", [])):
             others[s] = d
 
 flags = 0

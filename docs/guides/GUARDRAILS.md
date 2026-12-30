@@ -44,6 +44,10 @@ The builder **refuses** to make a reel if any of these fail:
   and had no thumbnail.
 - **Status is read, not remembered.** What is scheduled, public or stuck is read live from YouTube before it is
   reported. Never say something is scheduled, pushed or published from memory.
+- **Volume and the first line are checked before upload.** `loudness_check.py` flags a reel noticeably quieter than the rest (the
+  channel's reels run from about -20 to -9 LUFS, median -13; YouTube turns loud ones down but never turns quiet ones up).
+  `check_spec.py` warns about a filler or lead-in first line, a stub, an over-long first line, or one that only repeats the
+  title. These are advice: the channel's own numbers do not show that questions, quotes or short first lines win.
 - **A repeated moment is caught before building.** `dup_moments.py` compares each new reel with every earlier one (same
   time range of the same video, or the same wording). A repeated talk must give new moments.
 - **A new look or name is flagged.** `speaker_check.py` warns when a talk looks unlike its series or the title names no

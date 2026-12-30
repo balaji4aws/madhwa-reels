@@ -72,6 +72,12 @@ else:
 # 4. checks
 step("4. Check the finished reels", [PY, os.path.join(ROOT, ".tools", "check_slug.py"), slug] + ns, show=len(ns) + 4)
 
+# 4b. volume: quiet reels are flagged (they never reach the upload step unnoticed)
+lc = os.path.join(HERE, "loudness_check.py")
+if os.path.exists(lc):
+    step("4b. Volume of the finished reels", [PY, lc, slug] + ns, allow_fail=True, show=len(ns) + 2)
+    print("   (a WARN is advice: fix a quiet reel with  loudness_check.py " + slug + " NN --fix  before uploading it)")
+
 # 5. frame sheet
 files = []
 for n in nums:
@@ -116,6 +122,11 @@ if missing:
 cp = os.path.join(HERE, "check_processing.py")
 if os.path.exists(cp):
     r2 = step("   Finished processing?", [UP, cp], allow_fail=True, show=6)
+
+# 7b. the talk's YouTube playlist (created if needed; failures only warn)
+pl = os.path.join(HERE, "playlists.py")
+if os.path.exists(pl) and new_ids:
+    step("7b. Add to the talk's playlist", [UP, pl, "--apply", "--slug", slug], allow_fail=True, show=4)
 
 # 8. records (only once every reel of the talk is uploaded, because sources_add skips a talk that already has rows)
 if set(int(r["num"]) for r in spec["reels"]) <= (done | set(todo)):

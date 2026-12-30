@@ -6,7 +6,9 @@ Checks, per reel (FAIL stops a build, WARN is for your eyes):
   * start/end are numbers, the reel is under 60 s (WARN over 57 s)
   * every subtitle is [text, start, end] in clip-relative seconds, fits on ONE line (same test the builder uses),
     stays on screen at least 0.9 s, does not overlap the previous one, and ends before the clip does
-  * the first subtitle starts within 1 s (the hook should be on screen at once)
+  * the first subtitle starts within 1 s (the hook should be on screen at once), and the first line is not a filler word,
+    a lead-in, a stub of fewer than 3 words, an over-long line or a repeat of the title (WARN: the channel's own numbers do
+    not show that questions, quotes or short lines win, so only objective weak spots are flagged)
   * the title fits on one line
   * description_kn, when present, is pure Kannada (no Latin letters, emoji or links) and well-formed script
   * caption has title, description and hashtags; WARN if the description has no "Takeaway:" or no credit/"Full talk:"
@@ -65,6 +67,22 @@ for r in spec["reels"]:
         prev_end = b
     if subs and float(subs[0][1]) > 1.0:
         w.append(f"first subtitle starts at {float(subs[0][1]):.1f}s; put the hook on screen at once")
+    if subs:
+        # the hook: only objective weak spots (the channel's own numbers do not show that questions, quotes or short lines win)
+        first = str(subs[0][0]).strip()
+        words = re.sub(r"[^\w' ]", " ", first.lower()).split()
+        if words and words[0] in ("so", "now", "and", "then", "but", "well", "okay", "ok", "also", "see", "namaste", "namaskara", "welcome", "today", "next"):
+            w.append(f"hook: the first line opens with a filler word ({words[0]!r}): start on the strongest sentence instead")
+        if re.match(r"(in this|this is|let us|let's|we will|i will|i am going to|here we|as we|continuing)\b", first.lower()):
+            w.append("hook: the first line is a lead-in, not an idea; start where the point begins")
+        if len(words) < 3:
+            w.append(f"hook: the first line is only {len(words)} word(s): {first!r}; it must say something on its own")
+        elif len(first) > 60:
+            w.append(f"hook: the first line is {len(first)} characters; a stranger reads about 3 words a second, so cut it")
+        if len(subs) > 1 and str(subs[1][0]).strip().lower() == first.lower():
+            w.append("hook: the first two lines are identical")
+        if first.lower() in (str(r.get("title_lead", "") + " " + r.get("title_main", "")).lower().strip(), ):
+            w.append("hook: the first line only repeats the on-screen title; use the next sentence")
     try:
         render_title_line(tempfile.mkdtemp(), r["title_lead"], r["title_main"])
     except Exception as e:
