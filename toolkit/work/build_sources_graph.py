@@ -107,6 +107,17 @@ def _k(x):
 
 
 
+def _trim(text, n):
+    """Cut at the end of a sentence that fits in n characters, else at a word, with an ellipsis."""
+    text = text.strip()
+    if len(text) <= n:
+        return text
+    cut = [m.end() for m in re.finditer(r"[.?!।]\s", text[:n + 1])]
+    if cut and cut[-1] > n * 0.5:
+        return text[:cut[-1]].strip()
+    return text[:n].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
 def _caption(slug, num):
     """Read the reel's local caption file (if you have it): Kannada summary, English summary, credit line."""
     fs = glob.glob(os.path.join(ROOT, ".reels", slug, f"{slug}_{int(num):02d}_*.caption.txt"))
@@ -127,7 +138,7 @@ def _caption(slug, num):
     credit = re.sub(r"\s*Full talk:?.*$", "", en[k:]).strip() if k >= 0 else ""
     credit = re.sub(r"https?://\S+", "", credit).strip()
     body = (en[:k] if k >= 0 else en).replace("🙏", "").strip()
-    return {"en": body[:260], "kn": kn[:240], "credit": credit}
+    return {"en": _trim(body, 260), "kn": _trim(kn, 240), "credit": credit}
 
 
 _tags = {}
@@ -259,7 +270,7 @@ def _talk_pages():
         for r in rs:
             tag = (f"<p>{_h.escape(r['type'])}</p>" if r.get("type") else "")
             cards.append(f'<li class="card"><a class="th" href="../library.html#play={r["id"]}" aria-label="Play {_h.escape(r["title"])}"><img loading="lazy" width="300" height="533" src="../thumb/{r["id"]}.webp" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/{r["id"]}/mqdefault.jpg\'" alt="{_h.escape(r["title"])}"></a>'
-                         f'<h2>{_h.escape(r["title"])}</h2>' + (f'<p class="kn" lang="kn">{_h.escape(r["kn"])}</p>' if r.get("kn") else "") + (f'<p>{_h.escape(r["en"])}</p>' if r.get("en") else "") + tag +
+                         f'<h2>{_h.escape(r["title"])}</h2>' + (f'<p class="kn" lang="kn">{_h.escape(r["kn"])}</p>' if r.get("kn") else "") + (f'<p class="en">{_h.escape(r["en"])}</p>' if r.get("en") else "") + tag +
                          f'<div class="row"><a href="../library.html#play={r["id"]}">Play here</a><a href="{_h.escape(r["link"])}" target="_blank" rel="noopener">YouTube ↗</a><span style="color:var(--mute);font-size:12px">{r["date"]}</span></div></li>')
         sib = [x for x in live_talks if x["series"] == t["series"]]
         j = sib.index(t)
