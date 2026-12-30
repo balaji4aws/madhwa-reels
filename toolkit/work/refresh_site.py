@@ -123,7 +123,7 @@ else:
 # ---- 5b. playlists: one per talk, new reels added (a few dozen a day until the backlog is done) ----------------------
 pl = os.path.join(ROOT, ".work", "playlists.py")
 if os.path.exists(pl) and not a.dry_run:
-    r = run([UP, pl, "--apply", "--max-units", "2500", "--quiet"])
+    r = run([UP, pl, "--apply", "--max-units", "2000", "--max-desc-units", "2000", "--quiet"])
     if r.returncode == 0:
         say("playlists: " + (tail(r, 1) or "up to date"))
     else:

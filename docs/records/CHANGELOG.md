@@ -10,8 +10,9 @@ What changed and what was learned, newest first. Each rule in `STYLE.md` and
   and can fix the audio of one that is not uploaded yet. The first-line check only flags objective weak spots: in the
   channel's own data (95 reels) openers with a question or a quote did not do better, and the sample is too small to
   say more.
-- **Playlists** (30 Dec). One public playlist per talk, reels in order, so a viewer can keep going. Added over a few days
-  because of YouTube's daily quota; the daily job keeps them up to date.
+- **Playlists** (30 Dec). One public playlist per talk and one per series that has several talks, reels in order, with a
+  link to them in each reel's description, so a viewer can keep going. Done over several days because of YouTube's daily
+  quota and its limit on creating playlists; the daily job keeps them up to date.
 - **The pages grew up** (30 Dec). The library has a Kannada/English switch, larger text and a high-contrast theme (about
   46% of the audience is 55 or older), a pop-up player with next and previous, filters by type (Lesson, Story, Analogy,
   Humour, Glory), and one page per talk. The explorer shows a collapsible list on phones. Both pages install as an app.
