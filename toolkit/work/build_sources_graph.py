@@ -193,6 +193,8 @@ def _head(kind, title, desc):
         h.append(f'<link rel="canonical" href="{_h.escape(url)}"><meta property="og:url" content="{_h.escape(url)}">')
     if kind == "library":
         h.append(_jsonld(_live))
+    if _site.get("goatcounter"):   # optional privacy-friendly counter (no cookies, no visitor data); see docs/guides/EMBED.md
+        h.append(f'<script data-goatcounter="https://{_h.escape(_site["goatcounter"])}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>')
     return "\n".join(h)
 
 
