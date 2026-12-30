@@ -142,6 +142,21 @@ have the manifest link removed, because madhwa16.com has its own manifest and se
 that service worker's cache (cache-first or network-first for `library.html` and `explorer.html`) and cache thumbnails
 from `i.ytimg.com` as they load.
 
+## What changed for the website (30 Dec)
+
+- **Pop-up player.** On the standalone pages and on any page of your own site that has the file (Option 2), clicking a reel
+  plays it in a pop-up with Next, Previous, Share, Full talk and a link to the talk's page. Inside an iframe that is as tall
+  as its content a pop-up cannot be centred, so there the click opens YouTube. If your iframe has a fixed height, add
+  `player=1` to its address (`library.html?embed=1&player=1`) to use the pop-up.
+- **Talk pages.** `.work/site_export/talks/` holds one page per talk (with its reels, credit and a link to the full talk). They
+  link back to `../library.html`, so keep the folder next to `library.html`. They are in the sitemap when the addresses are set.
+- **Language and reading options.** `library.html?lang=kn` opens with Kannada descriptions, and the page has a larger-text
+  button and a high-contrast theme (`theme=contrast`). The Kannada button labels were written by an AI assistant: ask a
+  Kannada speaker to read them (a short list in `.work/library_template.html`, the `L.kn` object).
+- **Filters.** `type=Lesson`, `Story`, `Analogy`, `Humour` or `Glory` opens with one type selected.
+- **Refresh.** A daily job rebuilds all of these. Copy the new files from `.work/site_export/` when you want the site to
+  match.
+
 ## What each reel card offers
 
 Hover (or tap) to preview, click to open the reel on YouTube, **Full talk** opens the original talk, and **Share** shares
