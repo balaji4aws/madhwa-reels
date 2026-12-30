@@ -44,6 +44,10 @@ The builder **refuses** to make a reel if any of these fail:
   and had no thumbnail.
 - **Status is read, not remembered.** What is scheduled, public or stuck is read live from YouTube before it is
   reported. Never say something is scheduled, pushed or published from memory.
+- **A repeated moment is caught before building.** `dup_moments.py` compares each new reel with every earlier one (same
+  time range of the same video, or the same wording). A repeated talk must give new moments.
+- **A new look or name is flagged.** `speaker_check.py` warns when a talk looks unlike its series or the title names no
+  credited speaker. It only warns: a person confirms the speaker from the frames, and a name is never guessed.
 - **A review reel first** for a new speaker or a new look. The rest are made
   only after the owner approves it.
 - **No large batch of uploads** unless the owner asked for those reels.

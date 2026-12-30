@@ -5,6 +5,12 @@ What changed and what was learned, newest first. Each rule in `STYLE.md` and
 
 ## December 2026
 
+- **The pages grew up** (30 Dec). The library has a Kannada/English switch, larger text and a high-contrast theme (about
+  46% of the audience is 55 or older), a pop-up player with next and previous, filters by type (Lesson, Story, Analogy,
+  Humour, Glory), and one page per talk. The explorer shows a collapsible list on phones. Both pages install as an app.
+  A daily job refreshes them and warns when fewer than 3 days of reels are scheduled. A GitHub check builds the practice
+  reel on every push. `new_talk.py` and `finish_talk.py` run the two halves of a talk, with a repeated-moment check and
+  a speaker check in between.
 - **A backup for the local records** (30 Dec). The specs, upload log, schedule record, captions and settings were only on
   one computer. `scripts/backup.py` now zips them (about 3 MB, never any login file, never videos) after every upload
   batch, keeps the last 14, and can verify and restore them.

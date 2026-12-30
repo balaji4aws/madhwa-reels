@@ -1,0 +1,40 @@
+name: Smoke test
+
+# Runs on every push and pull request: installs from a fresh copy of the repository and builds the practice reel,
+# so a broken script, a moved file or a bad link is caught before anyone clones it.
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements/core.txt
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libraqm0
+
+      - name: Repository check (code compiles, links work, no private files)
+        run: python scripts/check_repo.py
+
+      - name: Install the toolkit
+        run: |
+          pip install -r requirements/core.txt
+          python scripts/install.py --fonts
+
+      - name: Setup check
+        run: python scripts/doctor.py
+
+      - name: Build and check the practice reel
+        run: |
+          python scripts/make_test_clip.py
+          python .assets/make_watermark.py
+          python .tools/reel_builder.py test-talk 01
+          python .tools/check_slug.py test-talk

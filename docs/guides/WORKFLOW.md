@@ -91,6 +91,13 @@ speaker or a new look, one reel is uploaded first for the owner to review,
 and the rest follow once it's approved. After uploading, the schedule is read back from YouTube and each video is
 checked to have finished processing. Instagram is posted by hand.
 
+## 7a. One command for each half
+
+`new_talk.py` does the first half (check the talk is new, download, scan, frames, transcript, shortlist brief) and stops
+for the owner's review. `finish_talk.py` does the second half once the shortlist is approved and the spec is written
+(check, build, check, upload, read the schedule back, record). Each stops at the first failure and never publishes at
+once or touches a video that is already live.
+
 ## 8. Record
 
 Each reel's link goes into `SOURCES.md`, and anything learned goes into

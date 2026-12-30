@@ -115,7 +115,7 @@ for lang in ("kn", "en"):
             break
     if not os.path.exists(os.path.join(src, f"source.{lang}.vtt")):
         say(f"  (no {lang} captions fetched; YouTube may not have them, or it rate-limited the request)")
-json.dump({"url": a.url.strip(), "video_id": vid, "title": title, "channel": channel, "duration_s": dur,
+json.dump({"url": a.url.strip(), "video_id": vid, "title": title, "channel": channel, "duration_s": dur, "description": (info.get("description") or "")[:600],
            "upload_date": info.get("upload_date", "")}, open(os.path.join(work, "talk.json"), "w", encoding="utf-8"), indent=1,
           ensure_ascii=False)
 
@@ -140,6 +140,14 @@ if dur:
     sh = os.path.join(ROOT, ".tools", "frame_sheet.py")
     run([PY, sh, sheet] + [f"{mp4}@{t}" for t in stamps], capture_output=True)
     say(f"Frames to look at: {sheet}" if os.path.exists(sheet) else "  (could not make the frame sheet)")
+
+# ---- 4b. does it look like the earlier talks, and does the title name a known speaker? ---------------------------
+sc = os.path.join(HERE, "speaker_check.py")
+if os.path.exists(sc):
+    say("Checking the look and the speaker's name against earlier talks ...")
+    r = run([PY, sc, slug], capture_output=True)
+    for line in (r.stdout or "").strip().splitlines():
+        say("  " + line)
 
 # ---- 5. transcript ---------------------------------------------------------------------------------------------
 kn = os.path.join(src, "source.kn.vtt")
