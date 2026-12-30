@@ -1,69 +1,67 @@
 # Madhwa Reels
 
-Context for anyone, human or AI model, picking up this project. Read this
-first, then the docs it points to.
+Turning hour-long Kannada devotional talks into short, faithful vertical videos, for the
+[Madhwa16](https://www.youtube.com/@madhwa16/) YouTube channel.
 
-## Purpose
+## What we built
 
-This project turns long Kannada devotional talks (pravachanas) from the
-Madhwa (Dvaita) tradition into short vertical videos, called reels, for the
-**Madhwa16** YouTube channel: [youtube.com/@madhwa16](https://www.youtube.com/@madhwa16/).
+A small, repeatable pipeline: take a long talk, find the moments that stand on their own, and turn each into a
+30 to 55 second reel with a title, English subtitles and the channel watermark. Every reel is checked, then scheduled
+on YouTube, two a day.
 
-## What this project shows
+As of 29 Dec 2026 the channel has **162 reels from 26 talks** and about **2.0 million views**; the best reel has 432k.
+One person, free tools and an AI model did all of it. This repository holds the scripts, the rules and the records, so
+you (or an AI model working for you) can do the same with talks you have permission to clip.
 
-One person, a few free tools and an AI model can turn hour-long talks into a steady stream of short, faithful,
-well-made reels. As of 29 Dec 2026 the channel has **162 reels from 26 talks** and about **2.0 million views**; the
-best reel has 432k. This repository shows how it was done and gives you the working scripts, the rules and a test you
-can run in about 20 minutes, so you (or an AI model working for you) can do the same for talks you have permission to
-clip.
+## Why
+
+- The talks carry practical, timeless teaching, but most run an hour or more, and few people watch that on a phone.
+- A short reel with one clear teaching reaches far more people, and points them back to the full talk and the speaker.
+- The aim is to spread the teaching faithfully, not to entertain or win arguments. Accuracy and respect come before reach.
+
+## How it works
+
+1. **Pick a talk** (the channel owner chooses).
+2. **Get the words**, with timings (YouTube captions, or a speech model).
+3. **Find the moments**: advice, comfort, an analogy, or the high point of a story, each ending on a complete thought.
+4. **Build the reel**: cut on a real pause, reframe to vertical, add title, subtitles and watermark.
+5. **Check, then schedule**: automatic checks plus a look at the frames, then YouTube publishes it on time.
+
+The details are in [`docs/WORKFLOW.md`](docs/WORKFLOW.md).
 
 ## See every reel
 
-One site, two views. A **Library | Explorer** toggle sits at the top left of every page.
+A **Library | Explorer** toggle sits at the top left of the site.
 
-**[Library](https://balaji4aws.github.io/madhwa-reels/library.html)** is for watching: every public reel in one
-collection, best first. Hover a reel to play it (tap on a phone), click to open it on YouTube, and search, sort or
-filter by series.
+**[Library](https://balaji4aws.github.io/madhwa-reels/library.html)**: watch every public reel, best first. Hover a
+reel to play it (tap on a phone), click to open it on YouTube, and search, sort or filter by series.
 
 [![The reel library: every reel as a card with its real frame; hover to play](docs/img/library.jpg)](https://balaji4aws.github.io/madhwa-reels/library.html)
 
-**[Explorer](https://balaji4aws.github.io/madhwa-reels/)** is for understanding: the same reels with their numbers
-(views, retention, shares, subscribers gained). After the search box, on the right, a **Tree | Timeline | Table**
-switch changes the view. Tree: click a talk to open its reels. Timeline: each dot is a reel, higher means more views.
-Table: sort and compare. Filters, colour and size controls sit below the numbers, and a side panel shows the selected
-talk or reel.
+**[Explorer](https://balaji4aws.github.io/madhwa-reels/)**: the same reels with their numbers (views, retention,
+shares, subscribers gained). A **Tree | Timeline | Table** switch after the search box changes the view: Tree opens a
+talk to show its reels, Timeline plots each reel by date and views, Table sorts and compares.
 
 [![The explorer: talks and their reels as a tree, with a detail panel](docs/img/explorer-tree.png)](https://balaji4aws.github.io/madhwa-reels/)
 
-[![The explorer: every reel on a timeline, higher means more views](docs/img/explorer-timeline.png)](https://balaji4aws.github.io/madhwa-reels/#v=scatter)
+(GitHub cannot run a player or scripts inside this page, so these are pictures; click them to open the real thing.)
 
-(GitHub cannot run a player or scripts inside this page, so these are pictures; click any of them to open the real
-thing.)
+## Rules we keep
 
-## Why it exists
+1. **Faithful to the speaker.** Subtitles give the meaning of what was said. Nothing is invented, and Sanskrit verses
+   or names are never guessed.
+2. **Credit always.** Every reel names the speaker with respect and links to the original talk.
+3. **Nothing divisive.** Passages that attack other traditions, communities or people are skipped.
+4. **The live channel is protected.** A published video is deleted, replaced or hidden only when the owner names it.
+5. **The owner decides the rules.** A one-off request is not a new standing rule.
+6. **Measure, then change.** The channel's own analytics decide which kinds of reel to make more of.
+7. **Respect the platform.** Follow YouTube's copyright and reuse rules ([`docs/RIGHTS.md`](docs/RIGHTS.md)).
 
-- The talks carry practical, timeless teaching, but most run an hour or more.
-  Very few people watch that on a phone.
-- A reel of 30 to 55 seconds, holding one clear teaching, reaches far more
-  people and points them back to the full talk and the speaker.
-- The goal is to spread these teachings faithfully, not to entertain or to
-  win arguments. Accuracy and respect come before reach.
+---
 
-## What the project does
+# Run it yourself
 
-- Takes a talk the channel owner chooses.
-- Finds moments that stand on their own: a lesson the viewer can apply, a
-  comfort, an analogy, or the high point of a story.
-- Turns each moment into a reel with a title, English subtitles and the
-  channel watermark, all in one consistent look.
-- Checks every reel before it goes out, then schedules it on YouTube, two a
-  day.
-- Keeps a record of every reel and its source talk, and tracks how the
-  channel is doing.
-
-Every reel and its source talk are listed in `docs/SOURCES.md`.
-
-## Start here (for a person, or an AI model working for a person)
+## Quick start (for a person, or an AI model working for a person)
 
 This repository holds everything needed to run the project except three things that must stay yours: **the talks**
 (you need the right to clip them: read [`docs/RIGHTS.md`](docs/RIGHTS.md) first), **your YouTube login**, and **the
@@ -117,17 +115,10 @@ The test above uses no real talk, so nothing in it needs permission; real talks 
 | `examples/reels.example.json` | A complete one-reel spec you can copy. |
 | `docs/` | The rules, the guides and the history (below). |
 
-**Reading order for an AI model**
-
-1. This file, then [`docs/RIGHTS.md`](docs/RIGHTS.md).
-2. [`docs/STYLE.md`](docs/STYLE.md) (how a reel looks) and [`docs/GUARDRAILS.md`](docs/GUARDRAILS.md) (what is never done without asking).
-3. [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md) (setup, what each script does, the runbook) and [`docs/REEL_SPEC.md`](docs/REEL_SPEC.md) (the spec file, caption rules, how to pick moments).
-4. [`docs/WORKFLOW.md`](docs/WORKFLOW.md), [`docs/NOTES.md`](docs/NOTES.md), [`docs/CHANGELOG.md`](docs/CHANGELOG.md).
-
 **A prompt to give your AI model**
 
 > You are helping me run the reels project in this repository. Read `README.md`, `docs/RIGHTS.md` and everything
-> else under `docs/` in the order the README gives. Then follow the Quick start: run the installer and
+> else under `docs/`, starting with the table under "The docs". Then follow the Quick start: run the installer and
 > `scripts/doctor.py`, fix what it reports, and run the smoke test until `check_slug.py` prints OK and I have seen a
 > frame of the test reel. Do not upload anything. Next, help me fill in `config.json` and, for a real talk I choose,
 > follow `docs/BUILD_GUIDE.md` section 5, showing me the frames before you build and asking before you publish,
@@ -138,25 +129,7 @@ The test above uses no real talk, so nothing in it needs permission; real talks 
 `.upload/SETUP.md`), talks you have permission to clip, and the judgement of the channel owner. The project assumes a
 human owner who approves the first reel of every new speaker, camera or look.
 
-## Principles to respect when working on it
-
-1. **Faithful to the speaker.** Subtitles give the meaning of what was said.
-   Nothing is invented, and Sanskrit verses or names are never guessed.
-2. **Credit always.** Every reel names the speaker with full respect and
-   links to the original talk. A speaker's name is never guessed; ask.
-3. **Nothing divisive.** Skip passages that attack other traditions,
-   communities or people. Prefer positive teaching.
-4. **The live channel is protected.** Deleting, replacing or hiding a
-   published video happens only when the owner names that video.
-5. **The owner decides the rules.** A one-off request is not a new standing
-   rule.
-6. **Measure, then change.** The channel's own analytics decide which kinds of
-   reel to make more of. Changes are made as tests with a review date and a
-   written pass mark, not by feel.
-7. **Use the rules of the platform.** Follow YouTube's copyright and reuse rules
-   (`docs/RIGHTS.md`).
-
-## Where to read next
+## The docs (read `RIGHTS.md` first)
 
 | Doc | Read it for |
 |---|---|
