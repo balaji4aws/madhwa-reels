@@ -106,11 +106,86 @@ for sname in ser_order:
                           "views": st.get("views"), "dur": st.get("dur"), "pct": st.get("pct"), "likes": st.get("likes"),
                           "cmt": st.get("cmt"), "shr": st.get("shr"), "subs": st.get("subs")})
 payload = {"series": ser_order, "talks": talks, "reels": reels, "totals": {"talks": n_src, "reels": n_reels}}
-page = open(TEMPLATE, encoding="utf-8").read().replace("__DATA__", json.dumps(payload, ensure_ascii=False)).replace("__STAMP__", stamp).replace("__CHANNEL__", CHANNEL)
+
+# ---- search-engine visibility: plain HTML list + VideoObject markup + social tags + optional canonical/sitemap -----
+import html as _h
+_site = cfg.get("site", {}) or {}
+_live = [r for r in reels if r["live"]]
+_tname = {t["slug"]: t["name"] for t in talks}
+_top = sorted([r for r in _live if r["views"]], key=lambda r: -r["views"])
+_img = f"https://i.ytimg.com/vi/{_top[0]['id']}/maxresdefault.jpg" if _top else ""
+
+
+def _desc(r):
+    return f"{r['title']}. A short reel from the talk {_tname[r['slug']]} ({r['series']}), shared with credit on the {CHANNEL} YouTube channel."
+
+
+def _ld(r):
+    return {"@type": "VideoObject", "name": r["title"], "description": _desc(r), "thumbnailUrl": [f"https://i.ytimg.com/vi/{r['id']}/maxresdefault.jpg", f"https://i.ytimg.com/vi/{r['id']}/hqdefault.jpg"],
+            "uploadDate": r["date"], "embedUrl": f"https://www.youtube.com/embed/{r['id']}", "url": f"https://www.youtube.com/watch?v={r['id']}",
+            "inLanguage": "en", "isFamilyFriendly": True}
+
+
+def _jsonld(items):
+    j = json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "ItemList", "name": f"{CHANNEL} reels", "numberOfItems": len(items),
+                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": _ld(r)} for i, r in enumerate(items)]}]}, ensure_ascii=False)
+    return '<script type="application/ld+json">' + j.replace("</", "<\\/") + "</script>"
+
+
+def _seo_list(kind):
+    out = ['<div id="seo"><h1>%s reels</h1><p>Short vertical videos cut from Kannada devotional talks of the Madhwa tradition, shared with the speaker credited and a link to the full talk. %d reels from %d talks.</p>' % (_h.escape(CHANNEL), len(_live), n_src)]
+    for s in ser_order:
+        ts = [t for t in talks if t["series"] == s and any(r["live"] and r["slug"] == t["slug"] for r in reels)]
+        if not ts:
+            continue
+        out.append("<h2>%s</h2>" % _h.escape(s))
+        for t in ts:
+            out.append('<h3><a href="%s">%s</a></h3><ul>' % (_h.escape(t["url"]), _h.escape(t["name"])))
+            for r in _live:
+                if r["slug"] == t["slug"]:
+                    out.append('<li><a href="%s">%s</a> (%s)</li>' % (_h.escape(r["link"]), _h.escape(r["title"]), r["date"]))
+            out.append("</ul>")
+    out.append("</div>")
+    return "".join(out)
+
+
+def _head(kind, title, desc):
+    url = (_site.get("library_url") if kind == "library" else _site.get("explorer_url")) or ""
+    h = [f'<meta property="og:type" content="website"><meta property="og:site_name" content="{_h.escape(CHANNEL)}">',
+         f'<meta property="og:title" content="{_h.escape(title)}"><meta property="og:description" content="{_h.escape(desc)}">',
+         '<meta name="twitter:card" content="summary_large_image">']
+    if _img:
+        h.append(f'<meta property="og:image" content="{_img}">')
+    if url:
+        h.append(f'<link rel="canonical" href="{_h.escape(url)}"><meta property="og:url" content="{_h.escape(url)}">')
+    if kind == "library":
+        h.append(_jsonld(_live))
+    return "\n".join(h)
+
+
+def _fill(tpl, kind, title, desc):
+    return (tpl.replace("__SEO_HEAD__", _head(kind, title, desc)).replace("__SEO_BODY__", _seo_list(kind)))
+
+
+_LT = "Madhwa16 reel library: Kannada devotional teachings in short videos"
+_LD = f"Watch {len(_live)} short reels from Kannada devotional talks of the Madhwa tradition. Hover a reel to play it; each links to the full talk."
+_ET = "Madhwa16 reel explorer: every talk and the reels cut from it"
+_ED = "A map of every source talk and the reels cut from it, with views and shares, as a tree, a timeline or a table."
+
+page = _fill(open(TEMPLATE, encoding="utf-8").read(), "explorer", _ET, _ED).replace("__DATA__", json.dumps(payload, ensure_ascii=False)).replace("__STAMP__", stamp).replace("__CHANNEL__", CHANNEL)
 open(OUT, "w", encoding="utf-8").write(page)
 _lib = open(os.path.join(ROOT, ".work", "library_template.html"), encoding="utf-8").read()
 open(os.path.join(ROOT, "docs", "library.html"), "w", encoding="utf-8").write(
-    _lib.replace("__DATA__", json.dumps(payload, ensure_ascii=False)).replace("__STAMP__", stamp).replace("__CHANNEL__", CHANNEL))
+    _fill(_lib, "library", _LT, _LD).replace("__DATA__", json.dumps(payload, ensure_ascii=False)).replace("__STAMP__", stamp).replace("__CHANNEL__", CHANNEL))
+# ready-to-copy files for your own website (same pages, the explorer renamed explorer.html, plus a sitemap if the addresses are set)
+_exp = os.path.join(ROOT, ".work", "site_export")
+os.makedirs(_exp, exist_ok=True)
+_lp = open(os.path.join(ROOT, "docs", "library.html"), encoding="utf-8").read().replace('href="index.html"', 'href="explorer.html"')
+open(os.path.join(_exp, "library.html"), "w", encoding="utf-8").write(_lp)
+open(os.path.join(_exp, "explorer.html"), "w", encoding="utf-8").write(open(OUT, encoding="utf-8").read().replace('href="index.html"', 'href="explorer.html"'))
+_urls = [u for u in (_site.get("library_url"), _site.get("explorer_url")) if u]
+if _urls:
+    open(os.path.join(_exp, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{_h.escape(u)}</loc><lastmod>{stamp}</lastmod></url>\n" for u in _urls) + "</urlset>\n")
 open(OLD, "w", encoding="utf-8").write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=index.html"><title>Moved</title><a href="index.html">Open the reels explorer</a>\n')
 
 # Mermaid overview (renders natively on GitHub): series -> talks, with reel counts

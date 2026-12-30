@@ -92,6 +92,44 @@ the host page its height (snippet above).
 - **Updates:** when new reels go public the pages are rebuilt and pushed to GitHub. An iframe to GitHub Pages updates
   by itself. A copied file must be copied again.
 
+## Being found by search engines (SEO)
+
+**What the pages now contain.** Each page ships a plain HTML list of every public reel and talk (so a crawler sees
+content even before any script runs), `VideoObject` markup for every public reel (title, description, thumbnail,
+upload date, YouTube link), a proper title and description, and social-preview tags (`og:` tags with a thumbnail).
+The scripts replace the list with the interactive view for people.
+
+**An iframe does not give madhwa16.com the credit.** Search engines index an iframe's content under the address it
+came from, not under the page that frames it. To make madhwa16.com the page that ranks, put the pages' own HTML on
+madhwa16.com (Option 2), not an iframe to GitHub Pages.
+
+### What to do on the madhwa16.com side
+
+1. **Serve the pages as real, server-delivered HTML at their own addresses**, for example `/reels/` (library) and
+   `/reels/explorer/` (explorer). If the PWA is a single-page app that builds every page in the browser, make sure
+   these two routes return the page's HTML directly (copy the files in as static pages) so crawlers get the content.
+   The ready-to-copy files are made by the build in `.work/site_export/`: `library.html`, `explorer.html` and, if the
+   addresses below are set, `sitemap.xml`.
+2. **Tell the build the final addresses**, in your `config.json`:
+   `"site": { "library_url": "https://madhwa16.com/reels/", "explorer_url": "https://madhwa16.com/reels/explorer/" }`.
+   The next build adds `<link rel="canonical">` (and `og:url`) to both pages and writes `sitemap.xml`. Copy the new files
+   to the site. The GitHub Pages copies then point to madhwa16.com as the main version, so the two do not compete.
+3. **Submit the sitemap.** Put `sitemap.xml` at the site root (or add its two addresses to the site's own sitemap),
+   list it in `robots.txt` (`Sitemap: https://madhwa16.com/sitemap.xml`), and add the site in Google Search Console and
+   Bing Webmaster Tools (verify ownership, submit the sitemap).
+4. **Link to the pages from the home page and the menu** with plain links (`<a href="/reels/">`), not buttons that
+   only work with JavaScript. Pages that nothing links to are rarely found.
+5. **Check it:** run the page through Google's Rich Results Test and the URL Inspection tool in Search Console. The
+   rich-results test should list "Video" items for the library.
+6. **Refresh when reels go public.** The lists and markup are baked in at build time, so after new reels go public,
+   rebuild and copy the new `library.html` and `explorer.html` (and the sitemap date updates).
+
+**Honest limits.** The markup makes the pages eligible for video results; it does not guarantee ranking. The videos
+themselves live on YouTube, so Google often shows the YouTube page for a video, and the pages here help most for
+searches about the collection (for example the speaker's name, the talk, "Sundarakanda reels in Kannada"). The page text
+is in English with some Kannada-script titles missing; adding the Kannada title to each reel's description on the page
+would help Kannada searches.
+
 ## What each reel card offers
 
 Hover (or tap) to preview, click to open the reel on YouTube, **Full talk** opens the original talk, and **Share** shares

@@ -10,6 +10,7 @@
   "base_hashtag": "#YourChannel",
   "youtube": { "category_id": "22", "made_for_kids": false },
   "slots": { "utc_offset": "+05:30", "times": ["13:00", "19:00"] },
+  "site": { "library_url": "", "explorer_url": "", "_comment": "Optional. The public addresses where the library and explorer pages will live on your own website; used for search-engine tags and the sitemap." },
   "asr": {
     "backend": "none",
     "_backends": "none | indic-conformer (Hugging Face, see docs/BUILD_GUIDE.md section 4.5) | pipeline (your own module)",
