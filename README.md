@@ -65,6 +65,7 @@ The details are in [`docs/guides/WORKFLOW.md`](docs/guides/WORKFLOW.md).
 | [`docs/guides/REEL_SPEC.md`](docs/guides/REEL_SPEC.md) | The file that describes each reel, and how moments are chosen. |
 | [`docs/guides/NOTES.md`](docs/guides/NOTES.md) | The speech-to-text tools we tried and what we learned. |
 | [`docs/records/SOURCES.md`](docs/records/SOURCES.md) | Every reel made, and the talk it came from. |
+| [`docs/guides/FEED.md`](docs/guides/FEED.md) | A data feed (`reels.json`) and an RSS/Atom feed of new reels, for your own website. |
 | [`docs/guides/EMBED.md`](docs/guides/EMBED.md) | How to show the reel library on another website. |
 | [`docs/records/CHANGELOG.md`](docs/records/CHANGELOG.md) | What changed and what we learned, by date. |
 

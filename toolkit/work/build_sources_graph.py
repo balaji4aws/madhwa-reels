@@ -261,6 +261,90 @@ def _talk_pages():
 
 _talk_done = _talk_pages()
 
+
+# ---- data feeds for your own website: reels.json and an Atom feed of the newest reels -----------------------------
+import hashlib, subprocess as _sp
+from xml.sax.saxutils import escape as _x
+
+
+def _pages_base():
+    """https://<owner>.github.io/<repo>/ from the git remote, or '' when it cannot be told."""
+    try:
+        u = _sp.run(["git", "remote", "get-url", "origin"], cwd=ROOT, text=True, capture_output=True).stdout.strip()
+        m = re.search(r"github\.com[:/]([^/]+)/([^/]+?)(?:\.git)?$", u)
+        return f"https://{m.group(1)}.github.io/{m.group(2)}/" if m else ""
+    except Exception:
+        return ""
+
+
+_when = {}
+_lp = os.path.join(ROOT, ".upload", "upload_log.tsv")
+if os.path.exists(_lp):
+    for _l in open(_lp, encoding="utf-8"):
+        _p = _l.rstrip("\n").split("\t")
+        if len(_p) >= 4 and _p[2]:
+            _when[_p[2]] = _p[3]
+
+
+def _iso(r):
+    w = _when.get(r["id"])
+    return (w.replace(" ", "T") + ":00+05:30") if w else (r["date"] + "T12:00:00+05:30")
+
+
+def _tz_today():
+    try:
+        from project_config import tz
+        return datetime.datetime.now(tz()).date().isoformat()
+    except Exception:
+        return datetime.date.today().isoformat()
+
+
+def _feeds(base, outdir):
+    live = sorted([r for r in reels if r["live"]], key=lambda r: (_iso(r), r["id"]), reverse=True)
+    today = _tz_today()
+    pick = sorted(live, key=lambda r: r["id"])
+    rod = pick[int(hashlib.sha256(today.encode()).hexdigest(), 16) % len(pick)] if pick else None
+    tn = {t["slug"]: t for t in talks}
+
+    def item(r):
+        t = tn[r["slug"]]
+        return {"id": r["id"], "title": r["title"], "kn": r.get("kn", ""), "en": r.get("en", ""), "type": r.get("type", ""), "date": r["date"], "published": _iso(r),
+                "talk": t["name"], "talkSlug": r["slug"], "series": r["series"], "credit": r.get("credit", ""), "reelNumber": r["num"], "views": r.get("views"),
+                "watchUrl": r["link"], "embedUrl": f"https://www.youtube-nocookie.com/embed/{r['id']}", "fullTalkUrl": t["url"],
+                "talkPage": (base + "talks/" + r["slug"] + ".html") if base else "talks/" + r["slug"] + ".html",
+                "libraryUrl": (base + "library.html#play=" + r["id"]) if base else "library.html#play=" + r["id"],
+                "thumbnail": {"medium": f"https://i.ytimg.com/vi/{r['id']}/mqdefault.jpg", "high": f"https://i.ytimg.com/vi/{r['id']}/hqdefault.jpg", "max": f"https://i.ytimg.com/vi/{r['id']}/maxresdefault.jpg"}}
+
+    doc = {"schema": 1, "channel": {"name": CHANNEL, "url": cfg["channel"]["url"], "subscribeUrl": cfg["channel"]["url"] + "?sub_confirmation=1"},
+           "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "count": len(live),
+           "reelOfTheDay": {"date": today, "id": rod["id"]} if rod else None, "series": [x for x in ser_order if any(r["series"] == x for r in live)],
+           "talks": [{"slug": t["slug"], "name": t["name"], "series": t["series"], "fullTalkUrl": t["url"], "reels": sum(1 for r in live if r["slug"] == t["slug"]),
+                      "page": (base + "talks/" + t["slug"] + ".html") if base else "talks/" + t["slug"] + ".html"} for t in talks if any(r["slug"] == t["slug"] for r in live)],
+           "reels": [item(r) for r in live]}
+    open(os.path.join(outdir, "reels.json"), "w", encoding="utf-8").write(json.dumps(doc, ensure_ascii=False, indent=1))
+
+    me = base + "feed.xml" if base else "feed.xml"
+    ent = []
+    for r in live[:50]:
+        i = item(r)
+        body = (f'<p><a href="{_x(i["watchUrl"])}"><img src="{i["thumbnail"]["medium"]}" alt="{_x(r["title"])}" width="240"/></a></p>'
+                f'<p>{_x(i["en"])}</p>' + (f'<p lang="kn">{_x(i["kn"])}</p>' if i["kn"] else "") + f'<p>{_x(i["credit"])}</p>')
+        ent.append(f'<entry><id>tag:{CHANNEL.lower()},{r["date"]}:reel:{r["id"]}</id><title>{_x(r["title"])}</title><link rel="alternate" href="{_x(i["libraryUrl"])}"/>'
+                   f'<link rel="related" href="{_x(i["watchUrl"])}"/><link rel="enclosure" type="image/jpeg" href="{i["thumbnail"]["high"]}"/>'
+                   f'<published>{i["published"]}</published><updated>{i["published"]}</updated><author><name>{_x(CHANNEL)}</name></author>'
+                   + (f'<category term="{_x(i["type"])}"/>' if i["type"] else "") + f'<category term="{_x(i["series"])}"/>'
+                   f'<summary>{_x(i["en"] or r["title"])}</summary><content type="html">{_x(body)}</content></entry>')
+    upd = live[0]["_iso"] if False else (_iso(live[0]) if live else datetime.datetime.utcnow().isoformat() + "Z")
+    feed = (f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>tag:{CHANNEL.lower()},2026:reels</id><title>{_x(CHANNEL)} reels</title>'
+            f'<subtitle>Short reels from Kannada devotional talks of the Madhwa tradition. Newest first.</subtitle><link rel="self" type="application/atom+xml" href="{_x(me)}"/>'
+            f'<link rel="alternate" href="{_x((base + "library.html") if base else "library.html")}"/><updated>{upd}</updated><author><name>{_x(CHANNEL)}</name></author>\n'
+            + "\n".join(ent) + "\n</feed>\n")
+    open(os.path.join(outdir, "feed.xml"), "w", encoding="utf-8").write(feed)
+    return len(live)
+
+
+_n_feed = _feeds(_pages_base(), os.path.join(ROOT, "docs"))
+
 # installable-app files for the standalone pages
 open(os.path.join(ROOT, "docs", "sw.js"), "w", encoding="utf-8").write(open(os.path.join(ROOT, ".work", "sw_template.js"), encoding="utf-8").read().replace("__STAMP__", stamp))
 open(os.path.join(ROOT, "docs", "manifest.webmanifest"), "w", encoding="utf-8").write(open(os.path.join(ROOT, ".work", "manifest_template.json"), encoding="utf-8").read().replace("__CHANNEL__", CHANNEL))
@@ -279,6 +363,7 @@ shutil.copytree(os.path.join(ROOT, "docs", "talks"), _te)
 for _f in glob.glob(os.path.join(_te, "*.html")):
     _t = open(_f, encoding="utf-8").read().replace("../index.html", "../explorer.html")
     open(_f, "w", encoding="utf-8").write(_t)
+_feeds(_site_base() or _pages_base(), _exp)
 _urls = [u for u in (_site.get("library_url"), _site.get("explorer_url")) if u]
 if _site_base():
     _urls += [_site_base() + "talks/" + sl + ".html" for sl in _talk_done]
