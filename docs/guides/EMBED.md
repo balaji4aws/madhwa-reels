@@ -148,9 +148,9 @@ from `i.ytimg.com` as they load.
   plays it in a pop-up with Next, Previous, Share, Full talk and a link to the talk's page. Inside an iframe that is as tall
   as its content a pop-up cannot be centred, so there the click opens YouTube. If your iframe has a fixed height, add
   `player=1` to its address (`library.html?embed=1&player=1`) to use the pop-up.
-- **Views count on YouTube.** The pop-up does not start the video by itself; the visitor presses the player's own play button.
-  YouTube counts a view from an embedded player only when playback starts that way, so every watch on the website adds to
-  the reel's view count on the channel. The silent preview on hover does not count as a view.
+- **Views on YouTube.** The pop-up starts the reel by itself, so watching feels smooth. YouTube says a play from an embedded
+  player counts toward the official view count only when it is started with the player's own play button, so plays that
+  start by themselves on the website may not add to the channel's view count. The silent preview on hover does not count.
 - **Talk pages.** `.work/site_export/talks/` holds one page per talk (with its reels, credit and a link to the full talk). They
   link back to `../library.html`, so keep the folder next to `library.html`. They are in the sitemap when the addresses are set.
 - **Language and reading options.** `library.html?lang=kn` opens with Kannada descriptions, and the page has a larger-text
