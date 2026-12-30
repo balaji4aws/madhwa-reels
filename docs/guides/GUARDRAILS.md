@@ -39,6 +39,11 @@ The builder **refuses** to make a reel if any of these fail:
 - **A record of booked slots** is kept, because YouTube doesn't always show a
   reel that was scheduled minutes ago. Without it, two reels once landed on
   the same day. Deleting a scheduled reel frees its slot in the record.
+- **Uploaded does not mean playable.** After every upload, confirm YouTube finished processing the video (it has a
+  length and a thumbnail). One reel sat for a month stuck in processing: it showed as public but could never play,
+  and had no thumbnail.
+- **Status is read, not remembered.** What is scheduled, public or stuck is read live from YouTube before it is
+  reported. Never say something is scheduled, pushed or published from memory.
 - **A review reel first** for a new speaker or a new look. The rest are made
   only after the owner approves it.
 - **No large batch of uploads** unless the owner asked for those reels.

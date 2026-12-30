@@ -287,6 +287,7 @@ never slot a new reel in front of ones already booked.
 | `library_template.html` / `docs/library.html` | The **reel library**, built by the same script: one collection of cards, each with the reel's real frame (best first by default), with search, sort (most viewed, newest, oldest, most shared, surprise me) and series filters; reels not yet public wait in a "Coming soon" row. Hovering a card plays the reel in YouTube's embedded player (muted, looping, a sound button on the card); on a phone the first tap plays and the second opens YouTube. A link such as `library.html#play=<video id>` starts one reel. It only works from a web address (GitHub Pages or a local `python3 -m http.server`), not from a file opened off disk, because YouTube refuses to embed into pages with no web address. |
 | `embed_fix.py [--apply]` | Lists public reels whose YouTube setting forbids embedding (the library cannot play those) and, with `--apply`, turns embedding on. Nothing else about the video changes. `embeddable_check.py` only counts. |
 | `make_explorer_preview.py` | Takes the README pictures (`docs/img/`) of the explorer and the library with headless Chrome; the graph build runs it. |
+| `check_processing.py [--all]` | Lists videos stuck in YouTube's processing (no duration, no thumbnail). Fix a stuck one by re-uploading it with `youtube_upload.py <reel.mp4> --replace <old id> --yes`. |
 | `list_sched.py` | Lists every scheduled video with its publish time, read live from YouTube. Use it before saying anything about the schedule. |
 | `daily_counts.py YYYY-MM` | Reels per day for a month, to spot gaps. |
 | `channel_stats.py` | Per public reel: views, average view duration and percentage, likes, comments, shares, subscribers gained (YouTube Data API plus Analytics API). |
@@ -328,6 +329,9 @@ Analytics lag by about a day, so numbers read here run behind Studio.
 10. **Upload and schedule** (needs the one-time setup in `.upload/SETUP.md` and `python3 scripts/install.py --venv`): `python3 .upload/upload_batch.py <slug> 1 2 3 4 5 6 7`. Upload **one reel first** (`youtube_upload.py <reel.mp4> --privacy private`), look at it in Studio, and only then the rest.
 11. **Verify live:** run `list_sched.py` and confirm each video id shows as
     private with the right publish time. Never report a schedule from memory.
+    Then run `check_processing.py`: a video can upload "successfully" and still
+    get stuck in YouTube's processing, with no duration and no thumbnail. It
+    looks fine in the list but can never play.
 12. **Record:** `sources_add.py <slug>`, commit `docs/records/SOURCES.md`, and add
     anything learned to `CHANGELOG.md`. Do not push to the main branch
     yourself; the owner pushes.

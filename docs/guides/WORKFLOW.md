@@ -88,7 +88,8 @@ and 5 on) the slots are **1 PM and 7 PM India time**, because the channel's
 audience is most active 6-9 PM and very quiet 12-8 AM. New uploads are always
 appended after the last booked reel. For a new
 speaker or a new look, one reel is uploaded first for the owner to review,
-and the rest follow once it's approved. Instagram is posted by hand.
+and the rest follow once it's approved. After uploading, the schedule is read back from YouTube and each video is
+checked to have finished processing. Instagram is posted by hand.
 
 ## 8. Record
 

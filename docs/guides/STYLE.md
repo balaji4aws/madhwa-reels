@@ -86,7 +86,8 @@ copied from another one.
 - Since 29 Dec 2026 the title is **quote-led where the talk allows**: a short
   line of what the speaker or a character says, for example "I Am Never
   Alone," Said Hanuman. In the channel's own numbers quote titles had the
-  best breakout rate. No clickbait, no all caps, no shock emoji.
+  best breakout rate (5 of 15 reached 10,000 views), while titles that open with "Why..." or "Don't..." had none.
+  No clickbait, no all caps, no shock emoji.
 - The **first subtitle line is the hook** (a question or the strongest line),
   because feed viewers read the on-screen text before the YouTube title.
 

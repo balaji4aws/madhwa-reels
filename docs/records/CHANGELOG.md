@@ -5,6 +5,13 @@ What changed and what was learned, newest first. Each rule in `STYLE.md` and
 
 ## December 2026
 
+- **An upload can stall silently** (30 Dec). One reel looked public for a month but was stuck in processing, so it had
+  no thumbnail and could not play. The rule now: after uploading, check that processing finished
+  (`check_processing.py`), and read the schedule back live. A re-upload fixed it; the other 258 videos were fine.
+- **The library needs embeddable videos.** Ten early reels had embedding switched off, so the hover preview could not
+  play them. `embed_fix.py` turned it on. New uploads should be checked with `embeddable_check.py`.
+- **The title test.** Quote-led titles (Day 3) are compared with plain statements (Day 2) as a controlled test, and the
+  new slots (1 PM and 7 PM) are compared with the old ones, each judged after a month against a written pass mark.
 - **Two long Sundarakanda series.** Vid. Sathyamurthy Achar Days 1-7 (49
   reels) and the 2016 series Days 1-5 (35 reels). Each talk gives seven reels,
   two a day.
