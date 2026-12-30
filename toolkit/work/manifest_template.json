@@ -1,0 +1,15 @@
+{
+  "name": "__CHANNEL__ reels",
+  "short_name": "__CHANNEL__",
+  "description": "Short reels from Kannada devotional talks of the Madhwa tradition. Watch them, or explore the numbers.",
+  "start_url": "library.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1319",
+  "theme_color": "#0e1319",
+  "icons": [
+    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
