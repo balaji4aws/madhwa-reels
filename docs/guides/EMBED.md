@@ -49,6 +49,49 @@ Some sites send a Content-Security-Policy. The library needs:
 - `frame-src`: `https://www.youtube-nocookie.com` (and `https://balaji4aws.github.io` for Option 1)
 - inline scripts and styles allowed, or a nonce added to the two inline blocks
 
+## The four pages for madhwa16.com (a PWA)
+
+| Page on madhwa16.com | Address to show (add `embed=1` so the page drops its own title and toggle) |
+|---|---|
+| Reel library | `library.html?embed=1` |
+| Explorer, tree | `index.html?embed=1&v=tree` |
+| Explorer, timeline | `index.html?embed=1&v=scatter` |
+| Explorer, table | `index.html?embed=1&v=table` |
+
+The site's own menu replaces the Library | Explorer toggle and the Tree | Timeline | Table switch is still inside the
+explorer. `v=` can also be written after a `#` (for example `index.html#v=scatter`), as on the public pages.
+
+**Explorer needs a fixed height.** It is an app-style page that fills its frame, so give the frame a height, for
+example `height: calc(100vh - 64px)` (64px for the site's header). The library instead grows to fit its content and tells
+the host page its height (snippet above).
+
+```html
+<iframe src="https://balaji4aws.github.io/madhwa-reels/index.html?embed=1&v=tree"
+  title="Madhwa16 explorer" allow="autoplay; encrypted-media" loading="lazy"
+  style="width:100%;height:calc(100vh - 64px);border:0"></iframe>
+```
+
+### If the site is a PWA
+
+- **Best: serve the files from madhwa16.com itself** (Option 2). They are plain files with no build step, so copy
+  `library.html` and `index.html` into the site (for example `/reels/library.html` and `/reels/explorer.html`) and
+  load them in an iframe or open them as pages. Same-origin files can be cached by the site's service worker, so the
+  pages open instantly and the page shell works offline.
+- **An iframe pointing at GitHub Pages** works while online, but the service worker cannot cache a cross-origin page,
+  so that area is blank offline. Show a short "needs internet" message there.
+- **What still needs the internet, even when the files are cached:** the reel thumbnails (`i.ytimg.com`) and the
+  hover previews (`youtube-nocookie.com`). A service worker can store thumbnails as it goes ("cache, then update").
+  Previews cannot be cached.
+- **Phones:** a tap plays a preview, a second tap opens YouTube. In an installed PWA on iPhone, YouTube links open in
+  an in-app sheet; that is normal.
+- **Content-Security-Policy and the manifest:** nothing needs to change in the web app manifest. If the site sets a
+  Content-Security-Policy, allow `img-src https://i.ytimg.com` and `frame-src https://www.youtube-nocookie.com`
+  (and `https://balaji4aws.github.io` if you embed from GitHub Pages).
+- **Colours:** the pages are dark by default (`theme=light` makes them light). They have a transparent background in
+  embed mode, so they take the site's colour.
+- **Updates:** when new reels go public the pages are rebuilt and pushed to GitHub. An iframe to GitHub Pages updates
+  by itself. A copied file must be copied again.
+
 ## Keeping it fresh
 
 The library lists reels as they go public. After new reels are published, rebuild and re-publish `docs/library.html`. An iframe pointing at GitHub Pages picks up the new version by itself. A copied file has to be copied again.

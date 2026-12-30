@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1319"><meta name="color-scheme" content="dark light">
 <title>__CHANNEL__ reels: every talk and the reels cut from it</title>
 <meta name="description" content="Interactive map of the __CHANNEL__ YouTube Shorts: each source talk and every reel cut from it, with views, retention and shares.">
 <style>
@@ -63,6 +64,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 #ftog{display:none}
 @media (max-width:700px){#kpis,#filters{display:none}#viewbar .vh{display:none}body.showf #kpis{display:flex}body.showf #filters{display:flex}#ftog{display:inline-block}header{gap:6px;padding:6px 8px}#q{flex:1 1 140px}#side{max-height:38%;padding:10px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}th,td{padding:5px 6px}}
 @media (max-width:900px){#side{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:42%;border-left:0;border-top:1px solid var(--line);z-index:20}.brand small{display:none}}
+body.embed header{background:transparent;border-bottom:0}body.embed .brand,body.embed nav.site{display:none}body.embed{background:transparent}
 </style></head><body data-theme="dark">
 <header>
  <div class="brand">__CHANNEL__ reels<small>watch and explore</small></div>
@@ -243,5 +245,7 @@ $("#share").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(loca
 addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}else if(e.key==="Escape"){$("#q").blur();S.sel=null;side();render();syncHash()}});
 addEventListener("resize",()=>{if(S.view==="tree"&&TV)fitTree();else if(S.view==="scatter")drawScatter()});
 try{const t=localStorage.getItem("mr-theme");if(t)document.body.dataset.theme=t}catch(e){}
+(function(){const P=new URLSearchParams(location.search);if(P.get("embed")==="1"||/(^|&)embed=1/.test(location.hash.slice(1)))document.body.classList.add("embed");
+ const v=P.get("v");if(["tree","scatter","table"].includes(v))S.view=v;const th=P.get("theme");if(th==="light"||th==="dark")document.body.dataset.theme=th;const q=P.get("q");if(q){S.q=q.toLowerCase();$("#q").value=q}})();
 readHash();refilter();drawKpis();drawFilters();side();render(true);
 </script></body></html>
