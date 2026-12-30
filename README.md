@@ -8,33 +8,48 @@ Turning hour-long Kannada devotional talks into short, faithful vertical videos,
 **[Watch the reels](https://balaji4aws.github.io/madhwa-reels/library.html)** (hover a reel to play it) or
 **[explore the numbers](https://balaji4aws.github.io/madhwa-reels/)** behind them: a tree of talks, a timeline and a table.
 
-## What we built
+## What did I build?
 
-A simple routine: take a long talk, find the moments that make sense on their own, and turn each one into a short
-video of 30 to 55 seconds. Each video gets a title, English subtitles and the channel's name. Every video is checked,
-then set to go live on YouTube, two a day.
+A simple routine that takes a long Kannada devotional talk, finds the moments that make sense on their own, and
+turns each one into a short video of 30 to 55 seconds. Each video gets a title, English subtitles and the channel's
+name. Every video is checked, then set to go live on YouTube, two a day.
 
-These short videos are called reels. As of 29 Dec 2026 the channel has **162 reels from 26 talks** and about **2.0 million views**; the best reel has 432k.
-One person, free tools and an AI assistant did all of it. This page shows what was made and how, and the rest of the
-repository lets you (or an AI assistant working for you) do the same with talks you have permission to use.
+These short videos are called reels. As of 29 Dec 2026 the channel has **162 reels from 26 talks** and about
+**2.0 million views**; the best reel has 432k. I did it with free tools and an AI assistant.
 
-## Why
+## Why I built it?
 
 - The talks carry practical, timeless teaching, but most run an hour or more, and few people watch that on a phone.
 - A short video with one clear teaching reaches far more people, and points them back to the full talk and the speaker.
-- The aim is to spread the teaching faithfully, not to entertain or win arguments. Accuracy and respect come before reach.
+- The aim is to spread the teaching faithfully, not to entertain or win arguments. Accuracy and respect come before
+  reach.
 
-## How it works
+## How to use it?
+
+- **Just watch:** open the [reel library](https://balaji4aws.github.io/madhwa-reels/library.html). Hover a reel to
+  play it (tap on a phone), click to open it on YouTube, and search or filter by series.
+- **See the numbers:** open the [explorer](https://balaji4aws.github.io/madhwa-reels/). It shows every talk and the
+  reels cut from it, as a tree, a timeline or a table, with views and shares.
+- **Make your own:** this repository holds the working scripts. Start with
+  [`docs/guides/GETTING_STARTED.md`](docs/guides/GETTING_STARTED.md). It is written for someone comfortable with a
+  computer, or for an AI assistant working on your behalf, and includes a practice run that needs no real talk and no
+  YouTube login (about 20 minutes). Get permission for any talk you use first.
+
+## Key features
 
 1. **Pick a talk** (the channel owner chooses).
 2. **Get the words** of the talk, with the time of each line (from YouTube's captions, or by a speech-to-text tool).
 3. **Find the moments**: advice, comfort, an analogy, or the high point of a story, each ending on a complete thought.
-4. **Make the video**: cut it where the speaker pauses, turn it upright for phones, and add the title, subtitles and channel name.
-5. **Check, then schedule**: the computer runs checks and a person looks at the result, then YouTube publishes it on time.
+4. **Make the video**: cut it where the speaker pauses, turn it upright for phones, and add the title, subtitles and
+   channel name.
+5. **Check, then schedule**: the computer runs checks and a person looks at the result, then YouTube publishes it on
+   time.
+6. **A record of everything**: every reel and its source talk is listed, and the library and explorer pages are built
+   from that list.
 
 The details are in [`docs/guides/WORKFLOW.md`](docs/guides/WORKFLOW.md).
 
-## More to read
+## More to discover
 
 | Page | What it covers |
 |---|---|
@@ -50,13 +65,16 @@ The details are in [`docs/guides/WORKFLOW.md`](docs/guides/WORKFLOW.md).
 | [`docs/guides/EMBED.md`](docs/guides/EMBED.md) | How to show the reel library on another website. |
 | [`docs/records/CHANGELOG.md`](docs/records/CHANGELOG.md) | What changed and what we learned, by date. |
 
-## Licence and rights
+## Caution notes
 
-- **The talks are not ours.** Every talk belongs to its speaker and the institution that published it. We do not claim
-  any copyright over them. The reels are short clips shared with the speaker named, a link to the full talk, and no
-  change to the meaning. We are re-sharing, not owning.
-- **What this repository owns.** Only the scripts, the guides and the website pages here, which are under the MIT
-  licence (see `LICENSE`). That licence does not cover any talk, speaker or channel.
-- **If you are a speaker or publisher** and want a reel removed, contact the channel owner and it will be taken down
-  promptly. More in [`docs/guides/RIGHTS.md`](docs/guides/RIGHTS.md).
-- Never put YouTube login files or private settings in a public repository.
+- **The talks are not mine.** Every talk belongs to its speaker and the institution that published it. I do not
+  claim any copyright over them. The reels are short clips shared with the speaker named, a link to the full talk, and
+  no change to the meaning. I am re-sharing, not owning.
+- **Get permission first** if you use this to clip a talk. Read [`docs/guides/RIGHTS.md`](docs/guides/RIGHTS.md).
+- **Be faithful.** Subtitles give the meaning of what was said. Never guess a Sanskrit verse or a name, and always
+  credit the speaker.
+- **Licence.** Only the scripts, guides and website pages in this repository are mine to license, under the MIT licence
+  (see `LICENSE`). It does not cover any talk, speaker or channel.
+- **Take-down.** If you are a speaker or publisher and want a reel removed, contact the channel owner and it will be
+  taken down promptly.
+- **Keep secrets out.** Never put YouTube login files or private settings in a public repository.
