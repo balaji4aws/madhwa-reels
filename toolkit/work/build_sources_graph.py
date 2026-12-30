@@ -403,7 +403,7 @@ def _share_pages(base, outdir, make_cards):
         me = (base + "r/" + r["id"] + ".html") if base else ""
         lib = "../library.html#play=" + r["id"]
         page = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-                f'<title>{_h.escape(r["title"])} | {_h.escape(CHANNEL)}</title><meta name="description" content="{_h.escape(desc, quote=True)}">'
+                f'<link rel="icon" type="image/png" href="../img/icon-192.png"><title>{_h.escape(r["title"])} | {_h.escape(CHANNEL)}</title><meta name="description" content="{_h.escape(desc, quote=True)}">'
                 f'<meta property="og:type" content="video.other"><meta property="og:site_name" content="{_h.escape(CHANNEL)}">'
                 f'<meta property="og:title" content="{_h.escape(r["title"], quote=True)}"><meta property="og:description" content="{_h.escape(desc, quote=True)}">'
                 f'<meta property="og:image" content="{_h.escape(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
