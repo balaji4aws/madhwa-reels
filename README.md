@@ -5,27 +5,27 @@ Turning hour-long Kannada devotional talks into short, faithful vertical videos,
 
 ## What we built
 
-A small, repeatable pipeline: take a long talk, find the moments that stand on their own, and turn each into a
-30 to 55 second reel with a title, English subtitles and the channel watermark. Every reel is checked, then scheduled
-on YouTube, two a day.
+A simple routine: take a long talk, find the moments that make sense on their own, and turn each one into a short
+video of 30 to 55 seconds. Each video gets a title, English subtitles and the channel's name. Every video is checked,
+then set to go live on YouTube, two a day.
 
-As of 29 Dec 2026 the channel has **162 reels from 26 talks** and about **2.0 million views**; the best reel has 432k.
-One person, free tools and an AI model did all of it. This repository holds the scripts, the rules and the records, so
-you (or an AI model working for you) can do the same with talks you have permission to clip.
+These short videos are called reels. As of 29 Dec 2026 the channel has **162 reels from 26 talks** and about **2.0 million views**; the best reel has 432k.
+One person, free tools and an AI assistant did all of it. This page shows what was made and how, and the rest of the
+repository lets you (or an AI assistant working for you) do the same with talks you have permission to use.
 
 ## Why
 
 - The talks carry practical, timeless teaching, but most run an hour or more, and few people watch that on a phone.
-- A short reel with one clear teaching reaches far more people, and points them back to the full talk and the speaker.
+- A short video with one clear teaching reaches far more people, and points them back to the full talk and the speaker.
 - The aim is to spread the teaching faithfully, not to entertain or win arguments. Accuracy and respect come before reach.
 
 ## How it works
 
 1. **Pick a talk** (the channel owner chooses).
-2. **Get the words**, with timings (YouTube captions, or a speech model).
+2. **Get the words** of the talk, with the time of each line (from YouTube's captions, or by a speech-to-text tool).
 3. **Find the moments**: advice, comfort, an analogy, or the high point of a story, each ending on a complete thought.
-4. **Build the reel**: cut on a real pause, reframe to vertical, add title, subtitles and watermark.
-5. **Check, then schedule**: automatic checks plus a look at the frames, then YouTube publishes it on time.
+4. **Make the video**: cut it where the speaker pauses, turn it upright for phones, and add the title, subtitles and channel name.
+5. **Check, then schedule**: the computer runs checks and a person looks at the result, then YouTube publishes it on time.
 
 The details are in [`docs/WORKFLOW.md`](docs/WORKFLOW.md).
 
@@ -38,9 +38,9 @@ reel to play it (tap on a phone), click to open it on YouTube, and search, sort 
 
 [![The reel library: every reel as a card with its real frame; hover to play](docs/img/library.jpg)](https://balaji4aws.github.io/madhwa-reels/library.html)
 
-**[Explorer](https://balaji4aws.github.io/madhwa-reels/)**: the same reels with their numbers (views, retention,
-shares, subscribers gained). A **Tree | Timeline | Table** switch after the search box changes the view: Tree opens a
-talk to show its reels, Timeline plots each reel by date and views, Table sorts and compares.
+**[Explorer](https://balaji4aws.github.io/madhwa-reels/)**: the same reels with their numbers (views, shares,
+new subscribers). A **Tree | Timeline | Table** switch after the search box changes the view: Tree shows each
+talk and the reels cut from it, Timeline shows each reel by date and views, and Table lets you sort and compare.
 
 [![The explorer: talks and their reels as a tree, with a detail panel](docs/img/explorer-tree.png)](https://balaji4aws.github.io/madhwa-reels/)
 
@@ -48,104 +48,46 @@ talk to show its reels, Timeline plots each reel by date and views, Table sorts 
 
 ## Rules we keep
 
-1. **Faithful to the speaker.** Subtitles give the meaning of what was said. Nothing is invented, and Sanskrit verses
-   or names are never guessed.
+1. **Faithful to the speaker.** Subtitles give the meaning of what was said. Nothing is made up, and a Sanskrit verse
+   or a name is never guessed.
 2. **Credit always.** Every reel names the speaker with respect and links to the original talk.
 3. **Nothing divisive.** Passages that attack other traditions, communities or people are skipped.
-4. **The live channel is protected.** A published video is deleted, replaced or hidden only when the owner names it.
+4. **The live channel is protected.** A published video is deleted or replaced only when the owner names that video.
 5. **The owner decides the rules.** A one-off request is not a new standing rule.
-6. **Measure, then change.** The channel's own analytics decide which kinds of reel to make more of.
-7. **Respect the platform.** Follow YouTube's copyright and reuse rules ([`docs/RIGHTS.md`](docs/RIGHTS.md)).
+6. **Learn from the numbers.** The channel's own results decide which kinds of reel to make more of.
+7. **Respect the platform.** Follow YouTube's copyright rules ([`docs/RIGHTS.md`](docs/RIGHTS.md)).
 
----
+## Want to try it yourself?
 
-# Run it yourself
+You can. The repository holds the working scripts, the rules and a small practice run that needs no real talk and no
+YouTube login. It takes about 20 minutes.
 
-## Quick start (for a person, or an AI model working for a person)
+- **Start here:** [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md). It is written for someone comfortable with a
+  computer, or for an AI assistant working on your behalf, and it includes a ready-made instruction you can give one.
+- **Read this first:** [`docs/RIGHTS.md`](docs/RIGHTS.md). You need permission from the speaker or the publisher before
+  you cut up a talk.
 
-This repository holds everything needed to run the project except three things that must stay yours: **the talks**
-(you need the right to clip them: read [`docs/RIGHTS.md`](docs/RIGHTS.md) first), **your YouTube login**, and **the
-fonts**, which the installer downloads for you.
+You will need to bring your own YouTube channel, talks you have permission to use, and your own judgement. The tools do
+the cutting and checking; a person decides what goes out.
 
-**Quick start (about 20 minutes; no YouTube login is needed for the test)**
+## More to read
 
-```bash
-git clone https://github.com/balaji4aws/madhwa-reels.git && cd madhwa-reels
-python3 -m venv .venv && source .venv/bin/activate     # use ONE Python for every command below
-pip install -r requirements.txt                          # Pillow, numpy, yt-dlp (also install ffmpeg yourself)
-python3 scripts/install.py --fonts                       # copies toolkit/ into the working folders, downloads Noto Sans
-python3 scripts/doctor.py                                # says exactly what is missing, and which Python it checked
-# edit config.json (see the table below), then:
-python3 scripts/make_test_clip.py                        # a synthetic 28-second "talk" and its spec
-python3 .assets/make_watermark.py
-python3 .tools/reel_builder.py test-talk 01              # builds .reels/test-talk/test-talk_01_smoke-test-reel.mp4
-python3 .tools/check_slug.py test-talk                   # the checks; should print OK
-python3 .tools/frame_sheet.py look.png .reels/test-talk/test-talk_01_smoke-test-reel.mp4@8   # then LOOK at look.png
-```
-
-If you see a title at the top, a subtitle in a dark pill, and your channel address underneath, the toolchain works.
-You can then build and check real reels, and (after the one-time setup in `.upload/SETUP.md`) upload them. The
-step-by-step for a real talk is in [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md), section 5.
-
-**`config.json`: the fields to change** (the file is yours and is git-ignored)
-
-| Field | Set it to |
+| Page | What it covers |
 |---|---|
-| `channel.name`, `channel.handle`, `channel.url` | Your channel's name, `@handle` and full address (the address is drawn in the watermark). |
-| `channel.icon` | A square channel picture (optional; the watermark skips it if the file is missing). |
-| `title_suffix` | Appended to every YouTube title, for example ` 🙏 | Your Channel`. |
-| `base_hashtag` | The first hashtag on every reel, for example `#YourChannel`. |
-| `slots.times`, `slots.utc_offset` | The two daily publishing times and your time zone. |
-| `asr.backend` | `none` (dry runs), `indic-conformer` (open Kannada model, see the build guide, section 4.5) or `pipeline` (your own). |
-
-**Known limits.** The transcript step is the hardest part: real talks need either YouTube's captions (weak on verses)
-or a large speech model that this project has only tested on its owner's machine. The subtitles are written as
-*meaning, not word-for-word*, by a person or a capable AI model that reads the language. The Kannada checks and
-descriptions (`description_kn`) are optional: leave `description_kn` and `hashtags_kn` empty if you do not need them.
-The test above uses no real talk, so nothing in it needs permission; real talks do (read
-[`docs/RIGHTS.md`](docs/RIGHTS.md)).
-
-**What is where**
-
-| Path | What |
-|---|---|
-| `toolkit/` | The working scripts (builder, checks, cut-point tools, transcript tools, uploader, analytics helpers). `scripts/install.py` copies them into the git-ignored working folders `.tools/`, `.upload/`, `.assets/`, `.work/`. |
-| `scripts/` | `install.py`, `doctor.py` (setup check), `make_test_clip.py` (smoke test), `export_toolkit.py` (maintainer: refresh `toolkit/` from the working folders, with a check that nothing private leaks). |
-| `config.example.json` | Your channel's identity, publishing slots and speech recogniser. Copy to `config.json`. |
-| `examples/reels.example.json` | A complete one-reel spec you can copy. |
-| `docs/` | The rules, the guides and the history (below). |
-
-**A prompt to give your AI model**
-
-> You are helping me run the reels project in this repository. Read `README.md`, `docs/RIGHTS.md` and everything
-> else under `docs/`, starting with the table under "The docs". Then follow the Quick start: run the installer and
-> `scripts/doctor.py`, fix what it reports, and run the smoke test until `check_slug.py` prints OK and I have seen a
-> frame of the test reel. Do not upload anything. Next, help me fill in `config.json` and, for a real talk I choose,
-> follow `docs/BUILD_GUIDE.md` section 5, showing me the frames before you build and asking before you publish,
-> delete or replace any video. Never guess a speaker's name or a verse, never commit `config.json`, logins, cookies
-> or talks, and never push to my main branch. Ask me whenever the docs and what you see disagree.
-
-**What you must bring yourself:** a YouTube channel, a Google Cloud project with its OAuth client (set up as in
-`.upload/SETUP.md`), talks you have permission to clip, and the judgement of the channel owner. The project assumes a
-human owner who approves the first reel of every new speaker, camera or look.
-
-## The docs (read `RIGHTS.md` first)
-
-| Doc | Read it for |
-|---|---|
-| [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md) | Requirements, folder layout, YouTube setup, what each script does (with exact settings), the runbook and the smoke test. |
-| [`docs/RIGHTS.md`](docs/RIGHTS.md) | Permission, credit, YouTube's copyright and reused-content rules, and the licence. Read before publishing. |
-| [`docs/REEL_SPEC.md`](docs/REEL_SPEC.md) | The per-talk spec file, subtitle and caption rules, credit rules, and how to pick and rank moments. |
-| [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | How a talk becomes live reels, step by step, at a high level. |
-| [`docs/STYLE.md`](docs/STYLE.md) | Every style rule: framing, text, colours, timing, descriptions, credit. |
-| [`docs/GUARDRAILS.md`](docs/GUARDRAILS.md) | The checks and safeguards in place, and what is never done without asking. |
-| [`docs/NOTES.md`](docs/NOTES.md) | The speech-to-text models tried so far and what was learned. |
-| [`docs/SOURCES.md`](docs/SOURCES.md) | Every reel made, its source talk and its YouTube link, with an overview graph. The [interactive explorer](https://balaji4aws.github.io/madhwa-reels/) (GitHub Pages) lets you open each talk and see the reels cut from it, as a tree, a timeline or a table, with views and filters. |
-| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Dated history of decisions and lessons. |
+| [`docs/RIGHTS.md`](docs/RIGHTS.md) | Permission, credit, and YouTube's rules. Read before publishing. |
+| [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) | Set it up and run the practice reel. |
+| [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | How a talk becomes live reels, step by step. |
+| [`docs/STYLE.md`](docs/STYLE.md) | How a reel should look and read. |
+| [`docs/GUARDRAILS.md`](docs/GUARDRAILS.md) | The checks and safeguards we use. |
+| [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md) | The detailed technical guide to every script. |
+| [`docs/REEL_SPEC.md`](docs/REEL_SPEC.md) | The file that describes each reel, and how moments are chosen. |
+| [`docs/NOTES.md`](docs/NOTES.md) | The speech-to-text tools we tried and what we learned. |
+| [`docs/SOURCES.md`](docs/SOURCES.md) | Every reel made, and the talk it came from. |
+| [`docs/EMBED.md`](docs/EMBED.md) | How to show the reel library on another website. |
+| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | What changed and what we learned, by date. |
 
 ## What is not in this repository
 
-The downloaded talks, finished videos, fonts, your `config.json` and your YouTube login stay on your own computer
-(they are git-ignored). Never add `client_secret.json`, `token.json`, browser cookies or the upload ledger to a
-repository, even by accident. The code and documents are under the MIT licence (`LICENSE`); the licence does not
-cover any talk, speaker or channel (`docs/RIGHTS.md`).
+The talks, the finished videos, your settings and your YouTube login stay on your own computer. Never put your login
+files in a public repository. The code and documents are under the MIT licence (`LICENSE`). That licence does not cover
+any talk, speaker or channel.

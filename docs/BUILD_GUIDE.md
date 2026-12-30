@@ -3,11 +3,11 @@
 This guide is written so that a person, or an AI model working for a person,
 can set up the whole toolchain and publish a first reel. The working scripts
 are in `toolkit/` and are installed by `scripts/install.py`; the quickest path
-is the **Quick start in the README**. This guide explains what each script
+is the **Quick start in `GETTING_STARTED.md`**. This guide explains what each script
 does, with the exact numbers and commands the working version uses, so you can
 adapt it, check it, or rebuild a part of it.
 
-Read in this order: `README.md`, `STYLE.md` (how a reel looks),
+Read in this order: `README.md`, `GETTING_STARTED.md`, `STYLE.md` (how a reel looks),
 `GUARDRAILS.md` (what is never done), this guide, then `REEL_SPEC.md`
 (the data file each reel is built from).
 
