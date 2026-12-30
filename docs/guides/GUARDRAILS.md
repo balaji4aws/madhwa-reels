@@ -48,6 +48,9 @@ The builder **refuses** to make a reel if any of these fail:
   channel's reels run from about -20 to -9 LUFS, median -13; YouTube turns loud ones down but never turns quiet ones up).
   `check_spec.py` warns about a filler or lead-in first line, a stub, an over-long first line, or one that only repeats the
   title. These are advice: the channel's own numbers do not show that questions, quotes or short first lines win.
+- **A vanished reel never leaves a broken card.** `reel_health.py` runs every day: a reel that is deleted, private or stuck is dropped
+  from the pages, the feed and the share links at the next rebuild, and a reel with embedding switched off opens on YouTube
+  instead of failing in the player. The owner is warned.
 - **A repeated moment is caught before building.** `dup_moments.py` compares each new reel with every earlier one (same
   time range of the same video, or the same wording). A repeated talk must give new moments.
 - **A new look or name is flagged.** `speaker_check.py` warns when a talk looks unlike its series or the title names no

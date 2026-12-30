@@ -87,7 +87,7 @@ def speakers_body(talks, reels, channel):
     out = ['<h1>Speakers and credits</h1><p>Every reel is cut from a talk given by someone else. Here is who spoke, which institution published the talk, and where to hear the full talk. Names and honorifics are written as the publisher gives them.</p>']
     for spk in sorted(by, key=lambda k: -sum(n for _, n, _ in by[k]["talks"])):
         e = by[spk]
-        out.append(f'<div class="card"><h3>{H(spk)}</h3>')
+        out.append(f'<div class="card"><h2>{H(spk)}</h2>')
         if e["insts"]:
             out.append(f'<p class="mute">{H("; ".join(e["insts"]))}</p>')
         out.append("<ul>")

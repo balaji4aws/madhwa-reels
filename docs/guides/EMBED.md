@@ -166,6 +166,15 @@ similar apps show a proper preview, and tapping it opens the reel in the pop-up 
 `library.html`. `reels.json` carries each reel's `shareUrl`. `daily_share.py` writes today's reel as a message you can
 paste into a group.
 
+## The pages a new website needs
+
+`.work/site_export/` also holds `about.html`, `speakers.html`, `contact.html` and `privacy.html`. Put them on madhwa16.com
+(or copy their text into the site's own design), and link to them from the menu and the footer. The speakers page is made from
+the data (speaker, institution, talks, link to each full talk). The other three are drafts in plain language: edit the text in
+`.work/site_pages/*.html` and rebuild, and set `site.contact_email` in `config.json` so the contact page shows an address.
+Until then it points to the channel's About tab on YouTube. The library's "Report a problem" link opens
+`contact.html#reel=<id>`, so keep `contact.html` next to `library.html`.
+
 ## What each reel card offers
 
 Hover (or tap) to preview, click to open the reel on YouTube, **Full talk** opens the original talk, and **Share** shares

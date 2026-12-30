@@ -5,6 +5,11 @@ What changed and what was learned, newest first. Each rule in `STYLE.md` and
 
 ## December 2026
 
+- **Ready for the website** (30 Dec). The library now loads small copies of the pictures (about 11 KB each instead of about
+  75 KB; the whole page is about 340 KB, not 10 MB). A Lighthouse audit of the live pages gave 99 for speed, 100 for
+  accessibility, best practices and search; its findings (a red button too faint for white text, small footer links,
+  small text, a missing favicon) were fixed. A daily check drops deleted or private reels from the pages. There are
+  About, Speakers and credits, Takedown and contact, and Privacy pages, and a "Report a problem" link in the player.
 - **Volume and hooks** (30 Dec). Measured all 162 reels: median -13 LUFS, from -19.9 to -9.4 (spread 1.5). Seven were
   quieter than -15.5 and the Kallapura talks sit about 2 LU below the Sathyamurthy talks. A check now flags quiet reels
   and can fix the audio of one that is not uploaded yet. The first-line check only flags objective weak spots: in the
