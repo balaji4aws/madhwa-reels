@@ -10,6 +10,8 @@ button,select,input{font:inherit;color:var(--ink)}a,a:visited{color:inherit}
 header{position:sticky;top:0;z-index:10;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 16px;background:var(--bg2);border-bottom:1px solid var(--line)}
 .brand{font-weight:700;color:var(--acc);white-space:nowrap}.brand small{display:block;font-weight:400;color:var(--mute);font-size:11px}
 nav{display:flex;background:var(--bg3);border-radius:10px;padding:3px}nav a{padding:6px 14px;border-radius:8px;text-decoration:none;color:var(--mute)}nav a.on{background:var(--acc);color:#111;font-weight:600}
+nav.site{display:flex;background:var(--bg3);border-radius:10px;padding:3px}nav.site a{padding:6px 14px;border-radius:8px;text-decoration:none;color:var(--mute)}nav.site a:hover{color:var(--ink)}nav.site a.on{background:var(--acc);color:#111;font-weight:600}
+body.embed nav.site{display:none}
 a.xlink{margin-left:auto;font-size:13px;color:var(--mute);text-decoration:none;border:1px solid var(--line);padding:6px 11px;border-radius:9px}a.xlink:hover{color:var(--ink);border-color:var(--acc)}
 #q{flex:1 1 200px;max-width:320px;padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg)}
 select,.btn{padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
@@ -41,7 +43,8 @@ h2.grp small{color:var(--mute);font-weight:400;font-size:12.5px}h2.grp a{font-si
 body.embed{background:transparent}body.embed header{position:static;background:transparent;border-bottom:0;padding-top:4px}body.embed .brand{display:none}body.embed #filters{border-bottom:0}body.embed main{padding-bottom:20px}
 </style></head><body data-theme="dark">
 <header>
- <div class="brand">Madhwa16 reels<small>watch every reel</small></div>
+ <div class="brand">Madhwa16 reels<small>watch and explore</small></div>
+ <nav class="site"><a class="on" href="library.html" aria-current="page">Library</a><a href="index.html">Explorer</a></nav>
   <input id="q" placeholder="Search reels or talks…" autocomplete="off">
  <select id="sort"><option value="views">Most viewed</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="shares">Most shared</option><option value="shuffle">Surprise me</option></select>
  <button class="btn" id="theme" title="Light / dark">◐</button>

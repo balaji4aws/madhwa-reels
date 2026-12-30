@@ -65,11 +65,13 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:900px){#side{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:42%;border-left:0;border-top:1px solid var(--line);z-index:20}.brand small{display:none}}
 </style></head><body data-theme="dark">
 <header>
- <div class="brand">Madhwa16 · Reel Explorer<small>stats for every talk and the reels cut from it</small></div>
+ <div class="brand">Madhwa16 reels<small>watch and explore</small></div>
+ <nav class="site"><a href="library.html">Library</a><a class="on" href="index.html" aria-current="page">Explorer</a></nav>
  <input id="q" placeholder="Search reels or talks…  ( / )" autocomplete="off" aria-label="Search reels or talks">
- <button class="btn" id="theme" title="Light / dark" aria-label="Light or dark" style="order:8">◐</button>
+ <nav id="tabs" aria-label="Explorer view"><button data-v="tree">Tree</button><button data-v="scatter">Timeline</button><button data-v="table">Table</button></nav>
+ <span style="flex:1"></span>
+ <button class="btn" id="ftog">Filters</button><button class="btn" id="share">Copy link</button><button class="btn" id="theme" title="Light / dark" aria-label="Light or dark">◐</button>
 </header>
-<div id="viewbar"><span class="lbl">View as</span><nav id="tabs"><button data-v="tree">Tree</button><button data-v="scatter">Timeline</button><button data-v="table">Table</button></nav><span class="vh" id="vhint"></span><span style="flex:1"></span><button class="btn" id="ftog">Filters</button><button class="btn" id="share">Copy link</button></div>
 <div id="kpis"></div>
 <div id="filters"></div>
 <main><div id="stage"></div><aside id="side"></aside></main>
@@ -226,7 +228,7 @@ function drawTable(){const st=$("#stage");const key=S.sort.k,d=S.sort.d;const va
 
 /* ---------- glue ---------- */
 const HINTS={tree:"Click a talk to open its reels",scatter:"Each dot is a reel; higher = more views",table:"Click a column to sort"};
-function render(fit){$("#vhint").textContent=HINTS[S.view]||"";document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
+function render(fit){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
  if(S.view==="tree"){if(!$("#tree"))TV=null;drawTree(fit)}else{TV=null}
  if(S.view==="scatter"){if(!$("#sc"))SV=null;drawScatter()}else{SV=null}
  if(S.view==="table")drawTable()}

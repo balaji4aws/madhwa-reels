@@ -19,13 +19,19 @@ clip.
 
 ## See every reel
 
-**[Open the reel library](https://balaji4aws.github.io/madhwa-reels/library.html)**: every reel in one collection, best first.
-**Hover a reel to play it** (tap on a phone), click to open it on YouTube, and search, sort or filter by series.
+One site, two views. A **Library | Explorer** toggle sits at the top left of every page.
+
+**[Library](https://balaji4aws.github.io/madhwa-reels/library.html)** is for watching: every public reel in one
+collection, best first. Hover a reel to play it (tap on a phone), click to open it on YouTube, and search, sort or
+filter by series.
 
 [![The reel library: every reel as a card with its real frame; hover to play](docs/img/library.jpg)](https://balaji4aws.github.io/madhwa-reels/library.html)
 
-**[Open the interactive explorer](https://balaji4aws.github.io/madhwa-reels/)**: the same reels as a tree, a timeline and a
-sortable table, with views, retention and filters.
+**[Explorer](https://balaji4aws.github.io/madhwa-reels/)** is for understanding: the same reels with their numbers
+(views, retention, shares, subscribers gained). After the search box, on the right, a **Tree | Timeline | Table**
+switch changes the view. Tree: click a talk to open its reels. Timeline: each dot is a reel, higher means more views.
+Table: sort and compare. Filters, colour and size controls sit below the numbers, and a side panel shows the selected
+talk or reel.
 
 [![The explorer: talks and their reels as a tree, with a detail panel](docs/img/explorer-tree.png)](https://balaji4aws.github.io/madhwa-reels/)
 

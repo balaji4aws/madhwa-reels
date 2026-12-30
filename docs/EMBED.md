@@ -31,7 +31,7 @@ Optional settings, added to the `src` address:
 
 | Setting | Example | Effect |
 |---|---|---|
-| `embed=1` | `?embed=1` | Hides the "Madhwa16 reels" title and makes the background transparent, so the host page shows through |
+| `embed=1` | `?embed=1` | Hides the "Madhwa16 reels" title and the Library | Explorer toggle, and makes the background transparent, so the host page shows through |
 | `theme` | `&theme=light` | Forces light or dark (default: dark; visitors can still toggle it) |
 | `series` | `&series=Sundarakanda` | Opens with only the series whose name contains that text |
 | `sort` | `&sort=new` | `views`, `new`, `old`, `shares` or `shuffle` |
