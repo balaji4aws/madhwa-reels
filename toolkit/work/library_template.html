@@ -24,6 +24,7 @@ main{padding:6px 16px 60px;max-width:1500px;margin:0 auto}
 h2.grp{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:16px;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 h2.grp small{color:var(--mute);font-weight:400;font-size:12.5px}h2.grp a{font-size:12.5px;color:var(--acc);text-decoration:none;margin-left:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px 14px}
+.item{min-width:0;display:flex;flex-direction:column}.acts{display:flex;gap:8px;margin:auto 2px 0;padding-top:6px}.act{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);text-decoration:none;cursor:pointer}.act:hover,.act:focus-visible{color:var(--ink);border-color:var(--acc);outline:none}.subs{padding:7px 14px;border-radius:9px;background:#f00;color:#fff!important;font-weight:600;text-decoration:none;white-space:nowrap}.subs:hover{filter:brightness(1.1)}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--acc);color:var(--ink);padding:8px 14px;border-radius:99px;font-size:13px;z-index:50;box-shadow:0 8px 24px #0006}
 .card{display:block;text-decoration:none;color:inherit;border-radius:12px;position:relative}
 .thumb{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--bg3);border:1px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s}
 .card:hover .thumb,.card.play .thumb{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 10px 26px #0007}
@@ -49,6 +50,7 @@ body.embed{background:transparent}body.embed header{position:static;background:t
   <input id="q" placeholder="Search reels or talks…" autocomplete="off">
  <select id="sort"><option value="views">Most viewed</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="shares">Most shared</option><option value="shuffle">Surprise me</option></select>
  <button class="btn" id="theme" title="Light / dark">◐</button>
+ <a class="subs" href="https://www.youtube.com/@madhwa16?sub_confirmation=1" target="_blank" rel="noopener" style="margin-left:auto">Subscribe on YouTube</a>
 </header>
 <div id="filters"></div>
 <main id="main"></main>
@@ -66,7 +68,7 @@ const dateTxt=r=>{const d=new Date(r.date+"T12:00:00Z");return d.toLocaleDateStr
 function match(r){if(!S.series.has(r.series))return false;if(!S.q)return true;const t=talkBy.get(r.slug);return (r.title+" "+t.name+" "+t.series).toLowerCase().includes(S.q)}
 function card(r){const t=talkBy.get(r.slug);const meta=`${esc(t.name)} · ${r.live?dateTxt(r):"goes live "+dateTxt(r)}`;
  if(!r.live)return `<div class="card" title="Scheduled: not public yet"><div class="thumb"><div class="soon"><span>🔒 Scheduled</span><b>${esc(r.when.replace(/^goes live /,""))}</b></div></div><div class="cap">${esc(r.title)}</div><div class="meta">${meta}</div></div>`;
- return `<a class="card" href="${r.link}" target="_blank" rel="noopener" data-id="${r.id}"><div class="thumb"><img loading="lazy" src="${thumb(r)}" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/mqdefault.jpg'">${r.views!=null?`<span class="badge">▶ ${fmt(r.views)}</span>`:""}<button class="snd" title="Sound on / off" aria-label="Sound">🔇</button></div><div class="cap">${esc(r.title)}</div><div class="meta">${meta}</div></a>`}
+ return `<div class="item"><a class="card" href="${r.link}" target="_blank" rel="noopener" data-id="${r.id}"><div class="thumb"><img loading="lazy" src="${thumb(r)}" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/mqdefault.jpg'">${r.views!=null?`<span class="badge">▶ ${fmt(r.views)}</span>`:""}<button class="snd" title="Sound on / off" aria-label="Sound">🔇</button></div><div class="cap">${esc(r.title)}</div><div class="meta">${meta}</div></a><div class="acts"><a class="act" href="${t.url}" target="_blank" rel="noopener" title="Watch the full talk on YouTube">Full talk ↗</a><button class="act" data-share="${r.id}" title="Share this reel">Share</button></div></div>`}
 function shuffled(list){const k=S.seed;return list.map((r,i)=>[Math.sin((i+1)*12.9898*(k+1))*43758.5453%1,r]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
 function render(){const list=R.filter(match);
  const sorters={new:(a,b)=>b.date.localeCompare(a.date),old:(a,b)=>a.date.localeCompare(b.date),views:(a,b)=>(b.views||-1)-(a.views||-1),shares:(a,b)=>(b.shr||-1)-(a.shr||-1)};
@@ -84,6 +86,11 @@ function stop(){clearTimeout(timer);if(cur){const f=cur.querySelector("iframe");
 function start(c){if(cur===c)return;stop();cur=c;c.classList.add("play");const id=c.dataset.id;const f=document.createElement("iframe");
  f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1${location.protocol.startsWith("http")?"&origin="+encodeURIComponent(location.origin):""}`;
  f.allow="autoplay; encrypted-media";f.referrerPolicy="strict-origin-when-cross-origin";f.setAttribute("title","preview");f.addEventListener("load",()=>setTimeout(()=>{if(cur===c)c.classList.add("ready")},700));c.querySelector(".thumb").appendChild(f)}
+function toast(m){const e=document.createElement("div");e.className="toast";e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-share]");if(!b)return;e.preventDefault();const id=b.dataset.share,r=R.find(x=>x.id===id);
+ const embedded=window.parent!==window;const url=embedded?"https://youtu.be/"+id:location.origin+location.pathname+"#play="+id;
+ if(navigator.share){navigator.share({title:r?r.title:"Madhwa16 reel",url}).catch(()=>{})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast("Link copied"),()=>toast(url))}else toast(url)});
 function bind(){document.querySelectorAll("a.card").forEach(c=>{
   if(!touch){c.addEventListener("mouseenter",()=>{clearTimeout(timer);timer=setTimeout(()=>start(c),280)});c.addEventListener("mouseleave",stop)}
   else c.addEventListener("click",e=>{if(cur!==c){e.preventDefault();start(c)}});

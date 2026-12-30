@@ -92,6 +92,12 @@ the host page its height (snippet above).
 - **Updates:** when new reels go public the pages are rebuilt and pushed to GitHub. An iframe to GitHub Pages updates
   by itself. A copied file must be copied again.
 
+## What each reel card offers
+
+Hover (or tap) to preview, click to open the reel on YouTube, **Full talk** opens the original talk, and **Share** shares
+a link (the page's own `#play=` link, or the plain YouTube link when the library is embedded in another site). A red
+**Subscribe on YouTube** button sits at the top of the library.
+
 ## Keeping it fresh
 
 The library lists reels as they go public. After new reels are published, rebuild and re-publish `docs/library.html`. An iframe pointing at GitHub Pages picks up the new version by itself. A copied file has to be copied again.
