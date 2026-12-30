@@ -127,8 +127,7 @@ madhwa16.com (Option 2), not an iframe to GitHub Pages.
 **Honest limits.** The markup makes the pages eligible for video results; it does not guarantee ranking. The videos
 themselves live on YouTube, so Google often shows the YouTube page for a video, and the pages here help most for
 searches about the collection (for example the speaker's name, the talk, "Sundarakanda reels in Kannada"). The page text
-is in English with some Kannada-script titles missing; adding the Kannada title to each reel's description on the page
-would help Kannada searches.
+is in English only; adding a Kannada title to each reel on the page would help Kannada searches.
 
 ## What each reel card offers
 
