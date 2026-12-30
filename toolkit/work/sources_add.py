@@ -29,6 +29,13 @@ for slug in sys.argv[1:]:
         d, hm = when.split()
         rows.append(f"| [{slug}]({url}) | {n} · {titles[int(n)]} | goes live {d}, {ampm(int(hm[:2]))} | [youtu.be/{vid}](https://youtu.be/{vid}) |")
         last = datetime.strptime(when, "%Y-%m-%d %H:%M")
+        # the reel's type (Lesson, Story, Analogy, Humour or Glory) from the spec, for the library's type filter
+        _ty = next((r.get("type") for r in spec["reels"] if int(r["num"]) == int(n)), None)
+        if _ty in ("Lesson", "Story", "Analogy", "Humour", "Glory"):
+            _tp = os.path.join(ROOT, "docs", "records", "reel_tags.tsv")
+            _have = open(_tp, encoding="utf-8").read() if os.path.exists(_tp) else ""
+            if vid not in _have:
+                open(_tp, "a", encoding="utf-8").write(f"{vid}\t{_ty}\n")
 
 if not rows:
     sys.exit("nothing to add")

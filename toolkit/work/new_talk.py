@@ -200,7 +200,8 @@ Read the whole transcript, then pick the 5 to 7 best moments that STAND ON THEIR
 2. The hook line (the exact first words)
 3. A quote-led YouTube title (a short line the speaker or a character says; not "Why..." or "Don't..." openers)
 4. A one-line takeaway for the description
-5. Risks: garbled words, a verse, anything sensitive
+5. Type: one of Lesson (advice to apply), Story (an episode), Analogy (a comparison or example), Humour, Glory (praise, doctrine, prayer). It is saved with the reel and drives the library's type filter
+6. Risks: garbled words, a verse, anything sensitive
 
 ## After the shortlist
 Owner reviews it, then: place cuts, write .work/{slug}/reels.json, check_spec.py, build, check_slug.py, frame sheet,

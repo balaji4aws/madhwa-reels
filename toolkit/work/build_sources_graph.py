@@ -7,7 +7,7 @@ Reads docs/records/SOURCES.md (the table) and, if present, .work/channel_stats_a
 docs/records/SOURCES.md between the markers <!-- graph:start --> and <!-- graph:end -->.
 Run:  python3 .work/build_sources_graph.py
 """
-import json, os, re, html, datetime, sys
+import glob, shutil, json, os, re, html, datetime, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DOC = os.path.join(ROOT, "docs", "records", "SOURCES.md")
@@ -93,6 +93,38 @@ def _k(x):
     return (int(m[1]) if m else 0, order.index(x))
 
 
+
+def _caption(slug, num):
+    """Read the reel's local caption file (if you have it): Kannada summary, English summary, credit line."""
+    fs = glob.glob(os.path.join(ROOT, ".reels", slug, f"{slug}_{int(num):02d}_*.caption.txt"))
+    if not fs:
+        return {}
+    t = open(fs[0], encoding="utf-8").read()
+    m = re.search(r"DESCRIPTION\n(.*?)\n\nHASHTAGS", t, re.S)
+    if not m:
+        return {}
+    parts = [" ".join(p.split()) for p in m.group(1).split("\n\n") if p.strip()]
+    en = parts[0] if parts else ""
+    kn = next((p for p in parts[1:] if re.search(r"[\u0C80-\u0CFF]", p)), "")
+    # drop the speaker credit that ends the Kannada paragraph (it is shown separately)
+    _cut = [m.start() for m in re.finditer(r"(?:(?<=\s)|^)(?:ವಿದ್ವಾನ್|ಡಾ\.|ಶ್ರೀ|ಪೂಜ್ಯ)", kn) if len(kn) - m.start() < 170 and re.search(r"ಪ್ರವಚನ|ಅಧ್ಯಾತ್ಮ|ಮಠ", kn[m.start():])]
+    if _cut:
+        kn = kn[:_cut[0]].strip()
+    k = max(en.rfind("From the "), en.rfind('From "'))
+    credit = re.sub(r"\s*Full talk:?.*$", "", en[k:]).strip() if k >= 0 else ""
+    credit = re.sub(r"https?://\S+", "", credit).strip()
+    body = (en[:k] if k >= 0 else en).replace("🙏", "").strip()
+    return {"en": body[:260], "kn": kn[:240], "credit": credit}
+
+
+_tags = {}
+_tp = os.path.join(ROOT, "docs", "records", "reel_tags.tsv")
+if os.path.exists(_tp):
+    for _l in open(_tp, encoding="utf-8"):
+        _p = _l.rstrip("\n").split("\t")
+        if len(_p) >= 2 and _p[0]:
+            _tags[_p[0]] = _p[1]
+
 talks, reels = [], []
 for sname in ser_order:
     for slug in sorted(series[sname], key=_k):
@@ -104,7 +136,7 @@ for sname in ser_order:
             reels.append({"id": r["id"], "slug": slug, "series": sname, "num": r["num"], "title": r["title"], "when": r["when"],
                           "date": dm[0] if dm else stamp, "live": r["live"], "link": r["link"],
                           "views": st.get("views"), "dur": st.get("dur"), "pct": st.get("pct"), "likes": st.get("likes"),
-                          "cmt": st.get("cmt"), "shr": st.get("shr"), "subs": st.get("subs")})
+                          "cmt": st.get("cmt"), "shr": st.get("shr"), "subs": st.get("subs"), "type": _tags.get(r["id"], ""), **_caption(slug, r["num"])})
 payload = {"series": ser_order, "talks": talks, "reels": reels, "totals": {"talks": n_src, "reels": n_reels}}
 
 # ---- search-engine visibility: plain HTML list + VideoObject markup + social tags + optional canonical/sitemap -----
@@ -140,10 +172,10 @@ def _seo_list(kind):
             continue
         out.append("<h2>%s</h2>" % _h.escape(s))
         for t in ts:
-            out.append('<h3><a href="%s">%s</a></h3><ul>' % (_h.escape(t["url"]), _h.escape(t["name"])))
+            out.append('<h3><a href="talks/%s.html">%s</a></h3><ul>' % (t["slug"], _h.escape(t["name"])))
             for r in _live:
                 if r["slug"] == t["slug"]:
-                    out.append('<li><a href="%s">%s</a> (%s)</li>' % (_h.escape(r["link"]), _h.escape(r["title"]), r["date"]))
+                    out.append('<li><a href="%s">%s</a> (%s)%s</li>' % (_h.escape(r["link"]), _h.escape(r["title"]), r["date"], (" " + _h.escape(r["kn"][:110])) if r.get("kn") else ""))
             out.append("</ul>")
     out.append("</div>")
     return "".join(out)
@@ -177,6 +209,58 @@ open(OUT, "w", encoding="utf-8").write(page)
 _lib = open(os.path.join(ROOT, ".work", "library_template.html"), encoding="utf-8").read()
 open(os.path.join(ROOT, "docs", "library.html"), "w", encoding="utf-8").write(
     _fill(_lib, "library", _LT, _LD).replace("__DATA__", json.dumps(payload, ensure_ascii=False)).replace("__STAMP__", stamp).replace("__CHANNEL__", CHANNEL))
+
+# ---- one page per talk: its reels, the credit, and a link to the full talk (good for search and for viewers) ----
+def _site_base():
+    u = (_site.get("library_url") or "")
+    return u.rsplit("/", 1)[0] + "/" if u else ""
+
+
+def _talk_pages():
+    tt = open(os.path.join(ROOT, ".work", "talk_template.html"), encoding="utf-8").read()
+    outdir = os.path.join(ROOT, "docs", "talks")
+    os.makedirs(outdir, exist_ok=True)
+    for f in glob.glob(os.path.join(outdir, "*.html")):
+        os.remove(f)
+    done = []
+    live_talks = [t for t in talks if any(r["live"] and r["slug"] == t["slug"] for r in reels)]
+    for i, t in enumerate(live_talks):
+        rs = sorted([r for r in reels if r["live"] and r["slug"] == t["slug"]], key=lambda r: r["num"])
+        credits = [r.get("credit") for r in rs if r.get("credit")]
+        credit = max(set(credits), key=credits.count) if credits else ""
+        title = f"{t['name']}: {len(rs)} reels from this talk | {CHANNEL}"
+        desc = f"{len(rs)} short reels cut from the talk {t['name']} ({t['series']}), shared with credit on the {CHANNEL} YouTube channel. " + (credit + " " if credit else "") + "Watch the reels or the full talk."
+        url = (_site_base() + "talks/" + t["slug"] + ".html") if _site_base() else ""
+        head = [f'<meta property="og:type" content="website"><meta property="og:title" content="{_h.escape(title)}"><meta property="og:description" content="{_h.escape(desc)}"><meta name="twitter:card" content="summary_large_image">',
+                f'<meta property="og:image" content="https://i.ytimg.com/vi/{rs[0]["id"]}/maxresdefault.jpg">']
+        if url:
+            head.append(f'<link rel="canonical" href="{_h.escape(url)}"><meta property="og:url" content="{_h.escape(url)}">')
+        head.append(_jsonld(rs))
+        cards = []
+        for r in rs:
+            tag = (f"<p>{_h.escape(r['type'])}</p>" if r.get("type") else "")
+            cards.append(f'<li class="card"><a class="th" href="../library.html#play={r["id"]}" aria-label="Play {_h.escape(r["title"])}"><img loading="lazy" src="https://i.ytimg.com/vi/{r["id"]}/mqdefault.jpg" alt="{_h.escape(r["title"])}"></a>'
+                         f'<h2>{_h.escape(r["title"])}</h2>' + (f'<p class="kn" lang="kn">{_h.escape(r["kn"])}</p>' if r.get("kn") else "") + (f'<p>{_h.escape(r["en"])}</p>' if r.get("en") else "") + tag +
+                         f'<div class="row"><a href="../library.html#play={r["id"]}">Play here</a><a href="{_h.escape(r["link"])}" target="_blank" rel="noopener">YouTube ↗</a><span style="color:var(--mute);font-size:12px">{r["date"]}</span></div></li>')
+        sib = [x for x in live_talks if x["series"] == t["series"]]
+        j = sib.index(t)
+        nav = ""
+        if j > 0:
+            nav += f'<a class="btn" href="{sib[j-1]["slug"]}.html">← {_h.escape(sib[j-1]["name"])}</a>'
+        if j < len(sib) - 1:
+            nav += f'<a class="btn" href="{sib[j+1]["slug"]}.html">{_h.escape(sib[j+1]["name"])} →</a>'
+        body = (f'<h1>{_h.escape(t["name"])}</h1><p class="credit">{_h.escape(credit) if credit else _h.escape(t["series"])}</p>'
+                f'<div class="acts"><a class="btn pri" href="{_h.escape(t["url"])}" target="_blank" rel="noopener">Watch the full talk on YouTube ↗</a><a class="btn" href="../library.html">More reels</a></div>'
+                f'<ul class="grid">{"".join(cards)}</ul><div class="more">{nav}</div>')
+        page = (tt.replace("__SEO_HEAD__", "\n".join(head)).replace("__TITLE__", _h.escape(title)).replace("__DESC__", _h.escape(desc, quote=True))
+                  .replace("__SERIES__", _h.escape(t["series"])).replace("__BODY__", body).replace("__CHANNEL__", CHANNEL))
+        open(os.path.join(outdir, t["slug"] + ".html"), "w", encoding="utf-8").write(page)
+        done.append(t["slug"])
+    return done
+
+
+_talk_done = _talk_pages()
+
 # installable-app files for the standalone pages
 open(os.path.join(ROOT, "docs", "sw.js"), "w", encoding="utf-8").write(open(os.path.join(ROOT, ".work", "sw_template.js"), encoding="utf-8").read().replace("__STAMP__", stamp))
 open(os.path.join(ROOT, "docs", "manifest.webmanifest"), "w", encoding="utf-8").write(open(os.path.join(ROOT, ".work", "manifest_template.json"), encoding="utf-8").read().replace("__CHANNEL__", CHANNEL))
@@ -188,7 +272,16 @@ _strip = lambda x: re.sub(r'<link rel="(manifest|apple-touch-icon)"[^>]*>', "", 
 _lp = _strip(_lp)
 open(os.path.join(_exp, "library.html"), "w", encoding="utf-8").write(_lp)
 open(os.path.join(_exp, "explorer.html"), "w", encoding="utf-8").write(_strip(open(OUT, encoding="utf-8").read().replace('href="index.html"', 'href="explorer.html"')))
+_te = os.path.join(_exp, "talks")
+if os.path.isdir(_te):
+    shutil.rmtree(_te)
+shutil.copytree(os.path.join(ROOT, "docs", "talks"), _te)
+for _f in glob.glob(os.path.join(_te, "*.html")):
+    _t = open(_f, encoding="utf-8").read().replace("../index.html", "../explorer.html")
+    open(_f, "w", encoding="utf-8").write(_t)
 _urls = [u for u in (_site.get("library_url"), _site.get("explorer_url")) if u]
+if _site_base():
+    _urls += [_site_base() + "talks/" + sl + ".html" for sl in _talk_done]
 if _urls:
     open(os.path.join(_exp, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{_h.escape(u)}</loc><lastmod>{stamp}</lastmod></url>\n" for u in _urls) + "</urlset>\n")
 open(OLD, "w", encoding="utf-8").write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=index.html"><title>Moved</title><a href="index.html">Open the reels explorer</a>\n')

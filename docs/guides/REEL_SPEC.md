@@ -59,6 +59,7 @@ is written here, so this file is where quality is decided.
 | `title_lead`, `title_main` | The on-screen title in two parts: a white lead and a saffron key phrase. **One line only**: the real limit is the pixel width (about 55 characters, shrinking the type from 38 px to 32 px); `check_spec.py` and the builder fail with `title too long for one line` if it does not fit. |
 | `subs` | A list of `[text, start_s, end_s]`, with **times relative to the clip start** (0 = first frame of the reel). The first line should start at about 0.0-0.3 s. |
 | `caption` | See section 3. |
+| `type` (optional) | One of `Lesson` (advice to apply), `Story` (an episode told), `Analogy` (a comparison or example), `Humour`, `Glory` (praise, doctrine, prayer). `sources_add.py` saves it in `docs/records/reel_tags.tsv`, and the library's type filter uses it. |
 | `extra` (optional) | `{"glitch_ok": [[a,b]], "hold_frames": [[a,b]]}` to waive a known harmless flag. |
 
 ## 2. Subtitle rules
