@@ -56,3 +56,8 @@ print(f"added {len(rows)} rows; scheduled through {last:%Y-%m-%d %H:%M}")
 # refresh the interactive graph and the overview block in SOURCES.md
 import subprocess
 subprocess.run([sys.executable, os.path.join(ROOT, ".work", "build_sources_graph.py")], check=False)
+
+# keep the local records safe: best-effort backup (scripts/backup.py skips it when nothing changed)
+_bk = os.path.join(ROOT, "scripts", "backup.py")
+if os.path.exists(_bk):
+    subprocess.run([sys.executable, _bk, "--quiet"], check=False)

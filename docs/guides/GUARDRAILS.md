@@ -60,6 +60,10 @@ The builder **refuses** to make a reel if any of these fail:
 
 - The YouTube login files are never shown, shared or published. If one is
   ever exposed, it is reset.
+- **The local records are backed up.** The specs, upload log, schedule record, captions and settings live only on the
+  owner's computer. `scripts/backup.py` zips them (about 3 MB, no videos, never a login file) into a folder outside the
+  project, and runs by itself after every upload batch and every `sources_add.py`. The zips should be copied off the
+  computer too (a cloud-synced folder or an external drive).
 - Files are never deleted in bulk with wildcards, and the full list is shown
   before anything is deleted. Downloaded talks and finished reels are kept.
 - If something looks missing, it is checked before assuming it's lost. Once,

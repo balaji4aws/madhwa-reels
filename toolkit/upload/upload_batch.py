@@ -32,3 +32,8 @@ for n in nums:
     line = f"{slug}\t{n:02d}\t{m.group(1)}\t{w.group(1) if w else ''}"
     print(line)
     open(f"{ROOT}/.upload/upload_log.tsv", "a").write(line + "\n")
+
+# keep the local records safe: best-effort backup (scripts/backup.py skips it when nothing changed)
+_bk = os.path.join(ROOT, "scripts", "backup.py")
+if os.path.exists(_bk):
+    subprocess.run([sys.executable, _bk, "--quiet"], check=False)

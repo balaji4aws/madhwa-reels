@@ -5,6 +5,9 @@ What changed and what was learned, newest first. Each rule in `STYLE.md` and
 
 ## December 2026
 
+- **A backup for the local records** (30 Dec). The specs, upload log, schedule record, captions and settings were only on
+  one computer. `scripts/backup.py` now zips them (about 3 MB, never any login file, never videos) after every upload
+  batch, keeps the last 14, and can verify and restore them.
 - **An upload can stall silently** (30 Dec). One reel looked public for a month but was stuck in processing, so it had
   no thumbnail and could not play. The rule now: after uploading, check that processing finished
   (`check_processing.py`), and read the schedule back live. A re-upload fixed it; the other 258 videos were fine.

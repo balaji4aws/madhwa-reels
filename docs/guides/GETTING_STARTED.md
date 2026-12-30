@@ -51,7 +51,7 @@ The test above uses no real talk, so nothing in it needs permission; real talks 
 | Path | What |
 |---|---|
 | `toolkit/` | The working scripts (builder, checks, cut-point tools, transcript tools, uploader, analytics helpers). `scripts/install.py` copies them into the git-ignored working folders `.tools/`, `.upload/`, `.assets/`, `.work/`. |
-| `scripts/` | `install.py`, `doctor.py` (setup check), `make_test_clip.py` (smoke test), `export_toolkit.py` (maintainer: refresh `toolkit/` from the working folders, with a check that nothing private leaks). |
+| `scripts/` | `install.py`, `doctor.py` (setup check), `backup.py` (zips your specs, upload log and settings; no videos, no logins), `make_test_clip.py` (smoke test), `export_toolkit.py` (maintainer: refresh `toolkit/` from the working folders, with a check that nothing private leaks). |
 | `examples/config.example.json` | Your channel's identity, publishing slots and speech recogniser. Copy to `config.json`. |
 | `examples/reels.example.json` | A complete one-reel spec you can copy. |
 | `docs/` | The guides (`docs/guides/`), the records (`docs/records/`), and the website pages. |

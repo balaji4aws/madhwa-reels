@@ -338,7 +338,7 @@ are what it does, in case you need to run one by hand.
     Then run `check_processing.py`: a video can upload "successfully" and still
     get stuck in YouTube's processing, with no duration and no thumbnail. It
     looks fine in the list but can never play.
-12. **Record:** `sources_add.py <slug>`, commit `docs/records/SOURCES.md`, and add
+12. **Record and back up:** `sources_add.py <slug>`, commit `docs/records/SOURCES.md`, and add
     anything learned to `CHANGELOG.md`. Do not push to the main branch
     yourself; the owner pushes.
 
