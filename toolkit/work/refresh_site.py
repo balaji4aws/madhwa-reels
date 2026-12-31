@@ -10,7 +10,7 @@ Steps (each one reports what it did; a failed step is reported and the rest carr
   4. stuck uploads     .work/check_processing.py
   5. queue runway      how many days of scheduled reels are left; WARNS below --min-days (default 3)
   6. backup            scripts/backup.py
-  7. publish           git commit + push of docs/ and toolkit/ when the pages changed (skipped with --no-push)
+  7. publish           git commit + push of docs/, toolkit/ and README.md when they changed (skipped with --no-push)
 
 Prints a short report. Lines starting with WARN need a person. Exit code 1 when there is any WARN.
 It never uploads, schedules, deletes or edits videos.
@@ -171,8 +171,8 @@ if os.path.exists(bk) and not a.dry_run:
 if a.dry_run or a.no_push:
     say("publish: skipped")
 elif os.path.isdir(os.path.join(ROOT, ".git")):
-    run(["git", "add", "docs", "toolkit"])
-    st = run(["git", "status", "--porcelain", "--", "docs", "toolkit"]).stdout.strip()
+    run(["git", "add", "docs", "toolkit", "README.md"])
+    st = run(["git", "status", "--porcelain", "--", "docs", "toolkit", "README.md"]).stdout.strip()
     if not st:
         say("publish: nothing changed")
     else:
