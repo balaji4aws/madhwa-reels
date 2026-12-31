@@ -278,7 +278,7 @@ $("#theme").onclick=()=>{const d=document.body.dataset.theme==="dark"?"light":"d
 $("#share").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{$("#share").textContent="Copied ✓";setTimeout(()=>$("#share").textContent="Copy link",1400)})};
 addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}else if(e.key==="Escape"){$("#q").blur();S.sel=null;side();render();syncHash()}});
 let _nw=NARROW();addEventListener("resize",()=>{if(NARROW()!==_nw){_nw=NARROW();TV=null;SV=null;render(true);return}if(S.view==="tree"&&TV)fitTree();else if(S.view==="scatter")drawScatter()});
-try{const t=localStorage.getItem("mr-theme");if(t)document.body.dataset.theme=t}catch(e){}
+try{const t=localStorage.getItem("mr-theme");if(t==="light"||t==="dark")document.body.dataset.theme=t}catch(e){}
 (function(){const P=new URLSearchParams(location.search);if(P.get("embed")==="1"||/(^|&)embed=1/.test(location.hash.slice(1)))document.body.classList.add("embed");
  const v=P.get("v");if(["tree","scatter","table"].includes(v))S.view=v;const th=P.get("theme");if(th==="light"||th==="dark")document.body.dataset.theme=th;const q=P.get("q");if(q){S.q=q.toLowerCase();$("#q").value=q}})();
 readHash();refilter();drawKpis();drawFilters();side();render(true);

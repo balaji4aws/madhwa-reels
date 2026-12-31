@@ -17,7 +17,7 @@
 [data-theme=contrast]{--bg:#000;--bg2:#000;--bg3:#161616;--ink:#fff;--mute:#e6e6e6;--line:#fff;--acc:#ffd400;--acc-ink:#000;--chip:#000;--chip-ink:#fff;--hover:#222;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0}body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Kannada","Noto Sans Telugu","Noto Sans Tamil","Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:var(--ink)}
 button,select,input{font:inherit;color:var(--ink)}a,a:visited{color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}:focus:not(:focus-visible){outline:none}.banner{background:linear-gradient(135deg,#7a1f1f,#b8541f);color:#fff;padding:22px 16px 18px}.banner .wrap{max-width:1040px;margin:0 auto;position:relative}.banner h1{margin:0;font-size:1.5rem;letter-spacing:.2px;padding-right:17rem;line-height:1.25}.banner p{margin:6px 0 0;color:#ffe9d6;font-size:15px}.banner .bcount{margin-top:10px;font-size:14px;color:#ffd9bf}.banner .bbtn{background:rgba(255,255,255,.14);color:#fff!important;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 10px;font-size:.85rem;cursor:pointer;text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:4px}.banner .bbtn:hover{background:rgba(255,255,255,.26)}.banner .btop{position:absolute;top:0;right:0;display:flex;gap:6px}.banner .lbl{display:inline!important}[data-theme=contrast] .banner{background:#000;border-bottom:2px solid #fff}body.embed .banner{display:none}@media (max-width:600px){.banner{padding:16px 14px 14px}.banner h1{font-size:1.25rem;padding-right:0}.banner p{font-size:14px}.banner .btop{position:static;justify-content:flex-end;margin-bottom:10px}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}:focus:not(:focus-visible){outline:none}.banner{background:linear-gradient(135deg,#7a1f1f,#b8541f);color:#fff;padding:22px 16px 18px}.banner .wrap{max-width:1040px;margin:0 auto;position:relative}.banner h1{margin:0;font-size:1.5rem;letter-spacing:.2px;padding-right:17rem;line-height:1.25}.banner p{margin:6px 0 0;color:#ffe9d6;font-size:15px}.banner .bcount{margin-top:10px;font-size:14px;color:#ffd9bf}.banner .bbtn{background:rgba(0,0,0,.25);color:#fff!important;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:4px}.banner .bbtn:hover{background:rgba(0,0,0,.36)}.banner :focus-visible{outline-color:#fff}.banner .btop{position:absolute;top:0;right:0;display:flex;gap:6px}.banner .lbl{display:inline!important}[data-theme=contrast] .banner{background:#000;border-bottom:2px solid #fff}body.embed .banner{display:none}@media (max-width:600px){.banner{padding:16px 14px 14px}.banner h1{font-size:1.25rem;padding-right:0}.banner p{font-size:14px}.banner .btop{position:static;justify-content:flex-end;margin-bottom:10px}}
 header{position:sticky;top:0;z-index:10;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px max(16px,calc((100vw - 1040px) / 2 + 16px));background:var(--bg);border-bottom:1px solid var(--line)}
 .brand{font-weight:700;color:var(--acc);white-space:nowrap}.brand small{display:block;font-weight:400;color:var(--mute);font-size:12px}
 nav.site{display:flex;background:var(--bg3);border-radius:10px;padding:3px}nav.site a{padding:6px 14px;border-radius:8px;text-decoration:none;color:var(--mute)}nav.site a:hover{color:var(--ink)}nav.site a.on{background:var(--acc);color:var(--acc-ink);font-weight:600}
@@ -82,7 +82,7 @@ body.embed{background:transparent}body.embed header{position:static;background:t
 @media (max-height:500px){header{position:static}}
 </style></head><body data-theme="dark">
 <div class="banner"><div class="wrap">
- <div class="btop"><a class="bbtn subs" id="subs" href="https://www.youtube.com/@madhwa16?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a><button class="bbtn" id="theme" title="Dark, light, high contrast" aria-label="Theme"><span class="g">◐</span><span class="lbl"> Theme</span></button></div>
+ <div class="btop"><a class="bbtn subs" id="subs" href="https://www.youtube.com/@madhwa16?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a><button class="bbtn" id="theme" type="button" aria-label="Theme: auto. Click to change (Auto, Light, Dark).">◐ Auto</button></div>
  <h1>Madhwa Reels — Quick Teachings</h1>
  <p id="intro"></p>
  <div class="bcount" id="bcount"></div><small id="tag" hidden></small>
@@ -219,15 +219,16 @@ addEventListener("scroll",()=>{if(cur&&!touch)stop()},{passive:true});
 function hash(){const p=[];if(S.q)p.push("q="+encodeURIComponent(S.q));if(S.sort!=="views")p.push("sort="+S.sort);if(S.type)p.push("type="+S.type);if(S.lang!=="en")p.push("lang="+S.lang);if(pmId||fdId)p.push("play="+(pmId||fdId));history.replaceState(null,"","#"+p.join("&"))}
 $("#q").oninput=e=>{S.q=e.target.value.trim().toLowerCase();render();hash()};
 $("#sort").onchange=e=>{S.sort=e.target.value;S.seed=Math.random();render();hash()};
-const THEMES=["dark","light","contrast"],NAMES={dark:"Dark",light:"Light",contrast:"High contrast"};
-function setTheme(d){document.body.dataset.theme=d;$("#theme").title=NAMES[d]+" (tap to change)";$("#theme .g").textContent=d==="contrast"?"◉":"◐";try{localStorage.setItem("mr-theme",d)}catch(e){}}
-$("#theme").onclick=()=>setTheme(THEMES[(THEMES.indexOf(document.body.dataset.theme)+1)%3]);
+const PREFS=["auto","light","dark"],TLAB={auto:"◐ Auto",light:"☀ Light",dark:"☾ Dark"},DQ=matchMedia("(prefers-color-scheme: dark)");let PREF="auto",TOVR=null;
+function setTheme(p,save){PREF=p;document.body.dataset.theme=TOVR||(p==="auto"?(DQ.matches?"dark":"light"):p);const b=$("#theme");b.textContent=TLAB[p];b.setAttribute("aria-label","Theme: "+p+". Click to change (Auto, Light, Dark).");if(save)try{localStorage.setItem("mr-theme",p)}catch(e){}}
+$("#theme").onclick=()=>{TOVR=null;setTheme(PREFS[(PREFS.indexOf(PREF)+1)%3],true)};
+if(DQ.addEventListener)DQ.addEventListener("change",()=>{if(PREF==="auto")setTheme("auto")});
 const SIZES=[1,1.15,1.3,0.9],SLAB=["A","A+","A++","A−"];
 function setText(n){S.text=n;document.documentElement.style.zoom=SIZES[n];$("#tsz .g").textContent=SLAB[n];$("#tsz").setAttribute("aria-label",SLAB[n]+" Text size");$("#tsz").classList.toggle("on",n>0);try{localStorage.setItem("mr-text",n)}catch(e){}}
 $("#tsz").onclick=()=>setText((S.text+1)%4);
 function setLang(l){track("language-"+l);S.lang=l;try{localStorage.setItem("mr-lang",l)}catch(e){}applyLang();filters();render();hash();loadTr(l).then(()=>{if(S.lang===l){render();if(pmId)openPlayer(pmId)}})}
 $("#lang").onchange=e=>setLang(e.target.value);
-try{const t=localStorage.getItem("mr-theme");if(t&&THEMES.includes(t))document.body.dataset.theme=t;else document.body.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";const z=+localStorage.getItem("mr-text");if(z>0&&z<4)S.text=z;const l=localStorage.getItem("mr-lang");if(LANGS.includes(l))S.lang=l;else{const nl=(navigator.language||"").slice(0,2);if(LANGS.includes(nl))S.lang=nl}}catch(e){}
+try{const t=localStorage.getItem("mr-theme");PREF=(t==="light"||t==="dark")?t:"auto";const z=+localStorage.getItem("mr-text");if(z>0&&z<4)S.text=z;const l=localStorage.getItem("mr-lang");if(LANGS.includes(l))S.lang=l;else{const nl=(navigator.language||"").slice(0,2);if(LANGS.includes(nl))S.lang=nl}}catch(e){}
 
 /* ---- phones: a full-screen feed like YouTube Shorts; swipe up for the next reel ----
    One YouTube player is reused for every reel (phones only let an already-started player keep playing with sound).
@@ -315,13 +316,13 @@ function fdNudge(r){const s=fdSeen[r.slug]=fdSeen[r.slug]||new Set();s.add(r.id)
   n.innerHTML=`<span>${esc((x.nudge||L.en.nudge).replace("{n}",s.size))}</span><button data-track="fulltalk" data-id="${r.id}">${esc(x.nudgeBtn||L.en.nudgeBtn)}</button>`;n.hidden=false;
   setTimeout(()=>{n.hidden=true},12000)}}
 let want=null;
-location.hash.slice(1).split("&").forEach(kv=>{const i=kv.indexOf("=");if(i<0)return;const k=kv.slice(0,i),v=decodeURIComponent(kv.slice(i+1));if(k==="q"){S.q=v.toLowerCase();$("#q").value=v}if(k==="sort"&&["new","old","views","shares","shuffle"].includes(v)){S.sort=v;$("#sort").value=v}if(k==="th"&&THEMES.includes(v))document.body.dataset.theme=v;if(k==="type"&&TYPES.includes(v))S.type=v;if(k==="lang"&&LANGS.includes(v))S.lang=v;if(k==="play"&&/^[A-Za-z0-9_-]{11}$/.test(v))want=v});
+location.hash.slice(1).split("&").forEach(kv=>{const i=kv.indexOf("=");if(i<0)return;const k=kv.slice(0,i),v=decodeURIComponent(kv.slice(i+1));if(k==="q"){S.q=v.toLowerCase();$("#q").value=v}if(k==="sort"&&["new","old","views","shares","shuffle"].includes(v)){S.sort=v;$("#sort").value=v}if(k==="th"){if(v==="contrast")TOVR=v;else if(PREFS.includes(v))PREF=v}if(k==="type"&&TYPES.includes(v))S.type=v;if(k==="lang"&&LANGS.includes(v))S.lang=v;if(k==="play"&&/^[A-Za-z0-9_-]{11}$/.test(v))want=v});
 (function(){const P=new URLSearchParams(location.search);if(P.get("embed")==="1"||/(^|&)embed=1/.test(location.hash.slice(1)))document.body.classList.add("embed");
- const th=P.get("theme");if(THEMES.includes(th))document.body.dataset.theme=th;
+ const th=P.get("theme");if(th==="contrast")TOVR=th;else if(PREFS.includes(th))PREF=th;
  const q=P.get("q");if(q){S.q=q.toLowerCase();$("#q").value=q}const so=P.get("sort");if(so&&["new","old","views","shares","shuffle"].includes(so)){S.sort=so;$("#sort").value=so}
  const lg=P.get("lang");if(LANGS.includes(lg))S.lang=lg;const ty=P.get("type");if(TYPES.includes(ty))S.type=ty;
  const se=P.get("series");if(se){const hit=SER.filter(s=>s.toLowerCase().includes(se.toLowerCase()));if(hit.length)S.series=new Set(hit)}})();
-setTheme(document.body.dataset.theme);setText(S.text);applyLang();filters();render();loadTr(S.lang).then(()=>{if(TR[S.lang]){render();if(pmId)openPlayer(pmId)}});
+setTheme(PREF);setText(S.text);applyLang();filters();render();loadTr(S.lang).then(()=>{if(TR[S.lang]){render();if(pmId)openPlayer(pmId)}});
 if(want){const r=R.find(x=>x.id===want);if(r){if(MODAL)openPlayer(want);else{const c=document.querySelector('a.card[data-id="'+want+'"]');if(c){c.scrollIntoView({block:"center"});setTimeout(()=>start(c),400)}}}}
 (function(){if(window.parent===window)return;let last=0;const send=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(h!==last){last=h;parent.postMessage({type:"madhwa16-library-height",height:h},"*")}};
  if("ResizeObserver" in window)new ResizeObserver(send).observe(document.body);addEventListener("load",send);setTimeout(send,300)})();
