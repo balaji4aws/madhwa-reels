@@ -139,7 +139,56 @@ const thumb=r=>`thumb/${r.id}.webp`;   // a small copy (about 11 KB); the YouTub
 const ytThumb=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const dateTxt=r=>{const d=new Date(r.date+"T12:00:00Z");return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})};
 const talkPage=slug=>"talks/"+slug+".html";
-function match(r){if(S.fav&&!FAV.has(r.id))return false;if(!S.series.has(r.series))return false;if(S.type&&r.type!==S.type)return false;if(!S.q)return true;const t=talkBy.get(r.slug);const hay=(r.title+" "+t.name+" "+t.series+" "+(r.kn||"")+" "+(r.en||"")+" "+((tr(r)||{}).title||"")+" "+((tr(r)||{}).desc||"")).toLowerCase();return S.q.split(/\s+/).filter(Boolean).every(w=>hay.includes(w))}
+// Cross-script search key: Kannada, Telugu, Tamil, Devanagari (and the other Indic blocks) and
+// English all reduce to the same consonant skeleton, so "ಪುರಂದರ", "పురందర", "புரந்தர", "पुरंदर",
+// "purandara" and "purandhara" all become "prtr". Indic blocks share one layout, so a letter is
+// found by its offset in the block. Voicing and aspiration are merged (Tamil writes k/g, t/d with
+// one letter), vowels are dropped, a nasal before a consonant is dropped, doubles collapse.
+const SKEL=(function(){
+  const C="kkkknssssnttttnttttnnppppmyrrlllvsssh"; // offsets 0x15..0x39 (क..ह)
+  function indic(o){
+    if(o>=0x15&&o<=0x39) return C[o-0x15];
+    if(o===0x0B||o===0x43||o===0x44||o===0x60) return "r";   // vocalic r (ऋ, ृ)
+    if(o===0x0C||o===0x62) return "l";
+    if((o>=0x05&&o<=0x14)||(o>=0x3E&&o<=0x4C)||o===0x55||o===0x56||o===0x57) return "a"; // vowels and vowel signs
+    if(o===0x01||o===0x02) return "n";                       // candrabindu, anusvara
+    if(o>=0x58&&o<=0x5F) return "kkktttpy".charAt(o-0x58);   // Devanagari nukta letters
+    if(o>=0x66&&o<=0x6F) return String(o-0x66);
+    if(o>=0x7A&&o<=0x7F) return "nnrllk".charAt(o-0x7A);     // Malayalam chillu letters
+    return "";                                                // virama, visarga, nukta, marks
+  }
+  return function(s){
+    s=(s||"").normalize("NFD").toLowerCase();
+    let out="";
+    for(const ch of s){
+      const cp=ch.codePointAt(0);
+      if(cp>=0x0900&&cp<=0x0D7F){ const o=cp&0x7F;
+        if(o===0x4D){ if(out.endsWith("a")) out=out.slice(0,-1); continue; }   // virama: no inherent vowel
+        const v=indic(o); out+=v; if((o>=0x15&&o<=0x39)||(o>=0x58&&o<=0x5F)) out+="a"; }  // consonant + inherent a
+      else if(cp>=0x0300&&cp<=0x036F) continue;              // Latin diacritics (ā ṛ ś ṇ ...)
+      else if(cp===0x200C||cp===0x200D) continue;
+      else out+=ch;
+    }
+    out=out.replace(/chh|ch|sh|jh|zh/g,"s").replace(/kh|gh/g,"k").replace(/th|dh/g,"t").replace(/ph|bh/g,"p")
+      .replace(/[gqc]/g,"k").replace(/[jz]/g,"s").replace(/x/g,"ks").replace(/d/g,"t").replace(/[bf]/g,"p").replace(/w/g,"v")
+      .replace(/y(?![aeiou])/g,"")                              // English y used as a vowel ("murthy")
+      .replace(/[nm](?=[bcdfghjklmnpqrstvwxyz])/g,"")
+      .replace(/([a-z])\1+/g,"$1").replace(/[aeiou]/g,"").replace(/([a-z])\1+/g,"$1");
+    return out;
+  };
+})();
+
+// Does query key qk (SKEL of one query word) hit any word key in ks? Short keys must start a
+// word (so "rm" for "ರಾಮ" does not hit "dharma"); keys of 4+ letters may sit inside a word
+// (compounds like "ಪುರಂದರದಾಸರು").
+function skelHit(qk,ks){ if(!qk||qk.length<2) return false; return ks.some(k=>qk.length>=4?k.includes(qk):k.startsWith(qk)); }
+function skelWords(t,indicOnly){return[...new Set((t||"").split(/[^\p{L}\p{M}\p{N}]+/u).filter(w=>!indicOnly||/[\u0900-\u0D7F]/.test(w)).map(SKEL).filter(k=>k.length>=2))]}
+// A Latin query word needs a key of 3+ letters, so short English words do not match loosely.
+function crossHit(t,all){const k=SKEL(t);return /[\u0900-\u0D7F]/.test(t)?skelHit(k,all):(k.length>=3&&skelHit(k,all))}
+const foldQ=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const IXC=new Map();function ixOf(r){const key=r.id+"|"+S.lang+"|"+(TR[S.lang]?1:0);let v=IXC.get(key);if(!v){const t=talkBy.get(r.slug);const hay=foldQ(r.title+" "+t.name+" "+t.series+" "+(r.kn||"")+" "+(r.en||"")+" "+((tr(r)||{}).title||"")+" "+((tr(r)||{}).desc||""));v={hay,all:skelWords(hay)};IXC.set(key,v)}return v}
+// Search in any script: Kannada, Telugu, Tamil, Hindi and English find the same reels.
+function match(r){if(S.fav&&!FAV.has(r.id))return false;if(!S.series.has(r.series))return false;if(S.type&&r.type!==S.type)return false;if(!S.q)return true;const v=ixOf(r);return foldQ(S.q).split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean).every(w=>v.hay.includes(w)||crossHit(w,v.all))}
 function sha256(ascii){function r(v,a){return(v>>>a)|(v<<(32-a))}var mp=Math.pow,mw=mp(2,32),i,j,res="",words=[],asl=ascii.length*8,hash=[],k=[],pc=0,ip={};
 for(var c=2;pc<64;c++){if(!ip[c]){for(i=0;i<313;i+=c)ip[i]=c;hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0}}
 ascii+="\x80";while(ascii.length%64-56)ascii+="\x00";for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);words[i>>2]|=j<<((3-i)%4)*8}
