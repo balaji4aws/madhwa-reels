@@ -349,7 +349,7 @@ const talkVid=t=>((t&&t.url||"").match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/)|
 const hms=s=>{s=Math.max(0,s|0);const h=s/3600|0,m=(s%3600)/60|0,x=s%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
 function tvLoad(vid,st){const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0&playsinline=1&start=${st|0}&enablejsapi=1${location.protocol.startsWith("http")?"&origin="+encodeURIComponent(location.origin):""}`;
  f.allow="autoplay; encrypted-media; fullscreen";f.allowFullscreen=true;f.title="Full talk";$("#tv-p").replaceChildren(f)}
-function openTalk(id){const r=R.find(o=>o.id===id);if(!r)return false;const t=talkBy.get(r.slug),vid=talkVid(t);if(!vid)return false;const x=tx();
+function openTalk(id){const r=R.find(o=>o.id===id);if(!r)return false;if(typeof fdEndHide==="function")fdEndHide();const t=talkBy.get(r.slug),vid=talkVid(t);if(!vid)return false;const x=tx();
  if(fdPl&&fdReady&&fdId)fdPl.pauseVideo();if(pmId){$("#pm-vid").replaceChildren()}stop();
  $("#tv-x").textContent=x.back||L.en.back;$("#tv-t").textContent=t.name;const st=Math.max(0,(r.st||0)-3);
  $("#tv-from").innerHTML=r.st?`${esc(x.fromLbl||L.en.fromLbl)} <b>${hms(st)}</b> · ${esc(rTitle(r))}`:esc(rTitle(r));
