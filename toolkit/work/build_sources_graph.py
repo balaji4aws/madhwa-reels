@@ -161,6 +161,17 @@ for sname in ser_order:
                           "date": dm[0] if dm else stamp, "live": r["live"], "link": r["link"],
                           "views": st.get("views"), "noembed": bool(r.get("noembed")), "dur": st.get("dur"), "pct": st.get("pct"), "likes": st.get("likes"),
                           "cmt": st.get("cmt"), "shr": st.get("shr"), "subs": st.get("subs"), "type": _tags.get(r["id"], ""), **_caption(slug, r["num"])})
+# where in the full talk each reel was cut (seconds), from the reel specs: the "continue the full talk" button starts there
+for _r in reels:
+    _sp = os.path.join(ROOT, ".work", _r["slug"], "reels.json")
+    if os.path.exists(_sp):
+        try:
+            _items = json.load(open(_sp, encoding="utf-8")).get("reels") or []
+            _m = next((x for x in _items if int(x.get("num", -1)) == int(_r["num"])), None)
+            if _m and _m.get("start") is not None:
+                _r["st"] = int(float(_m["start"]))
+        except Exception:
+            pass
 json.dump({t["slug"]: {"name": t["name"], "series": t["series"], "url": t["url"]} for t in talks}, open(os.path.join(ROOT, ".work", "talk_names.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 payload = {"series": ser_order, "talks": talks, "reels": reels, "totals": {"talks": n_src, "reels": n_reels}}
 
@@ -305,6 +316,7 @@ def _talk_pages():
         if j < len(sib) - 1:
             nav += f'<a class="btn" href="{sib[j+1]["slug"]}.html">{_h.escape(sib[j+1]["name"])} →</a>'
         body = (f'<h1>{_h.escape(t["name"])}</h1><p class="credit">{_h.escape(credit) if credit else _h.escape(t["series"])}</p>'
+                + (f'<div class="talkplayer"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/{_vid}?rel=0&playsinline=1" title="Full talk: {_h.escape(t["name"])}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>' if (_vid := (re.search(r"(?:v=|youtu\.be/|embed/)([\w-]{11})", t["url"]) or [None, None])[1]) else "") +
                 f'<div class="acts"><a class="btn pri" href="{_h.escape(t["url"])}" target="_blank" rel="noopener">Watch the full talk on YouTube ↗</a><a class="btn" href="../library.html">More reels</a></div>'
                 f'<ul class="grid">{"".join(cards)}</ul><div class="more">{nav}</div>')
         page = (tt.replace("__SEO_HEAD__", "\n".join(head)).replace("__TITLE__", _h.escape(title)).replace("__DESC__", _h.escape(desc, quote=True))
