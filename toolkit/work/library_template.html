@@ -89,7 +89,7 @@ body.embed .stick{position:static;background:transparent}
 </style></head><body data-theme="dark">
 <div class="banner"><div class="wrap">
  <div class="btop"><a class="bbtn subs" id="subs" href="https://www.youtube.com/@madhwa16?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a><span id="m16set"></span></div>
- <h1>Madhwa Reels — Quick Teachings</h1>
+ <h1 id="h1t">Madhwa Reels — Quick Teachings</h1>
  <p id="intro"></p>
  <div class="brow"><button class="bbtn startbtn" id="startw"></button></div>
  <div class="bcount" id="bcount"></div><small id="tag" hidden></small>
@@ -397,7 +397,14 @@ function track(name,id){try{window.dispatchEvent(new CustomEvent("m16:event",{de
 const tx=()=>L[S.lang];
 const thumb=r=>`thumb/${r.id}.webp`;   // a small copy (about 11 KB); the YouTube picture is the fallback
 const ytThumb=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
-const dateTxt=r=>{const d=new Date(r.date+"T12:00:00Z");return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})};
+/* Full translation: dates, the "Episode"/"Day" words in talk names and the page title follow the reader's language */
+const LOC={en:"en-GB",kn:"kn-IN",te:"te-IN",ta:"ta-IN",hi:"hi-IN"};
+const XL={en:{h1:"Madhwa Reels — Quick Teachings",ep:"Episode {n}",day:"Day {n}"},kn:{h1:"ಮಾಧ್ವ ರೀಲ್ಸ್ — ಸಂಕ್ಷಿಪ್ತ ಬೋಧನೆಗಳು",ep:"ಸಂಚಿಕೆ {n}",day:"ದಿನ {n}"},
+ te:{h1:"మాధ్వ రీల్స్ — సంక్షిప్త బోధనలు",ep:"ఎపిసోడ్ {n}",day:"రోజు {n}"},ta:{h1:"மாத்வ ரீல்ஸ் — சுருக்கமான போதனைகள்",ep:"பகுதி {n}",day:"நாள் {n}"},
+ hi:{h1:"माध्व रील्स — संक्षिप्त उपदेश",ep:"एपिसोड {n}",day:"दिन {n}"}};
+const xl=()=>XL[S.lang]||XL.en;
+const tName=n=>String(n).replace(/\bEpisode (\d+)/g,(m,d)=>xl().ep.replace("{n}",d)).replace(/\bDay (\d+)/g,(m,d)=>xl().day.replace("{n}",d));
+const dateTxt=r=>{const d=new Date(r.date+"T12:00:00Z");try{return d.toLocaleDateString(LOC[S.lang]||"en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}catch(e){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}};
 const talkPage=slug=>"talks/"+slug+".html";
 // Cross-script search key: Kannada, Telugu, Tamil, Devanagari (and the other Indic blocks) and
 // English all reduce to the same consonant skeleton, so "ಪುರಂದರ", "పురందర", "புரந்தர", "पुरंदर",
@@ -464,7 +471,7 @@ function reelOfTheDay(){const day=new Intl.DateTimeFormat("en-CA",{timeZone:"Asi
 function heroHtml(){if(S.q||S.type||S.fav||S.spk||S.topic||S.series.size!==SER.length)return"";const r=reelOfTheDay();if(!r)return"";const t=talkBy.get(r.slug),x=tx();const tt=tr(r);const txt=(S.lang==="kn"&&r.kn)?r.kn:(tt&&tt.desc)||(r.en||"");const tl=(S.lang==="kn"&&r.kn)?"kn":tt?S.lang:"";
  return `<div id="hero"><img src="${thumb(r)}" alt="" data-open="${r.id}" onerror="this.onerror=null;this.src=ytThumb('${r.id}')"><div><div class="lbl">${x.day}</div><h2${tt?` lang="${S.lang}"`:""}>${esc(rTitle(r))}</h2><p${tl?` lang="${tl}"`:""}>${esc(txt)}</p><div class="row"><button class="btn pri" data-open="${r.id}">${x.play}</button><button class="btn" data-share="${r.id}">${x.share}</button><a class="btn" href="${t.url}" target="_blank" rel="noopener" data-track="fulltalk" data-id="${r.id}">${x.full}</a></div></div></div>`}
 let CUR=[];
-function card(r,i){const t=talkBy.get(r.slug);const meta=`${esc(t.name)} · ${dateTxt(r)}`;const kn=S.lang==="kn"&&r.kn;
+function card(r,i){const t=talkBy.get(r.slug);const meta=`${esc(tName(t.name))} · ${dateTxt(r)}`;const kn=S.lang==="kn"&&r.kn;
  const cap=kn?`<div class="cap kn" lang="kn">${esc(r.kn)}</div>`:`<div class="cap"${tr(r)?` lang="${S.lang}"`:""}>${esc(rTitle(r))}</div>`;
  const typ=r.type&&TYPES.length?`<span class="typ">${esc(tx().types[r.type]||r.type)}</span>`:"";
  return `<div class="item"><a class="card" href="${r.link}" target="_blank" rel="noopener" data-id="${r.id}"><div class="thumb"><img loading="${i<8?"eager":"lazy"}"${i<2?' fetchpriority="high"':""} decoding="async" width="300" height="533" src="${thumb(r)}" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/hqdefault.jpg'">${SEEN.has(r.id)?`<span class="seenb">${esc(tx().seen||L.en.seen)}</span>`:""}${typ}${r.views!=null?`<span class="badge">▶ ${fmt(r.views)}</span>`:""}<button class="snd" title="Sound on / off" aria-label="Sound">🔇</button></div>${cap}<div class="meta">${meta}</div></a><div class="acts"><a class="act" data-track="fulltalk" data-id="${r.id}" href="${t.url}" target="_blank" rel="noopener" title="Watch the full talk on YouTube">${tx().fullCard||tx().full}</a><button class="act shr" data-share="${r.id}" title="Share this reel" aria-label="${tx().share}"><span class="t">${tx().share}</span><svg class="i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M8.6 10.7l6.8-3.9M8.6 13.3l6.8 3.9"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/></svg></button><button class="act fav" data-fav="${r.id}" aria-pressed="${FAV.has(r.id)}" aria-label="${tx().save}" title="${tx().save}">${FAV.has(r.id)?"★":"☆"}</button></div></div>`}
@@ -482,7 +489,7 @@ function filters(){const x=tx();
  fillSel("topic",TOPS,"topic",S.topic,ALLP[S.lang]||ALLP.en,R.filter(r=>!S.spk||r.spk===S.spk));
  $("#types").innerHTML=(TYPES.length?`<span class="lbl">${x.type}</span><span class="chip ${S.type||S.fav?"":"on"}" role="button" tabindex="0" data-ty="">${x.all}</span>`+TYPES.map(t=>`<span class="chip ${S.type===t&&!S.fav?"on":""}" role="button" tabindex="0" data-ty="${t}">${esc(x.types[t])}</span>`).join(""):"")+(FAV.size||S.fav?`<span class="chip ${S.fav?"on":""}" role="button" tabindex="0" data-fav-chip="1">${x.savedChip} (${FAV.size})</span>`:"");
  $("#types").querySelectorAll(".chip").forEach(c=>{c.onclick=()=>{if(c.dataset.favChip){S.fav=!S.fav;if(S.fav)S.type="";track("favourites-view")}else{S.type=c.dataset.ty;S.fav=false}filters();render();hash()};c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.click()}}})}
-function applyLang(){const x=tx();$("#q").placeholder=x.ph;[...$("#sort").options].forEach((o,i)=>o.textContent=x.sort[i]);$("#subs").textContent=x.subs;$("#intro").textContent=x.intro||L.en.intro;$("#startw").textContent=x.start||L.en.start;{const last=R.reduce((m,r)=>r.date>m?r.date:m,"");$("#bcount").textContent=x.n(R.length).replace(/ to watch$/,"")+" · "+new Set(R.map(r=>r.slug)).size+" "+(x.talks||L.en.talks)+" · "+(x.latest||L.en.latest)+" "+(last?dateTxt({date:last}):"")}$("#ainote").textContent=x.ai||"";$("#ainote").hidden=!x.ai;$("#tag").textContent=x.tag;$("#foot").querySelectorAll("a").forEach((a,i)=>{if(x.foot[i])a.textContent=x.foot[i];const b=(a.getAttribute("href")||"").replace(/\.(kn|te|ta|hi)\.html$/,".html");a.setAttribute("href",S.lang==="en"?b:b.replace(/\.html$/,"."+S.lang+".html"))});document.documentElement.lang=S.lang}
+function applyLang(){const x=tx();$("#h1t").textContent=xl().h1;$("#q").placeholder=x.ph;[...$("#sort").options].forEach((o,i)=>o.textContent=x.sort[i]);$("#subs").textContent=x.subs;$("#intro").textContent=x.intro||L.en.intro;$("#startw").textContent=x.start||L.en.start;{const last=R.reduce((m,r)=>r.date>m?r.date:m,"");$("#bcount").textContent=x.n(R.length).replace(/ to watch$/,"")+" · "+new Set(R.map(r=>r.slug)).size+" "+(x.talks||L.en.talks)+" · "+(x.latest||L.en.latest)+" "+(last?dateTxt({date:last}):"")}$("#ainote").textContent=x.ai||"";$("#ainote").hidden=!x.ai;$("#tag").textContent=x.tag;$("#foot").querySelectorAll("a").forEach((a,i)=>{if(x.foot[i])a.textContent=x.foot[i];const b=(a.getAttribute("href")||"").replace(/\.(kn|te|ta|hi)\.html$/,".html");a.setAttribute("href",S.lang==="en"?b:b.replace(/\.html$/,"."+S.lang+".html"))});document.documentElement.lang=S.lang}
 /* ---- hover to play: one preview at a time (mouse only) ---- */
 let cur=null,timer=null;
 function stop(){clearTimeout(timer);if(cur){const f=cur.querySelector("iframe");if(f)f.remove();cur.classList.remove("play","ready");const b=cur.querySelector(".snd");if(b)b.textContent="🔇";cur=null}}
@@ -504,7 +511,7 @@ const MODAL=!embedded||new URLSearchParams(location.search).get("player")==="1";
 let pmId=null,pmBack=null,pmHist=false;
 function openPlayer(id){if(FEED){openFeed(id);return}const i=CUR.findIndex(r=>r.id===id);const r=i>=0?CUR[i]:R.find(x=>x.id===id);if(!r)return;if(r.noembed){track("play",id);window.open(r.link,"_blank","noopener");return}
  stop();const fresh=!pmId;pmId=id;markSeen(id);if(fresh)pmBack=document.activeElement;const t=talkBy.get(r.slug),x=tx();
- $("#pm-t").textContent=rTitle(r);$("#pm-m").textContent=`${t.name} · ${dateTxt(r)}${r.type?" · "+(x.types[r.type]||r.type):""}`;const pt=tr(r);if(pt){$("#pm-kn").textContent=pt.desc;$("#pm-kn").lang=S.lang;$("#pm-en").textContent=""}else{$("#pm-kn").textContent=r.kn||"";$("#pm-kn").lang="kn";$("#pm-en").textContent=r.kn?"":(r.en||"")}
+ $("#pm-t").textContent=rTitle(r);$("#pm-m").textContent=`${tName(t.name)} · ${dateTxt(r)}${r.type?" · "+(x.types[r.type]||r.type):""}`;const pt=tr(r);if(pt){$("#pm-kn").textContent=pt.desc;$("#pm-kn").lang=S.lang;$("#pm-en").textContent=""}else{$("#pm-kn").textContent=r.kn||"";$("#pm-kn").lang="kn";$("#pm-en").textContent=r.kn?"":(r.en||"")}
  $("#pm-share").textContent=x.share;$("#pm-fav").textContent=FAV.has(id)?x.saved:x.save;$("#pm-full").textContent=x.full;$("#pm-full").href=t.url;$("#pm-yt").textContent=x.yt;$("#pm-yt").href=r.link;$("#pm-talk").textContent=x.talk;$("#pm-talk").href=talkPage(r.slug);$("#pm-report").textContent=x.report;$("#pm-report").href="contact.html#reel="+id;$("#pm-full").dataset.track="fulltalk";$("#pm-full").dataset.id=id;
  $("#pm-prev").textContent=x.prev;$("#pm-next").textContent=x.next;$("#pm-x").setAttribute("aria-label",x.close);$("#pm-prev").disabled=i<=0;$("#pm-next").disabled=i<0||i>=CUR.length-1;
  const fr=document.createElement("iframe");   // starts by itself (Venky's choice); YouTube may not count an autoplayed embed as a view
@@ -548,7 +555,7 @@ function ytApi(){if(window.YT&&YT.Player)return Promise.resolve();return new Pro
 function fdDesc(r){if(S.lang==="kn"&&r.kn)return[r.kn,"kn"];const t=tr(r);if(t&&t.desc)return[t.desc,S.lang];return[r.en||r.kn||"",r.en?"en":"kn"]}
 function fdSnd(){$("#fd-snd").textContent=fdMuted?"🔇 "+(tx().snd||L.en.snd):"🔊"}
 function fdInfo(r){const t=talkBy.get(r.slug),x=tx(),[d,dl]=fdDesc(r);$("#fd-t").textContent=rTitle(r);$("#fd-t").lang=tr(r)?S.lang:"en";
- $("#fd-m").textContent=`${t.name} · ${dateTxt(r)}${r.type?" · "+(x.types[r.type]||r.type):""}`;$("#fd-d").textContent=d;$("#fd-d").lang=dl;$("#fd-more").textContent=x.readMore||L.en.readMore;
+ $("#fd-m").textContent=`${tName(t.name)} · ${dateTxt(r)}${r.type?" · "+(x.types[r.type]||r.type):""}`;$("#fd-d").textContent=d;$("#fd-d").lang=dl;$("#fd-more").textContent=x.readMore||L.en.readMore;
  $("#fd-acts").innerHTML=`<button data-fav="${r.id}" aria-pressed="${FAV.has(r.id)}" aria-label="${esc(x.save)}">${FAV.has(r.id)?"★":"☆"}</button><button data-share="${r.id}">${esc(x.share)}</button>`+
   `<a class="fdtalk" href="${t.url}" target="_blank" rel="noopener" data-track="fulltalk" data-id="${r.id}">${esc(x.contShort||x.full)}</a><a href="${r.link}" target="_blank" rel="noopener" data-track="alt-youtube" data-id="${r.id}">YouTube ↗</a>`}
 function fdLoad(id){ytApi().then(()=>{if(fdId!==id)return;
@@ -584,7 +591,7 @@ function fdSheet(open){const sh=$("#fd-sheet");if(!open){sh.classList.remove("op
  const same=R.filter(o=>o.slug===r.slug&&o.id!==r.id).sort((p,q)=>p.num-q.num).slice(0,12);
  const like=r.type?R.filter(o=>o.type===r.type&&o.slug!==r.slug&&o.id!==r.id).sort((p,q)=>(q.views||0)-(p.views||0)).slice(0,12):[];
  const row=(h,a)=>a.length?`<h4>${esc(h)}</h4><div class="row">${a.map(o=>`<button data-go="${o.id}" aria-label="${esc(rTitle(o))}"><img loading="lazy" src="${thumb(o)}" alt="" onerror="this.onerror=null;this.src=ytThumb('${o.id}')"><span>${esc(rTitle(o))}</span></button>`).join("")}</div>`:"";
- $("#fd-sh").innerHTML=`<h3 lang="${tr(r)?S.lang:"en"}">${esc(rTitle(r))}</h3><p class="m">${esc(t.name)} · ${esc(dateTxt(r))}${r.type?" · "+esc(x.types[r.type]||r.type):""}</p><p class="d" lang="${dl}">${esc(d)}</p><button class="contbig" data-track="fulltalk" data-id="${r.id}">${esc(x.cont||x.full)}</button>`+
+ $("#fd-sh").innerHTML=`<h3 lang="${tr(r)?S.lang:"en"}">${esc(rTitle(r))}</h3><p class="m">${esc(tName(t.name))} · ${esc(dateTxt(r))}${r.type?" · "+esc(x.types[r.type]||r.type):""}</p><p class="d" lang="${dl}">${esc(d)}</p><button class="contbig" data-track="fulltalk" data-id="${r.id}">${esc(x.cont||x.full)}</button>`+
   row(x.moreTalk,same)+row(x.moreLike,like)+`<div class="links"><a href="${t.url}" target="_blank" rel="noopener">${esc(x.full)}</a><a href="talks/${r.slug}.html">${esc(x.talk)}</a><a href="contact.html#reel=${r.id}">${esc(x.report)}</a></div>`;
  $("#fd-sheet").scrollTop=0;sh.classList.add("open")}
 function fdGo(id){fdSheet(false);let i=fdList.findIndex(o=>o.id===id);const b=$("#fd-list");
@@ -603,7 +610,7 @@ function tvLoad(vid,st){const f=document.createElement("iframe");f.src=`https://
  f.allow="autoplay; encrypted-media; fullscreen";f.allowFullscreen=true;f.title="Full talk";$("#tv-p").replaceChildren(f)}
 function openTalk(id){const r=R.find(o=>o.id===id);if(!r)return false;if(typeof fdEndHide==="function")fdEndHide();const t=talkBy.get(r.slug),vid=talkVid(t);if(!vid)return false;const x=tx();
  if(fdPl&&fdReady&&fdId)fdPl.pauseVideo();if(pmId){$("#pm-vid").replaceChildren()}stop();
- $("#tv-x").textContent=x.back||L.en.back;$("#tv-t").textContent=t.name;const st=Math.max(0,(r.st||0)-3);
+ $("#tv-x").textContent=x.back||L.en.back;$("#tv-t").textContent=tName(t.name);const st=Math.max(0,(r.st||0)-3);
  $("#tv-from").innerHTML=r.st?`${esc(x.fromLbl||L.en.fromLbl)} <b>${hms(st)}</b> · ${esc(rTitle(r))}`:esc(rTitle(r));
  $("#tv-cred").textContent=r.credit||"";$("#tv-begin").textContent=x.begin||L.en.begin;$("#tv-begin").onclick=()=>tvLoad(vid,0);$("#tv-yt").href=t.url;
  tvLoad(vid,st);$("#tv").hidden=false;tvOpen=true;document.body.style.overflow="hidden";track("fulltalk-in-site",id);
