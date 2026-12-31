@@ -81,6 +81,11 @@ body select{-webkit-appearance:none;appearance:none;padding-right:36px;backgroun
 body:not([data-theme=contrast]) #q,body:not([data-theme=contrast]) select{min-height:40px;border-radius:8px;border-color:#958473}body:not([data-theme=light]):not([data-theme=contrast]) #q,body:not([data-theme=light]):not([data-theme=contrast]) select{border-color:#75685b}
 #filters select{max-width:280px;text-overflow:ellipsis}#count{margin-left:auto}
 @media (max-width:600px){#filters{flex-wrap:wrap!important;overflow:visible!important}#filters select{flex:1 1 40%;min-width:0;max-width:none}#filters #sort{flex:1 1 100%}}
+/* The search row, the Speaker / Topic / Sort row and the type chips stay pinned together while the reels scroll */
+.stick{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}.stick>header{position:relative}
+#types{padding-bottom:8px}
+@media (max-width:600px){.stick{position:static}}@media (max-height:500px){.stick{position:static}}
+body.embed .stick{position:static;background:transparent}
 </style></head><body data-theme="dark">
 <div class="banner"><div class="wrap">
  <div class="btop"><a class="bbtn subs" id="subs" href="https://www.youtube.com/@madhwa16?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a><span id="m16set"></span></div>
@@ -89,6 +94,7 @@ body:not([data-theme=contrast]) #q,body:not([data-theme=contrast]) select{min-he
  <div class="brow"><button class="bbtn startbtn" id="startw"></button></div>
  <div class="bcount" id="bcount"></div><small id="tag" hidden></small>
 </div></div>
+<div class="stick">
 <header>
  <nav class="site"><a class="on" href="library.html" aria-current="page">Library</a><a href="index.html">Explorer</a></nav>
  <input id="q" placeholder="Search reels or talks…" autocomplete="off" aria-label="Search">
@@ -98,6 +104,7 @@ body:not([data-theme=contrast]) #q,body:not([data-theme=contrast]) select{min-he
 </header>
 <div id="filters"><select id="spk"></select><select id="topic"></select><select id="sort" aria-label="Sort"><option value="views">Most viewed</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="shares">Most shared</option><option value="shuffle">Surprise me</option></select><span id="count"></span></div>
 <div id="types"></div>
+</div>
 <main id="main">__SEO_BODY__</main>
 <p id="ainote" hidden></p>
 <footer id="foot"><a href="about.html">About</a><a href="speakers.html">Speakers and credits</a><a href="contact.html">Takedown and contact</a><a href="privacy.html">Privacy</a></footer>
