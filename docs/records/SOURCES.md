@@ -6,7 +6,7 @@ YouTube link hasn't been uploaded yet.
 **Date** is the day the reel went public on YouTube (India time). *Goes live
 DATE* means it is uploaded and YouTube will make it public then.
 
-Last published: **2026-12-30, 6 PM IST**. Scheduled through **2027-01-12, 7 PM IST**. Next free slot: 2027-01-13, 1 PM IST.
+Last published: **2026-12-31, 6 AM IST**. Scheduled through **2027-01-12, 7 PM IST**. Next free slot: 2027-01-13, 1 PM IST.
 
 ## See it as a graph
 
@@ -196,7 +196,7 @@ flowchart LR
 | [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 06 · "Just a Sip of Milk" on Ekadashi? | 2026-12-29 | [youtu.be/J0HWxfiBgt8](https://youtu.be/J0HWxfiBgt8) |
 | [kallapura-sundarakanda-day01](https://www.youtube.com/watch?v=KLjmHNE6P0I) | 07 · The Free Meal That Cost Shalya the War | 2026-12-30 | [youtu.be/UX4ocfBnQKQ](https://youtu.be/UX4ocfBnQKQ) |
 | [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 01 · In a Flood, the Grass Survives | 2026-12-30 | [youtu.be/fe23MqsuzOk](https://youtu.be/fe23MqsuzOk) |
-| [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 02 · You Have the Address. Why Start at 1st Main? | goes live 2026-12-31, 6 AM IST | [youtu.be/FYrmHFdXj7g](https://youtu.be/FYrmHFdXj7g) |
+| [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 02 · You Have the Address. Why Start at 1st Main? | 2026-12-31 | [youtu.be/FYrmHFdXj7g](https://youtu.be/FYrmHFdXj7g) |
 | [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 03 · Same Question, Two Meanings | goes live 2026-12-31, 6 PM IST | [youtu.be/MCfGQSixIPc](https://youtu.be/MCfGQSixIPc) |
 | [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 04 · Twelve Crore Cows for One Wrong Thought | goes live 2027-01-01, 6 AM IST | [youtu.be/ZVnvz0fpLRY](https://youtu.be/ZVnvz0fpLRY) |
 | [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 05 · "There Are No Barbers in the World" | goes live 2027-01-01, 6 PM IST | [youtu.be/OsiV2DCceR8](https://youtu.be/OsiV2DCceR8) |
