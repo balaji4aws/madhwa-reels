@@ -15,7 +15,7 @@ turns each one into a short video of under a minute (most are 30 to 55 seconds).
 name. Every video is checked, then set to go live on YouTube, two a day.
 
 These short videos are called reels. As of 31 Dec 2026, **162 reels** have been made from **26 talks**: 136 are live
-and the rest are scheduled. The live reels have about **2 million views**; the best one has 436k. I did it with free
+and the rest are scheduled. The live reels have about **2.1 million views**; the best one has 436k. I did it with free
 tools and an AI assistant.
 
 ## Why I built it?

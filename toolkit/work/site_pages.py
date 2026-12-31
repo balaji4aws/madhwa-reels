@@ -5,7 +5,7 @@ with a plain-language draft); the Speakers page is made from the data every time
 
 Placeholders in the text files:  {{CHANNEL}}  {{CHANNEL_URL}}  {{CONTACT}}  {{N_REELS}}  {{N_TALKS}}  {{COUNTER_NOTE}}
 """
-import html, os, re
+import html, json, os, re
 
 H = html.escape
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -67,7 +67,8 @@ def _text(name, ctx):
     return t
 
 
-def speakers_body(talks, reels, channel):
+def speakers_body(talks, reels, channel, T=None):
+    T = T or {}
     """Group the talks by the speaker named in each reel's credit line (from the data, not guessed)."""
     by = {}
     for t in talks:
@@ -77,14 +78,14 @@ def speakers_body(talks, reels, channel):
         credits = [r.get("credit", "") for r in rs if r.get("credit")]
         credit = max(set(credits), key=credits.count) if credits else ""
         m = re.search(r" by (.+?)(?: \((.+)\))?\.?$", credit)
-        spk, inst = (m.group(1).strip(), (m.group(2) or "").strip()) if m else ("Speaker not recorded", "")
+        spk, inst = (m.group(1).strip(), (m.group(2) or "").strip()) if m else (T.get("speaker_unknown", "Speaker not recorded"), "")
         key = spk
         e = by.setdefault(key, {"insts": [], "talks": []})
         norm = lambda x: re.sub(r"[^a-z]", "", x.lower())          # the same institution spelled with or without a space
         if inst and norm(inst) not in [norm(i) for i in e["insts"]]:
             e["insts"].append(inst)
         e["talks"].append((t, len(rs), credit))
-    out = ['<h1>Speakers and credits</h1><p>Every reel is cut from a talk given by someone else. Here is who spoke, which institution published the talk, and where to hear the full talk. Names and honorifics are written as the publisher gives them.</p>']
+    out = [T.get("speakers_intro") or '<h1>Speakers and credits</h1><p>Every reel is cut from a talk given by someone else. Here is who spoke, which institution published the talk, and where to hear the full talk. Names and honorifics are written as the publisher gives them.</p>']
     for spk in sorted(by, key=lambda k: -sum(n for _, n, _ in by[k]["talks"])):
         e = by[spk]
         out.append(f'<div class="card"><h2>{H(spk)}</h2>')
@@ -92,9 +93,10 @@ def speakers_body(talks, reels, channel):
             out.append(f'<p class="mute">{H("; ".join(e["insts"]))}</p>')
         out.append("<ul>")
         for t, n, credit in e["talks"]:
-            out.append(f'<li><a href="talks/{t["slug"]}.html">{H(t["name"])}</a> ({n} reel{"s" if n != 1 else ""}) · <a href="{H(t["url"])}" target="_blank" rel="noopener">full talk on YouTube ↗</a></li>')
+            nr = (T.get("speakers_reels_one", "{N} reel") if n == 1 else T.get("speakers_reels_many", "{N} reels")).replace("{N}", str(n))
+            out.append(f'<li><a href="talks/{t["slug"]}.html">{H(t["name"])}</a> ({H(nr)}) · <a href="{H(t["url"])}" target="_blank" rel="noopener">{H(T.get("speakers_full", "full talk on YouTube ↗"))}</a></li>')
         out.append("</ul></div>")
-    out.append('<p class="mute">If a name or a credit here is wrong, or you would like a talk removed, please <a href="contact.html">tell us</a>.</p>')
+    out.append(T.get("speakers_note") or '<p class="mute">If a name or a credit here is wrong, or you would like a talk removed, please <a href="contact.html">tell us</a>.</p>')
     return "\n".join(out), len(by)
 
 
@@ -125,5 +127,71 @@ def build(talks, reels, outdir, channel, channel_url, contact_email="", goatcoun
                    .replace("__BODY__", body).replace("__EXTRA__", extra))
         for k in ("speakers", "about", "contact"):
             page = page.replace(f"__ON_{k}__", "on" if k == key else "")
-        open(os.path.join(outdir, key + ".html"), "w", encoding="utf-8").write(page)
-    return list(pages), n_spk, bool(contact_email)
+        open(os.path.join(outdir, key + ".html"), "w", encoding="utf-8").write(_switch(page, key, "en"))
+    names = list(pages)
+    names += _translated(talks, reels, outdir, channel, channel_url, contact_email, goatcounter, head_fn, tpl, ctx)
+    return names, n_spk, bool(contact_email)
+
+
+LANGS = [("en", "English"), ("kn", "ಕನ್ನಡ"), ("te", "తెలుగు"), ("ta", "தமிழ்"), ("hi", "हिन्दी")]
+PAGES = ("about", "speakers", "contact", "privacy")
+
+
+def _switch(page, key, lang):
+    """A language row in the footer: the same page in each language. Choosing one also sets the reels page language."""
+    links = " · ".join((f'<strong>{H(n)}</strong>' if l == lang else
+                        f'<a href="{key}{"" if l == "en" else "." + l}.html" lang="{l}" onclick="try{{localStorage.setItem(\'mr-lang\',\'{l}\')}}catch(e){{}}">{H(n)}</a>')
+                       for l, n in LANGS)
+    return page.replace("</footer>", f'<p class="langs">{links}</p></footer>', 1)
+
+
+def _translated(talks, reels, outdir, channel, channel_url, contact_email, goatcounter, head_fn, tpl, ctx_en):
+    """Write about.kn.html, about.te.html ... from .work/site_pages/i18n/<lang>.json (machine-translated strings)."""
+    names = []
+    for lang, _n in LANGS[1:]:
+        f = os.path.join(SRC, "i18n", lang + ".json")
+        if not os.path.exists(f):
+            continue
+        T = json.load(open(f, encoding="utf-8"))
+        link_yt = f'<a href="{H(channel_url.rstrip("/"))}/about">{H(channel)} YouTube</a>'
+        contact = (T["contact_email"].replace("{EMAIL}", f'<a href="mailto:{H(contact_email)}">{H(contact_email)}</a>') if contact_email
+                   else T["contact_youtube"].replace("{LINK}", link_yt))
+        ctx = dict(ctx_en, CONTACT=contact, COUNTER_NOTE=T.get("counter_note", "") if goatcounter else "")
+        def fill(t):
+            for k, v in ctx.items():
+                t = t.replace("{{" + k + "}}", v)
+            return t
+        note = f'<p class="mute">{H(T.get("machine_note", ""))}</p>' if T.get("machine_note") else ""
+        spk_body, _ = speakers_body(talks, reels, channel, T)
+        reelnote = T["reelnote"].replace("{LINK}", "<a href=\"https://youtu.be/'+m[1]+'\">youtu.be/'+m[1]+'</a>")
+        bodies = {
+            "about": fill(T["about"]), "speakers": spk_body, "contact": fill(T["contact"]), "privacy": fill(T["privacy"]),
+        }
+        extra = {"contact": '<script>(function(){var m=location.hash.match(/reel=([A-Za-z0-9_-]{11})/);if(!m)return;var n=document.getElementById("reelnote");n.hidden=false;'
+                            "document.getElementById(\"reeltitle\").innerHTML='" + reelnote + "';})();</script>"}
+        nav = T["nav"]
+        for key in PAGES:
+            title, desc = T["titles"][key]
+            full = f"{title} | {channel}"
+            name = f"{key}.{lang}"
+            head = head_fn(name + ".html", full, desc) if head_fn else ""
+            page = (tpl.replace("__SEO_HEAD__", head).replace("__TITLE__", H(full)).replace("__DESC__", H(desc, quote=True))
+                       .replace("__CHANNEL__ reels", H(nav["brand"].replace("{{CHANNEL}}", channel))).replace("__CHANNEL__", H(channel))
+                       .replace("__BODY__", note + bodies[key]).replace("__EXTRA__", extra.get(key, "")))
+            for k in ("speakers", "about", "contact"):
+                page = page.replace(f"__ON_{k}__", "on" if k == key else "")
+            page = page.replace('<html lang="en">', f'<html lang="{lang}">')
+            page = page.replace('href="library.html">Reels</a>', 'href="library.html">' + H(nav["reels"]) + "</a>")
+            # nav buttons and footer links, then point every page link at this language
+            page = page.replace('">Speakers and credits</a><a class="btn', '">' + H(nav["speakers"]) + '</a><a class="btn', 1)
+            page = page.replace('href="about.html">About</a><a class="btn', 'href="about.html">' + H(nav["about"]) + '</a><a class="btn', 1)
+            page = page.replace('href="contact.html">Contact</a></nav>', 'href="contact.html">' + H(nav["contact"]) + "</a></nav>", 1)
+            ft = T["foot"]
+            page = page.replace('<footer><a href="about.html">About</a><a href="speakers.html">Speakers and credits</a><a href="contact.html">Takedown and contact</a><a href="privacy.html">Privacy</a>',
+                                f'<footer><a href="about.html">{H(ft[0])}</a><a href="speakers.html">{H(ft[1])}</a><a href="contact.html">{H(ft[2])}</a><a href="privacy.html">{H(ft[3])}</a>', 1)
+            for k in PAGES:
+                page = page.replace(f'href="{k}.html', f'href="{k}.{lang}.html')
+            page = page.replace('href="library.html"', f'href="library.html#lang={lang}"')
+            open(os.path.join(outdir, name + ".html"), "w", encoding="utf-8").write(_switch(page, key, lang))
+            names.append(name)
+    return names

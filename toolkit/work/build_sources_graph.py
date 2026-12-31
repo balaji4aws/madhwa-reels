@@ -170,7 +170,32 @@ _site = dict(cfg.get("site", {}) or {})
 for _k in ("library_url", "explorer_url", "contact_email", "goatcounter"):
     if os.environ.get("M16_SITE_" + _k.upper()):
         _site[_k] = os.environ["M16_SITE_" + _k.upper()]
+# Kannada written for reels whose description was English only (machine-translated, .work/i18n/kn.json)
+_kn_extra_f = os.path.join(ROOT, ".work", "i18n", "kn.json")
+if os.path.exists(_kn_extra_f):
+    _kn_extra = json.load(open(_kn_extra_f, encoding="utf-8"))
+    for r in reels:
+        if not r.get("kn") and r["id"] in _kn_extra:
+            r["kn"] = _trim(_kn_extra[r["id"]]["desc"], 240)
 _live = [r for r in reels if r["live"]]
+def _readme_counts():
+    """Keep the README's one line of numbers current (made, live, views, best reel)."""
+    p = os.path.join(ROOT, "README.md")
+    if not os.path.exists(p):
+        return
+    t = open(p, encoding="utf-8").read()
+    vs = [r["views"] for r in _live if r.get("views")]
+    if not vs:
+        return
+    tot, best = sum(vs), max(vs)
+    day = datetime.date.today()
+    line = (f"As of {day.day} {day.strftime('%b %Y')}, **{n_reels} reels** have been made from **{n_src} talks**: {len(_live)} are live\n"
+            f"and the rest are scheduled. The live reels have about **{tot / 1e6:.1f} million views**; the best one has {round(best / 1000)}k. I did it with free\n"
+            "tools and an AI assistant.")
+    new = re.sub(r"As of [^\n]*\*\*\d+ reels\*\*.*?tools and an AI assistant\.", lambda m: line, t, count=1, flags=re.S)
+    if new != t:
+        open(p, "w", encoding="utf-8").write(new)
+_readme_counts()
 _tname = {t["slug"]: t["name"] for t in talks}
 _top = sorted([r for r in _live if r["views"]], key=lambda r: -r["views"])
 _img = f"https://i.ytimg.com/vi/{_top[0]['id']}/maxresdefault.jpg" if _top else ""
@@ -496,9 +521,12 @@ _live_ids = {r["id"] for r in reels if r["live"]}
 for _out in (os.path.join(ROOT, "docs"), _exp):
     os.makedirs(os.path.join(_out, "i18n"), exist_ok=True)
     for _tf in glob.glob(os.path.join(ROOT, ".work", "i18n", "*.json")):
+        if os.path.basename(_tf) == "kn.json":          # Kannada goes into the reels themselves (above)
+            continue
         _td = json.load(open(_tf, encoding="utf-8"))
-        json.dump({k: v for k, v in _td.items() if k in _live_ids}, open(os.path.join(_out, "i18n", os.path.basename(_tf)), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-_missing_tr = {os.path.basename(f)[:-5]: len(_live_ids - set(json.load(open(f, encoding="utf-8")))) for f in glob.glob(os.path.join(ROOT, ".work", "i18n", "*.json"))}
+        _td = {k: {"title": v.get("title", ""), "desc": _trim(v.get("desc", ""), 300)} for k, v in _td.items() if k in _live_ids}
+        json.dump(_td, open(os.path.join(_out, "i18n", os.path.basename(_tf)), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+_missing_tr = {os.path.basename(f)[:-5]: len(_live_ids - set(json.load(open(f, encoding="utf-8")))) for f in glob.glob(os.path.join(ROOT, ".work", "i18n", "*.json")) if not f.endswith("kn.json")}
 if any(_missing_tr.values()):
     print("  NOTE: live reels without a translation (they show English):", _missing_tr)
 os.makedirs(os.path.join(_exp, "img"), exist_ok=True)   # the tab icon every page links to (img/icon-192.png)
