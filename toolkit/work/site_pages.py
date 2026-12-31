@@ -176,7 +176,7 @@ def _translated(talks, reels, outdir, channel, channel_url, contact_email, goatc
             name = f"{key}.{lang}"
             head = head_fn(name + ".html", full, desc) if head_fn else ""
             page = (tpl.replace("__SEO_HEAD__", head).replace("__TITLE__", H(full)).replace("__DESC__", H(desc, quote=True))
-                       .replace("__CHANNEL__ reels", H(nav["brand"].replace("{{CHANNEL}}", channel))).replace("__CHANNEL__", H(channel))
+                       .replace("Madhwa Reels</a>", H(nav["brand"].replace("{{CHANNEL}}", channel)) + "</a>").replace("__CHANNEL__", H(channel))
                        .replace("__BODY__", note + bodies[key]).replace("__EXTRA__", extra.get(key, "")))
             for k in ("speakers", "about", "contact"):
                 page = page.replace(f"__ON_{k}__", "on" if k == key else "")
