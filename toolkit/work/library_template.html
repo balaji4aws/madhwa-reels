@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1319"><meta name="color-scheme" content="dark light">
-<title>__CHANNEL__ reel library: Kannada devotional teachings in short videos</title>
+<title>Madhwa Reels — Quick Teachings</title>
 <meta name="description" content="Watch short reels cut from Kannada devotional talks of the Madhwa tradition, from the __CHANNEL__ YouTube channel. Hover a reel to play it; each links to the full talk.">
 <style>
 :root{--bg:#0e1319;--bg2:#151c25;--bg3:#1c2531;--ink:#e9eef4;--mute:#92a2b4;--line:#2a3746;--acc:#f5a623}
@@ -273,7 +273,7 @@ if(want){const r=R.find(x=>x.id===want);if(r){if(MODAL)openPlayer(want);else{con
  if("ResizeObserver" in window)new ResizeObserver(send).observe(document.body);addEventListener("load",send);setTimeout(send,300)})();
 addEventListener("offline",()=>toast("Offline: reel previews need the internet"));
 </script><script>
-/* installable app: only on the standalone pages, never when embedded in another site or copied onto your own domain */
-if("serviceWorker" in navigator&&/\.github\.io$/.test(location.hostname)&&window.parent===window)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+/* installable app: its own app on any site (scoped to this folder), never when embedded in another page's frame */
+if("serviceWorker" in navigator&&window.parent===window&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body></html>
