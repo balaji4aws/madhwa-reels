@@ -3,19 +3,20 @@
 Turning hour-long Kannada devotional talks into short, faithful vertical videos, for the
 [Madhwa16](https://www.youtube.com/@madhwa16/) YouTube channel.
 
-[![Watch the reels: every reel as a card; hover to play](docs/img/library.jpg)](https://balaji4aws.github.io/madhwa-reels/library.html)
+[![Watch the reels: every reel as a card; click one to play it](docs/img/library.jpg)](https://balaji4aws.github.io/madhwa-reels/library.html)
 
-**[Watch the reels](https://balaji4aws.github.io/madhwa-reels/library.html)** (hover a reel to play it) or
+**[Watch the reels](https://balaji4aws.github.io/madhwa-reels/library.html)** (click a reel to play it) or
 **[explore the numbers](https://balaji4aws.github.io/madhwa-reels/)** behind them: a tree of talks, a timeline and a table.
 
 ## What did I build?
 
 A simple routine that takes a long Kannada devotional talk, finds the moments that make sense on their own, and
-turns each one into a short video of 30 to 55 seconds. Each video gets a title, English subtitles and the channel's
+turns each one into a short video of under a minute (most are 30 to 55 seconds). Each video gets a title, English subtitles and the channel's
 name. Every video is checked, then set to go live on YouTube, two a day.
 
-These short videos are called reels. As of 29 Dec 2026 the channel has **162 reels from 26 talks** and about
-**2.0 million views**; the best reel has 432k. I did it with free tools and an AI assistant.
+These short videos are called reels. As of 31 Dec 2026, **162 reels** have been made from **26 talks**: 136 are live
+and the rest are scheduled. The live reels have about **2 million views**; the best one has 436k. I did it with free
+tools and an AI assistant.
 
 ## Why I built it?
 
@@ -28,8 +29,9 @@ These short videos are called reels. As of 29 Dec 2026 the channel has **162 ree
 
 - **Just watch:** open the [reel library](https://balaji4aws.github.io/madhwa-reels/library.html). Click a reel to play it
   in a pop-up with Next and Previous (hover for a quick preview), and search or filter by series or type (lesson, story,
-  analogy, humour, glory). Each talk has its own page. A switch shows the Kannada descriptions, and there are larger-text
-  and high-contrast options.
+  analogy, humour, glory). Each talk has its own page. Save favourites with ☆, share a reel, or play the
+  reel of the day. A switch shows the Kannada descriptions; text size goes from A− to A++, with dark, light and
+  high-contrast themes. After one visit the library also opens offline.
 - **On your phone:** open the library and choose "Add to Home Screen" to use it like an app.
 - **See the numbers:** open the [explorer](https://balaji4aws.github.io/madhwa-reels/). It shows every talk and the
   reels cut from it, as a tree, a timeline or a table, with views and shares.
@@ -79,6 +81,7 @@ The details are in [`docs/guides/WORKFLOW.md`](docs/guides/WORKFLOW.md).
   credit the speaker.
 - **Licence.** Only the scripts, guides and website pages in this repository are mine to license, under the MIT licence
   (see `LICENSE`). It does not cover any talk, speaker or channel.
-- **Take-down.** If you are a speaker or publisher and want a reel removed, contact the channel owner and it will be
-  taken down promptly.
+- **Take-down.** If you are a speaker or publisher and want a reel removed, use the
+  [takedown and contact page](https://balaji4aws.github.io/madhwa-reels/contact.html) and it will be taken down
+  promptly.
 - **Keep secrets out.** Never put YouTube login files or private settings in a public repository.
