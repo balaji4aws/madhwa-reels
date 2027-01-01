@@ -14,8 +14,8 @@ A simple routine that takes a long Kannada devotional talk, finds the moments th
 turns each one into a short video of under a minute (most are 30 to 55 seconds). Each video gets a title, English subtitles and the channel's
 name. Every video is checked, then set to go live on YouTube, two a day.
 
-These short videos are called reels. As of 31 Dec 2026, **162 reels** have been made from **26 talks**: 136 are live
-and the rest are scheduled. The live reels have about **2.1 million views**; the best one has 436k. I did it with free
+These short videos are called reels. As of 1 Jan 2027, **162 reels** have been made from **26 talks**: 138 are live
+and the rest are scheduled. The live reels have about **2.1 million views**; the best one has 437k. I did it with free
 tools and an AI assistant.
 
 ## Why I built it?
