@@ -6,7 +6,7 @@ YouTube link hasn't been uploaded yet.
 **Date** is the day the reel went public on YouTube (India time). *Goes live
 DATE* means it is uploaded and YouTube will make it public then.
 
-Last published: **2027-01-01, 6 AM IST**. Scheduled through **2027-01-12, 7 PM IST**. Next free slot: 2027-01-13, 1 PM IST.
+Last published: **2027-01-02, 6 AM IST**. Scheduled through **2027-01-12, 7 PM IST**. Next free slot: 2027-01-13, 1 PM IST.
 
 ## See it as a graph
 
@@ -199,8 +199,8 @@ flowchart LR
 | [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 02 · You Have the Address. Why Start at 1st Main? | 2026-12-31 | [youtu.be/FYrmHFdXj7g](https://youtu.be/FYrmHFdXj7g) |
 | [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 03 · Same Question, Two Meanings | 2026-12-31 | [youtu.be/MCfGQSixIPc](https://youtu.be/MCfGQSixIPc) |
 | [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 04 · Twelve Crore Cows for One Wrong Thought | 2027-01-01 | [youtu.be/ZVnvz0fpLRY](https://youtu.be/ZVnvz0fpLRY) |
-| [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 05 · "There Are No Barbers in the World" | goes live 2027-01-01, 6 PM IST | [youtu.be/OsiV2DCceR8](https://youtu.be/OsiV2DCceR8) |
-| [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 06 · Lakshmana Knew Only Her Anklets | goes live 2027-01-02, 6 AM IST | [youtu.be/nTLQW4E8Ias](https://youtu.be/nTLQW4E8Ias) |
+| [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 05 · "There Are No Barbers in the World" | 2027-01-01 | [youtu.be/OsiV2DCceR8](https://youtu.be/OsiV2DCceR8) |
+| [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 06 · Lakshmana Knew Only Her Anklets | 2027-01-02 | [youtu.be/nTLQW4E8Ias](https://youtu.be/nTLQW4E8Ias) |
 | [kallapura-sundarakanda-day02](https://www.youtube.com/watch?v=4z3-4cUeWLU) | 07 · Guha's Gift: The Ring Rama Never Took Off | goes live 2027-01-02, 6 PM IST | [youtu.be/3-tr8Qsw2-8](https://youtu.be/3-tr8Qsw2-8) |
 | [kallapura-sundarakanda-day03](https://www.youtube.com/watch?v=pOV2KLXK06M) | 01 · "I Like Your House," Said the Guru | goes live 2027-01-03, 6 AM IST | [youtu.be/GRgBKejoZp0](https://youtu.be/GRgBKejoZp0) |
 | [kallapura-sundarakanda-day03](https://www.youtube.com/watch?v=pOV2KLXK06M) | 02 · Seven Births? This One Is Enough | goes live 2027-01-03, 6 PM IST | [youtu.be/gfEA-OEnZZQ](https://youtu.be/gfEA-OEnZZQ) |

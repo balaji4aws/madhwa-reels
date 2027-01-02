@@ -1,5 +1,5 @@
 /* Service worker for the standalone Madhwa pages. Cache name changes with every build, so old files are dropped. */
-const V = "m16-2027-01-01", IMG = "m16-img";
+const V = "m16-2027-01-02", IMG = "m16-img";
 const SHELL = ["library.html", "index.html", "manifest.webmanifest", "img/icon-192.png", "img/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== IMG).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
